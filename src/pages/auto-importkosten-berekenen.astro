@@ -432,7 +432,7 @@ const breadcrumbSchema = {
         <div class="result-row"><span class="label" id="differenceLabel">{initialResult.differenceLabel ?? "Verschil"}</span><span class="value" id="detailDifference">{formatEuro(Math.abs(initialResult.priceDifference ?? 0), 0)}</span></div>
       </div>
 
-      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" aria-label="Deel deze berekening">
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
         <span class="copy-link-icon" aria-hidden="true">🔗</span>
         <span class="copy-link-text">Deel deze berekening</span>
       </button>
@@ -611,9 +611,9 @@ const breadcrumbSchema = {
     };
   }
 
-  function updateUrl() {
+  function getShareUrl() {
     const inputs = getInputs();
-    const url = new URL(window.location.href);
+    const url = new URL(window.location.pathname, window.location.origin);
 
     url.searchParams.set("voertuig", inputs.vehicleType);
     url.searchParams.set("land", purchaseCountryInput.value);
@@ -633,7 +633,7 @@ const breadcrumbSchema = {
     setParam("overig", inputs.otherCosts);
     setParam("nl", inputs.nlPrice);
 
-    window.history.replaceState({}, "", url.toString());
+    return url.toString();
   }
 
   function calculate() {
@@ -679,7 +679,6 @@ const breadcrumbSchema = {
       updateFinancialJourney(financialJourney, recs);
     }
 
-    updateUrl();
   }
 
   function applyUrlParams() {
@@ -751,7 +750,7 @@ const breadcrumbSchema = {
   function initCopyLink() {
     copyLinkBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(getShareUrl());
         const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
         const originalText = textEl.textContent || "Deel deze berekening";
         textEl.textContent = "Link gekopieerd";

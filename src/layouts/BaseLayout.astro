@@ -49,6 +49,7 @@ const jsonLd = {
       </>
     )}
     <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#2563eb" />
     <meta name="google-site-verification" content="TRZKC7ND9bcmpINNlT34pqz7ZpoI5C_xIXV-Ypg903c" />
     {!redirectTo && <link rel="canonical" href={canonical} />}
@@ -58,7 +59,7 @@ const jsonLd = {
         <meta name="google-adsense-account" content={adsenseId} />
         <!-- Google Privacy & Messaging serves the published European consent message. -->
         <script is:inline define:vars={{ adsenseId }}>
-          if (location.hostname === "calculatieloket.nl" && location.protocol === "https:") {
+          if (location.hostname === "calculatieloket.nl" && location.protocol === "https:" && !location.search) {
             const tag = document.createElement("script");
             tag.async = true;
             tag.crossOrigin = "anonymous";
