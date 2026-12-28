@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:knowledge && astro build",
+    "build": "npm run check:knowledge && astro build && node scripts/check-production.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate:cdl": "node scripts/validate-cdl.mjs",

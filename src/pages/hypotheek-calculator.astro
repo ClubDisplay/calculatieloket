@@ -1,4 +1,5 @@
 ---
+import Scenario from "../components/Scenario.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CrossSellCards from "../components/CrossSellCards.astro";
@@ -18,8 +19,8 @@ import InlineSources from "../components/calculator/InlineSources.astro";
 import { getRecommendations } from "../lib/recommendations/engine";
 import { formatEuro } from "../lib/format/currency";
 
-const title = "Hypotheek maandlasten berekenen 2026 | Bruto en netto";
-const description = "Bereken indicatieve bruto en netto hypotheeklasten, je maximale hypotheek en rentekosten. Met uitleg, voorbeelden en duidelijke aannames voor 2026.";
+const title = "Hypotheek berekenen 2026 | Vergelijk maandlasten en rente";
+const description = "Bereken je hypotheekindicatie en vergelijk twee renteaanbiedingen voor dezelfde lening. Zie het verschil in bruto maandlasten bij 30 jaar looptijd.";
 
 const defaultIncome = 60000;
 const defaultRate = 3.8;
@@ -283,6 +284,8 @@ const breadcrumbSchema = {
       lastUpdated={lastUpdated}
     />
   </CalculatorShell>
+
+  <Scenario kind="mortgage" />
 
   <div class="calculator-card calc-content" id="calculator-content">
     <h2 class="page-title">Hypotheek maandlasten berekenen</h2>

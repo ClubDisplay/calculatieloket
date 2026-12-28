@@ -1,4 +1,5 @@
 ---
+import Scenario from "../components/Scenario.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CrossSellCards from "../components/CrossSellCards.astro";
@@ -18,8 +19,8 @@ import { calculateImportCosts } from "../lib/calculators/import-costs";
 import { getRecommendations } from "../lib/recommendations/engine";
 import { formatEuro } from "../lib/format/currency";
 
-const title = "Auto importkosten berekenen — Auto of camper importeren | Calculatieloket.nl";
-const description = "Bereken een indicatie van de kosten om een auto of camper te importeren naar Nederland. Inclusief bpm, RDW, transport, keuring en kenteken.";
+const title = "Auto importkosten berekenen | Bpm, vervoer en maximaal bod";
+const description = "Tel je bpm-schatting, RDW-kosten en transport op. Vergelijk met een Nederlandse auto en bereken welk bod past bij je budget en reserve.";
 
 const defaultVehicleType = "auto";
 const defaultPurchaseCountry = "Duitsland";
@@ -455,6 +456,8 @@ const breadcrumbSchema = {
       lastUpdated={lastUpdated}
     />
   </CalculatorShell>
+
+  <Scenario kind="car" />
 
   <div class="calculator-card calc-content" id="calculator-content">
     <p class="badge-indicatie">Indicatie 2026</p>

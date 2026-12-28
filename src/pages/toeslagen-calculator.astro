@@ -1,4 +1,5 @@
 ---
+import Scenario from "../components/Scenario.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CrossSellCards from "../components/CrossSellCards.astro";
@@ -18,8 +19,8 @@ import { calculateAllowances } from "../lib/calculators/allowances";
 import { getRecommendations } from "../lib/recommendations/engine";
 import { formatEuro } from "../lib/format/currency";
 
-const title = "Toeslagen Calculator 2026 — Zorgtoeslag en huurtoeslag indicatie | Calculatieloket.nl";
-const description = "Bereken een indicatie van zorgtoeslag en huurtoeslag voor 2026 op basis van inkomen, huur en huishouden. Gebaseerd op regels van Dienst Toeslagen.";
+const title = "Toeslagen berekenen 2026 | Huurtoeslag en zorgtoeslag";
+const description = "Schat huurtoeslag en zorgtoeslag voor 2026. Vergelijk je maandelijkse voorschot met een nieuwe schatting en bereken het verschil over meerdere maanden.";
 
 const defaultIncome = 28000;
 const defaultRent = 700;
@@ -288,6 +289,8 @@ const breadcrumbSchema = {
       lastUpdated={lastUpdated}
     />
   </CalculatorShell>
+
+  <Scenario kind="benefits" />
 
   <div class="calculator-card calc-content" id="calculator-content">
     <h2 class="page-title">Toeslagen calculator 2026</h2>
