@@ -1,0 +1,44 @@
+id: nl.tax.ahk.2027
+type: tax_credit
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Algemene heffingskorting 2027
+description:
+  nl-NL: Algemene heffingskorting voor 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2026-12-28'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Algemene heffingskorting 2027
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2026-12-28'
+relationships:
+  - relation: used_by
+    target: calculator.bruto-netto-2027
+    description: Gebruikt door Bruto Netto 2027.
+used_by:
+  - calculator.bruto-netto-2027
+version: '2027-01-01'
+tags:
+  - tax
+  - tax_credit
+  - ahk
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: De algemene heffingskorting wordt afgebouwd vanaf een inkomen van € 30.910 en is nul vanaf € 80.820.
+data:
+  credit_type: general_tax_credit
+  currency: EUR
+  max: 3164
+  phase_out:
+    threshold: 30910
+    rate: 0.0634
+  cut_off: 80820

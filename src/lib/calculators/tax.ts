@@ -1,11 +1,11 @@
 /**
  * Atlas Calculator Engine — Tax module v0.1
  *
- * Pure functions for Dutch 2026 Box 1 income tax and tax credits.
- * Values are copied from the existing inline page scripts and constants.
+ * Pure functions for Dutch 2026 and 2027 Box 1 income tax and tax credits.
+ * Year-specific values are resolved from official-source Knowledge Objects.
  * No DOM, no HTML, no formatting, no storage.
  *
- * TODO: reconcile with official Belastingdienst tables and Knowledge Layer objects.
+ * The 2026 entry points are preserved for archived calculators.
  */
 
 import { resolveRule } from "../rules/resolver";
@@ -68,15 +68,16 @@ export interface TaxIncomeResult {
 }
 
 /**
- * Load the active 2026 Box 1 tax brackets via the Rule Resolver.
- * Falls back to the legacy constants if the resolver cannot resolve them.
+ * Load the requested year’s Box 1 tax brackets via the Rule Resolver.
+ * Only the original 2026 year has a legacy fallback.
  */
-function loadTaxBrackets2026(): Array<{ upTo: number; rate: number }> {
+function loadTaxBrackets(year: TaxYear): Array<{ upTo: number; rate: number }> {
   const obj = resolveRule({
     type: "tax_bracket",
+    id: `nl.tax.box1.${year}`,
     country: "NL",
     locale: "nl-NL",
-    year: 2026,
+    year,
   });
 
   if (obj?.data) {
@@ -92,14 +93,15 @@ function loadTaxBrackets2026(): Array<{ upTo: number; rate: number }> {
     }
   }
 
+  if (year !== 2026) throw new Error(`Missing Box 1 rules for ${year}`);
   return TAX_2026.brackets.map((b) => ({ upTo: b.upTo, rate: b.rate }));
 }
 
 /**
- * Load the active 2026 general tax credit (AHK) via the Rule Resolver.
- * Falls back to the legacy constants if the resolver cannot resolve them.
+ * Load the requested year’s general tax credit (AHK) via the Rule Resolver.
+ * Only the original 2026 year has a legacy fallback.
  */
-function loadGeneralTaxCredit2026(): {
+function loadGeneralTaxCredit(year: TaxYear): {
   max: number;
   phaseOutThreshold: number;
   phaseOutRate: number;
@@ -109,8 +111,8 @@ function loadGeneralTaxCredit2026(): {
     type: "tax_credit",
     country: "NL",
     locale: "nl-NL",
-    year: 2026,
-    id: "nl.tax.ahk.2026",
+    year,
+    id: `nl.tax.ahk.${year}`,
   });
 
   if (obj?.data) {
@@ -131,6 +133,7 @@ function loadGeneralTaxCredit2026(): {
     }
   }
 
+  if (year !== 2026) throw new Error(`Missing AHK rules for ${year}`);
   return {
     max: AHK_2026.max,
     phaseOutThreshold: AHK_2026.phaseOutThreshold,
@@ -140,16 +143,16 @@ function loadGeneralTaxCredit2026(): {
 }
 
 /**
- * Load the active 2026 labour tax credit (AK) brackets via the Rule Resolver.
- * Falls back to the legacy constants if the resolver cannot resolve them.
+ * Load the requested year’s labour tax credit (AK) brackets via the Rule Resolver.
+ * Only the original 2026 year has a legacy fallback.
  */
-function loadLabourTaxCreditBrackets2026(): Array<{ upTo: number; base?: number; rate: number }> {
+function loadLabourTaxCreditBrackets(year: TaxYear): Array<{ upTo: number; base?: number; rate: number }> {
   const obj = resolveRule({
     type: "tax_credit",
     country: "NL",
     locale: "nl-NL",
-    year: 2026,
-    id: "nl.tax.ak.2026",
+    year,
+    id: `nl.tax.ak.${year}`,
   });
 
   if (obj?.data) {
@@ -165,25 +168,28 @@ function loadLabourTaxCreditBrackets2026(): Array<{ upTo: number; base?: number;
     }
   }
 
+  if (year !== 2026) throw new Error(`Missing AK rules for ${year}`);
   return AK_2026.brackets.map((b) => ({ upTo: b.upTo, base: b.base, rate: b.rate }));
 }
 
-/** Active 2026 Box 1 tax brackets. */
-const TAX_2026_BRACKETS = loadTaxBrackets2026();
+export type TaxYear = 2026 | 2027;
 
-/** Active 2026 general tax credit values. */
-const AHK_2026_VALUES = loadGeneralTaxCredit2026();
-
-/** Active 2026 labour tax credit brackets. */
-const AK_2026_BRACKETS = loadLabourTaxCreditBrackets2026();
+/** Resolve one year's rules; no silent fallback to another year. */
+export function getIncomeTaxRules(year: TaxYear) {
+  return {
+    brackets: loadTaxBrackets(year),
+    generalCredit: loadGeneralTaxCredit(year),
+    labourCreditBrackets: loadLabourTaxCreditBrackets(year),
+  };
+}
 
 /**
- * Calculate Box 1 income tax for 2026 (under AOW age).
+ * Calculate Box 1 income tax for the selected year (under AOW age).
  *
  * @param taxableIncome Yearly taxable income in EUR.
  * @returns The income tax amount, never negative.
  */
-export function calculateBox1Tax2026(taxableIncome: number): number {
+export function calculateBox1Tax(taxableIncome: number, year: TaxYear): number {
   if (!Number.isFinite(taxableIncome) || taxableIncome <= 0) {
     return 0;
   }
@@ -192,7 +198,7 @@ export function calculateBox1Tax2026(taxableIncome: number): number {
   let remaining = taxableIncome;
   let previousLimit = 0;
 
-  for (const bracket of TAX_2026_BRACKETS) {
+  for (const bracket of loadTaxBrackets(year)) {
     const limit = bracket.upTo === Infinity ? Infinity : bracket.upTo;
     const band = limit === Infinity ? remaining : Math.min(remaining, limit - previousLimit);
 
@@ -213,41 +219,42 @@ export function calculateBox1Tax2026(taxableIncome: number): number {
 }
 
 /**
- * Calculate the 2026 general tax credit (Algemene heffingskorting).
+ * Calculate the selected year’s general tax credit (Algemene heffingskorting).
  *
  * @param taxableIncome Yearly taxable income in EUR.
  * @returns The credit amount, never negative.
  */
-export function calculateGeneralTaxCredit2026(taxableIncome: number): number {
+export function calculateGeneralTaxCredit(taxableIncome: number, year: TaxYear): number {
+  const values = loadGeneralTaxCredit(year);
   if (!Number.isFinite(taxableIncome) || taxableIncome <= 0) {
     return 0;
   }
 
-  if (taxableIncome <= AHK_2026_VALUES.phaseOutThreshold) {
-    return AHK_2026_VALUES.max;
+  if (taxableIncome <= values.phaseOutThreshold) {
+    return values.max;
   }
 
-  if (taxableIncome >= AHK_2026_VALUES.cutOff) {
+  if (taxableIncome >= values.cutOff) {
     return 0;
   }
 
-  return Math.max(0, AHK_2026_VALUES.max - AHK_2026_VALUES.phaseOutRate * (taxableIncome - AHK_2026_VALUES.phaseOutThreshold));
+  return Math.max(0, values.max - values.phaseOutRate * (taxableIncome - values.phaseOutThreshold));
 }
 
 /**
- * Calculate the 2026 labour tax credit (Arbeidskorting).
+ * Calculate the selected year’s labour tax credit (Arbeidskorting).
  *
  * @param labourIncome Yearly labour income in EUR.
  * @returns The credit amount, never negative.
  */
-export function calculateLabourTaxCredit2026(labourIncome: number): number {
+export function calculateLabourTaxCredit(labourIncome: number, year: TaxYear): number {
   if (!Number.isFinite(labourIncome) || labourIncome <= 0) {
     return 0;
   }
 
   let previousUpTo = 0;
 
-  for (const bracket of AK_2026_BRACKETS) {
+  for (const bracket of loadLabourTaxCreditBrackets(year)) {
     if (labourIncome <= bracket.upTo || bracket.upTo === Infinity) {
       const base = bracket.base ?? 0;
       return Math.max(0, base + bracket.rate * (labourIncome - previousUpTo));
@@ -260,12 +267,12 @@ export function calculateLabourTaxCredit2026(labourIncome: number): number {
 }
 
 /**
- * Estimate the 2026 net yearly and monthly income.
+ * Estimate the selected year’s net yearly and monthly income.
  *
  * @param input The gross salary, pension rate and loonheffingskorting flag.
  * @returns A detailed TaxIncomeResult.
  */
-export function calculateNetIncomeEstimate2026(input: TaxIncomeInput): TaxIncomeResult {
+export function calculateNetIncomeEstimate(input: TaxIncomeInput, year: TaxYear): TaxIncomeResult {
   if (!Number.isFinite(input.grossMonthlySalary) || input.grossMonthlySalary < 0) {
     return {
       valid: false,
@@ -303,10 +310,13 @@ export function calculateNetIncomeEstimate2026(input: TaxIncomeInput): TaxIncome
 
   const taxableIncome = grossYearly - pensionAmount;
 
-  const incomeTax = calculateBox1Tax2026(taxableIncome);
-  const generalTaxCredit = input.applyLoonheffingskorting ? calculateGeneralTaxCredit2026(taxableIncome) : 0;
-  const labourTaxCredit = input.applyLoonheffingskorting ? calculateLabourTaxCredit2026(taxableIncome) : 0;
-  const totalCredits = generalTaxCredit + labourTaxCredit;
+  const incomeTax = calculateBox1Tax(taxableIncome, year);
+  const generalTaxCredit = input.applyLoonheffingskorting ? calculateGeneralTaxCredit(taxableIncome, year) : 0;
+  const labourTaxCredit = input.applyLoonheffingskorting ? calculateLabourTaxCredit(taxableIncome, year) : 0;
+  // For the new 2027 estimate, credits cannot create a negative tax bill.
+  const totalCredits = year === 2027
+    ? Math.min(incomeTax, generalTaxCredit + labourTaxCredit)
+    : generalTaxCredit + labourTaxCredit;
   const netYearly = taxableIncome - incomeTax + totalCredits;
   const netMonthly = netYearly / 12;
 
@@ -334,3 +344,9 @@ export function calculateNetIncomeEstimate2026(input: TaxIncomeInput): TaxIncome
     breakdown,
   };
 }
+
+// Backward-compatible 2026 entry points for the existing calculators.
+export const calculateBox1Tax2026 = (income: number) => calculateBox1Tax(income, 2026);
+export const calculateGeneralTaxCredit2026 = (income: number) => calculateGeneralTaxCredit(income, 2026);
+export const calculateLabourTaxCredit2026 = (income: number) => calculateLabourTaxCredit(income, 2026);
+export const calculateNetIncomeEstimate2026 = (input: TaxIncomeInput) => calculateNetIncomeEstimate(input, 2026);

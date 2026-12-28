@@ -1,4 +1,5 @@
 ---
+import { taxBracketDisplay } from "../lib/calculators/tax-display";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CrossSellCards from "../components/CrossSellCards.astro";
@@ -48,7 +49,7 @@ const initialEffectiveRate = initialResult.grossYearly > 0
   ? ((initialNetTax / initialResult.grossYearly) * 100).toFixed(1).replace(".", ",")
   : "0,0";
 
-const lastUpdated = "4 augustus 2026";
+const lastUpdated = "28 december 2026";
 
 const quickAmounts = [2500, 3000, 3500, 4000, 5000];
 
@@ -131,11 +132,11 @@ const faq = [
   },
   {
     question: "Welke tarieven gelden in 2026?",
-    answer: "Over inkomen tot € 38.441 betaal je 35,75%. Van € 38.441 tot € 75.518 is dat 37,56%. Boven € 75.518 geldt 49,50%. De algemene heffingskorting is maximaal € 3.115, de arbeidskorting maximaal € 5.685.",
+    answer: "Over inkomen tot € 38.883 betaal je 35,75%. Van € 38.883 tot € 78.426 is dat 37,56%. Boven € 78.426 geldt 49,50%. De algemene heffingskorting is maximaal € 3.115, de arbeidskorting maximaal € 5.685.",
   },
   {
     question: "Wat verandert er als mijn salaris stijgt?",
-    answer: "Je betaalt meer belasting over de extra euro's. Boven € 75.518 is dat 49,50%. Ook loopt de arbeidskorting sneller af, dus de netto winst per extra bruto euro wordt kleiner.",
+    answer: "Je betaalt meer belasting over de extra euro's. Boven € 78.426 is dat 49,50%. Ook loopt de arbeidskorting sneller af, dus de netto winst per extra bruto euro wordt kleiner.",
   },
   {
     question: "Wat is het verschil tussen deze pagina en de salaris calculator?",
@@ -223,13 +224,15 @@ const breadcrumbSchema = {
     <p>De berekening gebruikt de officiële Box 1 tarieven, algemene heffingskorting en arbeidskorting van de Belastingdienst voor 2026. Gebruik deze bruto-netto calculator voor een indicatie van je nettoloon 2026. Houd er rekening mee dat je loonstrook kan afwijken door cao, pensioen, bijtelling en persoonlijke factoren.</p>
   </section>
 
+  <p>Wil je vooruitkijken naar het volgende belastingjaar? Gebruik de <a href="/bruto-netto-2027/">bruto-netto calculator 2027</a>.</p>
+
   <CalculatorShell subtitle="Vul je bruto loon, pensioenpremie en loonheffingskorting in. Zie direct hoeveel je netto per maand en per jaar overhoudt.">
     <InputPanel title="Jouw situatie" slot="input">
       <div class="form-group">
         <label for="grossSalary">Bruto maandsalaris</label>
         <div class="input-prefix">
           <span class="prefix">&euro;</span>
-          <input type="number" id="grossSalary" value={defaultGross} min="0" step="1" />
+          <input type="number" id="grossSalary" data-salary-page="2026-fixed" value={defaultGross} min="0" step="1" />
         </div>
       </div>
 
@@ -292,9 +295,7 @@ const breadcrumbSchema = {
 
       <div class="result-brackets" id="resultBrackets">
         <div class="result-brackets-title">Belastingschijven 2026</div>
-        <div class="result-bracket-row"><span class="label">Tot € 38.441</span><span class="value">35,75%</span></div>
-        <div class="result-bracket-row"><span class="label">€ 38.441 – € 75.518</span><span class="value">37,56%</span></div>
-        <div class="result-bracket-row"><span class="label">Boven € 75.518</span><span class="value">49,50%</span></div>
+        {taxBracketDisplay(2026).map((bracket) => <div class="result-bracket-row"><span class="label">{bracket.label}</span><span class="value">{bracket.rate}</span></div>)}
       </div>
 
       <div class="result-comparison" id="lhkComparison">
@@ -343,9 +344,7 @@ const breadcrumbSchema = {
         <tr><th>Schijf</th><th>Inkomen</th><th>Tarief</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td>Tot € 38.441</td><td>35,75%</td></tr>
-        <tr><td>2</td><td>€ 38.441 - € 75.518</td><td>37,56%</td></tr>
-        <tr><td>3</td><td>Boven € 75.518</td><td>49,50%</td></tr>
+        {taxBracketDisplay(2026).map((bracket, index) => <tr><td>{index + 1}</td><td>{bracket.label}</td><td>{bracket.rate}</td></tr>)}
       </tbody>
     </table>
     <p>De percentages gelden voor mensen die de AOW-leeftijd nog niet hebben bereikt. Boven de 65 jaar gelden vaak lagere tarieven.</p>
@@ -438,204 +437,217 @@ const breadcrumbSchema = {
   import { getRecommendations } from "../lib/recommendations/engine";
   import { updateFinancialJourney } from "../lib/recommendations/client";
 
-  const grossInput = document.getElementById("grossSalary") as HTMLInputElement;
-  const pensionInput = document.getElementById("pensionAmount") as HTMLInputElement;
-  const lhCheckbox = document.getElementById("loonheffingskorting") as HTMLInputElement;
-  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
-  const heroSubtext = document.querySelector(".calc-result-panel-subtext") as HTMLElement;
-  const errorBox = document.getElementById("calcError") as HTMLElement;
-  const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
-  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+  function initSalaryCalculator() {
+    const pageMarker = document.querySelector<HTMLElement>('input[data-salary-page="2026-fixed"]');
+    if (!pageMarker || pageMarker.dataset.salaryInitialized === "true") return;
+    pageMarker.dataset.salaryInitialized = "true";
+    const grossInput = document.getElementById("grossSalary") as HTMLInputElement;
+    const pensionInput = document.getElementById("pensionAmount") as HTMLInputElement;
+    const lhCheckbox = document.getElementById("loonheffingskorting") as HTMLInputElement;
+    const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+    const heroSubtext = document.querySelector(".calc-result-panel-subtext") as HTMLElement;
+    const errorBox = document.getElementById("calcError") as HTMLElement;
+    const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
+    const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
 
-  const detailGross = document.getElementById("detailGross")!;
-  const detailGrossYear = document.getElementById("detailGrossYear")!;
-  const detailHoliday = document.getElementById("detailHoliday")!;
-  const detailPension = document.getElementById("detailPension")!;
-  const detailTaxable = document.getElementById("detailTaxable")!;
-  const detailTax = document.getElementById("detailTax")!;
-  const detailCredits = document.getElementById("detailCredits")!;
-  const detailNetTax = document.getElementById("detailNetTax")!;
-  const detailEffectiveRate = document.getElementById("detailEffectiveRate")!;
-  const detailNetYear = document.getElementById("detailNetYear")!;
-  const detailNetWithLhk = document.getElementById("detailNetWithLhk")!;
-  const detailNetWithoutLhk = document.getElementById("detailNetWithoutLhk")!;
-  const detailLhkBenefit = document.getElementById("detailLhkBenefit")!;
+    const detailGross = document.getElementById("detailGross")!;
+    const detailGrossYear = document.getElementById("detailGrossYear")!;
+    const detailHoliday = document.getElementById("detailHoliday")!;
+    const detailPension = document.getElementById("detailPension")!;
+    const detailTaxable = document.getElementById("detailTaxable")!;
+    const detailTax = document.getElementById("detailTax")!;
+    const detailCredits = document.getElementById("detailCredits")!;
+    const detailNetTax = document.getElementById("detailNetTax")!;
+    const detailEffectiveRate = document.getElementById("detailEffectiveRate")!;
+    const detailNetYear = document.getElementById("detailNetYear")!;
+    const detailNetWithLhk = document.getElementById("detailNetWithLhk")!;
+    const detailNetWithoutLhk = document.getElementById("detailNetWithoutLhk")!;
+    const detailLhkBenefit = document.getElementById("detailLhkBenefit")!;
 
-  const formatNumber = (n: number, decimals = 0): string =>
-    n.toFixed(decimals).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const formatNumber = (n: number, decimals = 0): string =>
+      n.toFixed(decimals).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-  function updateUseCases(gross: number, netMonthly: number, netYearly: number, grossYearly: number) {
-    document.querySelectorAll("[data-usecase]").forEach((card) => {
-      const desc = card.querySelector(".calc-use-cases-card-desc") as HTMLElement;
-      if (!desc) return;
-      const template = desc.dataset.template;
-      const fallback = desc.dataset.fallback || desc.textContent || "";
-      if (!template || template === fallback) return;
-      desc.textContent = fillTemplate(template, {
-        bruto: formatNumber(gross, 0),
-        bruto_jaar: formatNumber(grossYearly, 0),
-        netto: formatNumber(netMonthly, 0),
-        netto_jaar: formatNumber(netYearly, 0),
-      }, fallback);
-    });
-  }
-
-  function updateUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const gross = parseFloat(grossInput.value) || 0;
-    const pension = parseFloat(pensionInput.value) || 0;
-
-    if (gross > 0) params.set("bruto", gross.toString());
-    else params.delete("bruto");
-
-    if (pension > 0) params.set("pensioen", pension.toString());
-    else params.delete("pensioen");
-
-    params.set("lhk", lhCheckbox.checked ? "1" : "0");
-
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState(null, "", newUrl);
-  }
-
-  function calculate() {
-    const gross = parseFloat(grossInput.value);
-    const pension = parseFloat(pensionInput.value) || 0;
-    const hasLHK = lhCheckbox.checked;
-
-    if (!Number.isFinite(gross) || gross <= 0) {
-      errorBox.style.display = "block";
-      hero.textContent = "—";
-      heroSubtext.textContent = "—";
-      detailGross.textContent = "—";
-      detailGrossYear.textContent = "—";
-      detailHoliday.textContent = "—";
-      detailPension.textContent = "—";
-      detailTaxable.textContent = "—";
-      detailTax.textContent = "—";
-      detailCredits.textContent = "—";
-      detailNetTax.textContent = "—";
-      detailEffectiveRate.textContent = "—";
-      detailNetYear.textContent = "—";
-      detailNetWithLhk.textContent = "—";
-      detailNetWithoutLhk.textContent = "—";
-      detailLhkBenefit.textContent = "—";
-      return;
-    }
-
-    errorBox.style.display = "none";
-
-    const result = calculateNetIncomeEstimate2026({
-      grossMonthlySalary: gross,
-      pensionAmount: pension,
-      applyLoonheffingskorting: hasLHK,
-    });
-
-    if (!result.valid) {
-      errorBox.style.display = "block";
-      hero.textContent = "—";
-      heroSubtext.textContent = "—";
-      return;
-    }
-
-    const netTax = Math.max(0, result.incomeTax - result.totalCredits);
-    const effectiveRate =
-      result.grossYearly > 0
-        ? ((netTax / result.grossYearly) * 100).toFixed(1).replace(".", ",")
-        : "0,0";
-
-    hero.textContent = formatEuro(result.netMonthly, 0);
-    heroSubtext.textContent = `Je houdt ongeveer ${formatEuro(result.netMonthly, 0)} netto per maand over.`;
-    detailGross.textContent = formatEuro(gross, 0);
-    detailGrossYear.textContent = formatEuro(result.grossYearly, 0);
-    detailHoliday.textContent = formatEuro(result.breakdown.holidayPay, 0);
-    detailPension.textContent = formatEuro(result.breakdown.pensionAmount, 0);
-    detailTaxable.textContent = formatEuro(result.taxableIncome, 0);
-    detailTax.textContent = formatEuro(result.incomeTax, 0);
-    detailCredits.textContent = formatEuro(result.totalCredits, 0);
-    detailNetTax.textContent = formatEuro(netTax, 0);
-    detailEffectiveRate.textContent = `${effectiveRate}%`;
-    detailNetYear.textContent = formatEuro(result.netYearly, 0);
-
-    const resultNoLhk = calculateNetIncomeEstimate2026({
-      grossMonthlySalary: gross,
-      pensionAmount: pension,
-      applyLoonheffingskorting: false,
-    });
-    detailNetWithLhk.textContent = formatEuro(result.netMonthly, 0);
-    detailNetWithoutLhk.textContent = formatEuro(resultNoLhk.netMonthly, 0);
-    detailLhkBenefit.textContent = formatEuro(result.netMonthly - resultNoLhk.netMonthly, 0);
-
-    updateUseCases(gross, result.netMonthly, result.netYearly, result.grossYearly);
-
-    if (financialJourney) {
-      const recs = getRecommendations({
-        calculator: "bruto-netto",
-        values: { grossMonthly: gross, pensionAmount: pension, lhk: hasLHK ? 1 : 0 },
-        result,
+    function updateUseCases(gross: number, netMonthly: number, netYearly: number, grossYearly: number) {
+      document.querySelectorAll("[data-usecase]").forEach((card) => {
+        const desc = card.querySelector(".calc-use-cases-card-desc") as HTMLElement;
+        if (!desc) return;
+        const template = desc.dataset.template;
+        const fallback = desc.dataset.fallback || desc.textContent || "";
+        if (!template || template === fallback) return;
+        desc.textContent = fillTemplate(template, {
+          bruto: formatNumber(gross, 0),
+          bruto_jaar: formatNumber(grossYearly, 0),
+          netto: formatNumber(netMonthly, 0),
+          netto_jaar: formatNumber(netYearly, 0),
+        }, fallback);
       });
-      updateFinancialJourney(financialJourney, recs);
     }
 
-    updateUrl();
-  }
+    function updateUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const gross = parseFloat(grossInput.value) || 0;
+      const pension = parseFloat(pensionInput.value) || 0;
 
-  function applyUrlParams() {
-    const params = new URLSearchParams(window.location.search);
-    const gross = params.get("bruto");
-    const pension = params.get("pensioen");
-    const lhk = params.get("lhk");
+      if (gross > 0) params.set("bruto", gross.toString());
+      else params.delete("bruto");
 
-    if (gross !== null) grossInput.value = gross;
-    if (pension !== null) pensionInput.value = pension;
-    if (lhk !== null) lhCheckbox.checked = lhk === "1";
-  }
+      if (pension >= 0) params.set("pensioen", pension.toString());
+      else params.delete("pensioen");
 
-  function initQuickChips() {
-    document.querySelectorAll(".quick-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const amount = (btn as HTMLElement).dataset.amount;
-        if (amount) {
-          grossInput.value = amount;
-          grossInput.focus();
-          calculate();
+      params.set("lhk", lhCheckbox.checked ? "1" : "0");
+
+      const newUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState(window.history.state, "", newUrl);
+    }
+
+    function calculate() {
+      const gross = parseFloat(grossInput.value);
+      const pension = parseFloat(pensionInput.value) || 0;
+      const hasLHK = lhCheckbox.checked;
+
+      if (!Number.isFinite(gross) || gross <= 0) {
+        errorBox.style.display = "block";
+        hero.textContent = "—";
+        heroSubtext.textContent = "—";
+        detailGross.textContent = "—";
+        detailGrossYear.textContent = "—";
+        detailHoliday.textContent = "—";
+        detailPension.textContent = "—";
+        detailTaxable.textContent = "—";
+        detailTax.textContent = "—";
+        detailCredits.textContent = "—";
+        detailNetTax.textContent = "—";
+        detailEffectiveRate.textContent = "—";
+        detailNetYear.textContent = "—";
+        detailNetWithLhk.textContent = "—";
+        detailNetWithoutLhk.textContent = "—";
+        detailLhkBenefit.textContent = "—";
+        return;
+      }
+
+      errorBox.style.display = "none";
+
+      const result = calculateNetIncomeEstimate2026({
+        grossMonthlySalary: gross,
+        pensionAmount: pension,
+        applyLoonheffingskorting: hasLHK,
+      });
+
+      if (!result.valid) {
+        errorBox.style.display = "block";
+        hero.textContent = "—";
+        heroSubtext.textContent = "—";
+        return;
+      }
+
+      const netTax = Math.max(0, result.incomeTax - result.totalCredits);
+      const effectiveRate =
+        result.grossYearly > 0
+          ? ((netTax / result.grossYearly) * 100).toFixed(1).replace(".", ",")
+          : "0,0";
+
+      hero.textContent = formatEuro(result.netMonthly, 0);
+      heroSubtext.textContent = `Je houdt ongeveer ${formatEuro(result.netMonthly, 0)} netto per maand over.`;
+      detailGross.textContent = formatEuro(gross, 0);
+      detailGrossYear.textContent = formatEuro(result.grossYearly, 0);
+      detailHoliday.textContent = formatEuro(result.breakdown.holidayPay, 0);
+      detailPension.textContent = formatEuro(result.breakdown.pensionAmount, 0);
+      detailTaxable.textContent = formatEuro(result.taxableIncome, 0);
+      detailTax.textContent = formatEuro(result.incomeTax, 0);
+      detailCredits.textContent = formatEuro(result.totalCredits, 0);
+      detailNetTax.textContent = formatEuro(netTax, 0);
+      detailEffectiveRate.textContent = `${effectiveRate}%`;
+      detailNetYear.textContent = formatEuro(result.netYearly, 0);
+
+      const resultWithLhk = hasLHK ? result : calculateNetIncomeEstimate2026({
+        grossMonthlySalary: gross,
+        pensionAmount: pension,
+        applyLoonheffingskorting: true,
+      });
+      const resultNoLhk = calculateNetIncomeEstimate2026({
+        grossMonthlySalary: gross,
+        pensionAmount: pension,
+        applyLoonheffingskorting: false,
+      });
+      detailNetWithLhk.textContent = formatEuro(resultWithLhk.netMonthly, 0);
+      detailNetWithoutLhk.textContent = formatEuro(resultNoLhk.netMonthly, 0);
+      detailLhkBenefit.textContent = formatEuro(resultWithLhk.netMonthly - resultNoLhk.netMonthly, 0);
+
+      updateUseCases(gross, result.netMonthly, result.netYearly, result.grossYearly);
+
+      if (financialJourney) {
+        const recs = getRecommendations({
+          calculator: "bruto-netto",
+          values: { grossMonthly: gross, pensionAmount: pension, lhk: hasLHK ? 1 : 0 },
+          result,
+        });
+        updateFinancialJourney(financialJourney, recs);
+      }
+
+      updateUrl();
+    }
+
+    function applyUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const gross = params.get("bruto");
+      const pension = params.get("pensioen");
+      const lhk = params.get("lhk");
+
+      if (gross !== null) grossInput.value = gross;
+      if (pension !== null) pensionInput.value = pension;
+      if (lhk !== null) lhCheckbox.checked = lhk === "1";
+    }
+
+    function initQuickChips() {
+      document.querySelectorAll(".quick-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const amount = (btn as HTMLElement).dataset.amount;
+          if (amount) {
+            grossInput.value = amount;
+            grossInput.focus();
+            calculate();
+          }
+        });
+      });
+    }
+
+    function initCopyLink() {
+      copyLinkBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
+          const originalText = textEl.textContent || "Deel deze berekening";
+          textEl.textContent = "Link gekopieerd";
+          copyLinkBtn.classList.add("copy-link-success");
+          setTimeout(() => {
+            textEl.textContent = originalText;
+            copyLinkBtn.classList.remove("copy-link-success");
+          }, 2000);
+        } catch (err) {
+          console.error("Kon link niet kopiëren", err);
         }
       });
-    });
-  }
+    }
 
-  function initCopyLink() {
-    copyLinkBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
-        const originalText = textEl.textContent || "Deel deze berekening";
-        textEl.textContent = "Link gekopieerd";
-        copyLinkBtn.classList.add("copy-link-success");
-        setTimeout(() => {
-          textEl.textContent = originalText;
-          copyLinkBtn.classList.remove("copy-link-success");
-        }, 2000);
-      } catch (err) {
-        console.error("Kon link niet kopiëren", err);
+    applyUrlParams();
+    calculate();
+    initQuickChips();
+    initCopyLink();
+
+    grossInput.addEventListener("input", calculate);
+    pensionInput.addEventListener("input", calculate);
+    lhCheckbox.addEventListener("change", calculate);
+    grossInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        calculate();
+        grossInput.blur();
       }
     });
   }
 
-  applyUrlParams();
-  calculate();
-  initQuickChips();
-  initCopyLink();
-
-  grossInput.addEventListener("input", calculate);
-  pensionInput.addEventListener("input", calculate);
-  lhCheckbox.addEventListener("change", calculate);
-  grossInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      calculate();
-      grossInput.blur();
-    }
-  });
+  initSalaryCalculator();
+  document.addEventListener("astro:page-load", initSalaryCalculator);
 </script>
 
 <style>

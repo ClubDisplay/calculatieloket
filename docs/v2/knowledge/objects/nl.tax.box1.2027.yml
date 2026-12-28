@@ -1,0 +1,46 @@
+id: nl.tax.box1.2027
+type: tax_bracket
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Box 1 inkomstenbelasting 2027
+description:
+  nl-NL: Inkomstenbelastingschijven voor 2027 voor personen onder de AOW-leeftijd.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2026-12-28'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Box 1 tarieven
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2026-12-28'
+relationships:
+  - relation: used_by
+    target: calculator.bruto-netto-2027
+    description: Gebruikt door Bruto Netto 2027.
+used_by:
+  - calculator.bruto-netto-2027
+version: '2027-01-01'
+tags:
+  - tax
+  - box1
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: Tarieven gelden voor personen die de AOW-leeftijd nog niet hebben bereikt.
+data:
+  year: 2027
+  currency: EUR
+  applies_to: income_under_aow_age
+  brackets:
+    - up_to: 39337
+      rate: 0.3584
+    - up_to: 80819
+      rate: 0.3802
+    - up_to: null
+      rate: 0.495

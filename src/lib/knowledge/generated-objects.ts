@@ -1409,6 +1409,66 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.tax.ahk.2027",
+    "type": "tax_credit",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Algemene heffingskorting 2027"
+    },
+    "description": {
+      "nl-NL": "Algemene heffingskorting voor 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2026-12-28",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Algemene heffingskorting 2027",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2026-12-28"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.bruto-netto-2027",
+        "description": "Gebruikt door Bruto Netto 2027."
+      }
+    ],
+    "used_by": [
+      "calculator.bruto-netto-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "tax",
+      "tax_credit",
+      "ahk",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De algemene heffingskorting wordt afgebouwd vanaf een inkomen van € 30.910 en is nul vanaf € 80.820."
+    },
+    "data": {
+      "credit_type": "general_tax_credit",
+      "currency": "EUR",
+      "max": 3164,
+      "phase_out": {
+        "threshold": 30910,
+        "rate": 0.0634
+      },
+      "cut_off": 80820
+    }
+  },
+  {
     "id": "nl.tax.ak.2026",
     "type": "tax_credit",
     "country": "NL",
@@ -1502,6 +1562,87 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.tax.ak.2027",
+    "type": "tax_credit",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Arbeidskorting 2027"
+    },
+    "description": {
+      "nl-NL": "Arbeidskorting voor 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2026-12-28",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Arbeidskorting 2027",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2026-12-28"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.bruto-netto-2027",
+        "description": "Gebruikt door Bruto Netto 2027."
+      }
+    ],
+    "used_by": [
+      "calculator.bruto-netto-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "tax",
+      "tax_credit",
+      "ak",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De arbeidskorting wordt afgebouwd vanaf een inkomen van € 47.784."
+    },
+    "data": {
+      "credit_type": "labour_tax_credit",
+      "currency": "EUR",
+      "max": 5791,
+      "brackets": [
+        {
+          "up_to": 12438,
+          "rate": 0.08273
+        },
+        {
+          "up_to": 26865,
+          "base": 1029,
+          "rate": 0.30297
+        },
+        {
+          "up_to": 47784,
+          "base": 5400,
+          "rate": 0.01869
+        },
+        {
+          "up_to": 136740,
+          "base": 5791,
+          "rate": -0.0651
+        },
+        {
+          "up_to": null,
+          "base": 0,
+          "rate": 0
+        }
+      ]
+    }
+  },
+  {
     "id": "nl.tax.box1.2026",
     "type": "tax_bracket",
     "country": "NL",
@@ -1573,6 +1714,74 @@ export const generatedKnowledgeObjects = [
         {
           "up_to": 78426,
           "rate": 0.3756
+        },
+        {
+          "up_to": null,
+          "rate": 0.495
+        }
+      ]
+    }
+  },
+  {
+    "id": "nl.tax.box1.2027",
+    "type": "tax_bracket",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Box 1 inkomstenbelasting 2027"
+    },
+    "description": {
+      "nl-NL": "Inkomstenbelastingschijven voor 2027 voor personen onder de AOW-leeftijd."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2026-12-28",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Box 1 tarieven",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2026-12-28"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.bruto-netto-2027",
+        "description": "Gebruikt door Bruto Netto 2027."
+      }
+    ],
+    "used_by": [
+      "calculator.bruto-netto-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "tax",
+      "box1",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "Tarieven gelden voor personen die de AOW-leeftijd nog niet hebben bereikt."
+    },
+    "data": {
+      "year": 2027,
+      "currency": "EUR",
+      "applies_to": "income_under_aow_age",
+      "brackets": [
+        {
+          "up_to": 39337,
+          "rate": 0.3584
+        },
+        {
+          "up_to": 80819,
+          "rate": 0.3802
         },
         {
           "up_to": null,
