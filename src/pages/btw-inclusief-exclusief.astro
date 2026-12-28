@@ -1,4 +1,5 @@
 ---
+import Scenario from "../components/Scenario.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CrossSellCards from "../components/CrossSellCards.astro";
@@ -18,8 +19,8 @@ import { calculateBtw } from "../lib/calculators/btw";
 import { getRecommendations } from "../lib/recommendations/engine";
 import { formatEuro } from "../lib/format/currency";
 
-const title = "Inclusief en exclusief btw: verschil en berekening | Calculatieloket.nl";
-const description = "Wat is het verschil tussen inclusief en exclusief btw? Bekijk formules, een bedragentabel en factuurvoorbeelden en reken direct om met 21%, 9% of 0%.";
+const title = "Btw inclusief en exclusief berekenen | 21%, 9% en 0%";
+const description = "Reken bedragen om van inclusief naar exclusief btw of andersom. Controleer meteen een factuur met zowel 21% als 9% btw.";
 
 const defaultAmount = 100;
 const defaultRate = 21;
@@ -261,7 +262,7 @@ const breadcrumbSchema = {
 
       <InlineSources title="Gebruikte bronnen" items={sources} />
 
-      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" aria-label="Deel deze berekening">
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
         <span class="copy-link-icon" aria-hidden="true">🔗</span>
         <span class="copy-link-text">Deel deze berekening</span>
       </button>
@@ -281,6 +282,8 @@ const breadcrumbSchema = {
       lastUpdated={lastUpdated}
     />
   </CalculatorShell>
+
+  <Scenario kind="vat" />
 
   <div class="calculator-card calc-content" id="calculator-content">
     <KennisbankLink href="/kennisbank/btw-berekenen-uitleg/" label="BTW berekenen: complete uitleg" description="Inclusief vs exclusief en de formules in beide richtingen." />
@@ -468,8 +471,8 @@ const breadcrumbSchema = {
     });
   }
 
-  function updateUrl() {
-    const params = new URLSearchParams(window.location.search);
+  function getShareUrl() {
+    const params = new URLSearchParams();
     const amount = parseFloat(amountInput.value) || 0;
 
     if (amount > 0) params.set("bedrag", amount.toString());
@@ -479,7 +482,7 @@ const breadcrumbSchema = {
     params.set("richting", direction);
 
     const newUrl = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState(null, "", newUrl);
+    return new URL(newUrl, window.location.origin).href;
   }
 
   function calculate() {
@@ -517,7 +520,6 @@ const breadcrumbSchema = {
       });
       updateFinancialJourney(financialJourney, recs);
     }
-    updateUrl();
   }
 
   function applyUrlParams() {
@@ -563,7 +565,7 @@ const breadcrumbSchema = {
   function initCopyLink() {
     copyLinkBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(getShareUrl());
         const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
         const originalText = textEl.textContent || "Deel deze berekening";
         textEl.textContent = "Link gekopieerd";

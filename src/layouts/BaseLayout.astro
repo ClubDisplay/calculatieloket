@@ -1,6 +1,4 @@
 ---
-import ClientRouter from "astro/components/ClientRouter.astro";
-import CookieConsent from "../components/CookieConsent.astro";
 import { getCategoryList } from "../lib/calculators/registry";
 
 const { title, description } = Astro.props;
@@ -8,42 +6,11 @@ const categoryList = getCategoryList();
 const containerClass = Astro.props.containerClass ?? "container";
 const noindex = Astro.props.noindex ?? false;
 const redirectTo = Astro.props.redirectTo;
-const adsenseId = import.meta.env.PUBLIC_ADSENSE_ID;
-const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === "true";
-const cookiebotId = import.meta.env.PUBLIC_COOKIEBOT_ID;
+const adsenseId = "ca-pub-6003900314370739";
+const adsEnabled = import.meta.env.PROD && import.meta.env.PUBLIC_ADS_ENABLED !== "false"
+  && !noindex && !redirectTo
+  && !/^\/(demo|404|contact|privacy|cookies|disclaimer|onderhoud|over-ons)(\/|$|\.)/.test(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, "https://calculatieloket.nl").href;
-const adsenseInlineScript = adsenseId
-  ? `window.__ADSENSE_ID__ = ${JSON.stringify(adsenseId)};
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-gtag("consent", "default", {
-  ad_storage: "denied",
-  analytics_storage: "denied",
-  ad_user_data: "denied",
-  ad_personalization: "denied",
-});
-
-function loadAdSense() {
-  if (window.__ADSENSE_LOADED__ || !window.__ADSENSE_ID__) return;
-  window.__ADSENSE_LOADED__ = true;
-  const s = document.createElement("script");
-  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + window.__ADSENSE_ID__;
-  s.async = true;
-  s.crossOrigin = "anonymous";
-  document.head.appendChild(s);
-}
-
-function loadAdsAfterConsent() {
-  if (window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.marketing) {
-    loadAdSense();
-  }
-}
-
-window.CookiebotOnConsentReady = loadAdsAfterConsent;
-window.CookiebotOnAccept = loadAdsAfterConsent;
-loadAdsAfterConsent();`
-  : "";
-
 const pathname = Astro.url.pathname;
 const isCurrentPage = (href: string) => {
   if (href === "/") return pathname === "/";
@@ -82,21 +49,24 @@ const jsonLd = {
       </>
     )}
     <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#2563eb" />
     <meta name="google-site-verification" content="TRZKC7ND9bcmpINNlT34pqz7ZpoI5C_xIXV-Ypg903c" />
     {!redirectTo && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {adsEnabled && cookiebotId && (
+    {adsEnabled && (
       <>
-        <script is:inline data-cookieconsent="ignore" set:html={adsenseInlineScript}></script>
-        <script
-          is:inline
-          id="Cookiebot"
-          src="https://consent.cookiebot.com/uc.js"
-          data-cbid={cookiebotId}
-          data-blockingmode="auto"
-          type="text/javascript"
-        ></script>
+        <meta name="google-adsense-account" content={adsenseId} />
+        <!-- Google Privacy & Messaging serves the published European consent message. -->
+        <script is:inline define:vars={{ adsenseId }}>
+          if (location.hostname === "calculatieloket.nl" && location.protocol === "https:" && !location.search) {
+            const tag = document.createElement("script");
+            tag.async = true;
+            tag.crossOrigin = "anonymous";
+            tag.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + adsenseId;
+            document.head.appendChild(tag);
+          }
+        </script>
       </>
     )}
     <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
@@ -114,7 +84,7 @@ const jsonLd = {
       }
     </script>
 
-    <ClientRouter />
+    <!-- Full navigation keeps form initialisation and Google consent scoped to each page. -->
 
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -132,14 +102,6 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://calculatieloket.nl/og-1200x630.png" />
     <meta name="twitter:image:alt" content="Calculatieloket.nl — gratis online calculators voor salaris, btw, hypotheek en toeslagen" />
-
-    {adsEnabled && (
-      <>
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://googleads.g.doubleclick.net" />
-        <link rel="preconnect" href="https://tpc.googlesyndication.com" />
-      </>
-    )}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
@@ -517,7 +479,7 @@ const jsonLd = {
         <p>&copy; {new Date().getFullYear()} Calculatieloket.nl &mdash; Snelle, duidelijke online calculators &middot; Gebaseerd op officiële bronnen</p>
       </div>
     </footer>
-    <CookieConsent />
+
 
     <script is:inline>
       (function () {

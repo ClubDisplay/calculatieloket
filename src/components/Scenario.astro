@@ -1,0 +1,58 @@
+---
+import { scenarios, compare, type Scenario } from "../lib/scenarios";
+interface Props { kind: Scenario }
+const { kind } = Astro.props;
+const item = scenarios[kind];
+const amounts = compare(kind, [...item.values]);
+const euros = new Intl.NumberFormat("nl-NL", {style:"currency",currency:"EUR"});
+---
+<section id="vergelijk" data-kind={kind} aria-labelledby="variant">
+  <h2 id="variant">{item.title}</h2>
+  <p>{item.note}</p>
+  <fieldset>
+    <legend>Pas de voorbeeldbedragen aan</legend>
+    {item.fields.map((field,i) => {
+      const months = kind === "benefits" && i === 2;
+      return <label>{field}
+        <input type="number" required min={months ? 1 : 0} max={months ? 12 : kind === "mortgage" && i > 0 ? 100 : 1000000000} step={months ? 1 : 0.01} value={item.values[i]} />
+      </label>
+    })}
+  </fieldset>
+  <div aria-live="polite">
+    <p hidden data-error></p>
+    <dl>{item.labels.map((label,i)=><div><dt>{label}</dt><dd>{euros.format(amounts[i])}</dd></div>)}</dl>
+  </div>
+  <p><strong>Rekenvoorbeeld</strong> · {item.example}</p>
+  <a href={item.link}>{item.more}</a> · <small>28 december 2026</small>
+</section>
+<script>
+  import { compare, type Scenario } from "../lib/scenarios";
+  const box = document.querySelector<HTMLElement>("#vergelijk");
+  if (box) {
+    const inputs = Array.from(box.querySelectorAll("input"));
+    const euros = new Intl.NumberFormat("nl-NL",{style:"currency", currency:"EUR"});
+    const update = () => {
+      const invalid = inputs.find(input => !input.validity.valid);
+      const error = box.querySelector<HTMLElement>("[data-error]")!;
+      error.hidden = !invalid;
+      error.textContent = invalid?.validationMessage ?? "";
+      box.querySelector("dl")!.hidden = !!invalid;
+      if (invalid) return;
+      const amounts = compare(box.dataset.kind as Scenario, inputs.map(input => input.valueAsNumber));
+      box.querySelectorAll("dd").forEach((el,i) => el.textContent = euros.format(amounts[i]));
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+</script>
+<style>
+  section{margin:2rem auto;padding:clamp(1rem,3vw,2rem);background:#f1f7ff;border:1px solid #c7defa;border-radius:1rem;color:#153356;line-height:1.55;scroll-margin-top:6rem}
+  h2{margin-top:0;font-size:1.4rem}
+  fieldset,dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;border:none;margin:1rem 0;padding:0;min-width:0}
+  dl[hidden]{display:none}
+  legend{margin-bottom:.75rem;font-weight:700}
+  label{display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
+  input{width:100%;min-width:0;box-sizing:border-box;font:inherit;border:1px solid #768aa3;border-radius:.5rem;padding:.65rem;background:white;color:#153356}
+  dd{margin:0;font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+  a{color:#174bab;text-decoration:underline}
+</style>

@@ -296,7 +296,7 @@ const breadcrumbSchema = {
 
       <InlineSources title="Gebruikte bronnen" items={sources} />
 
-      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" aria-label="Deel deze berekening">
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
         <span class="copy-link-icon" aria-hidden="true">🔗</span>
         <span class="copy-link-text">Deel deze berekening</span>
       </button>
@@ -680,11 +680,10 @@ const breadcrumbSchema = {
       });
       updateFinancialJourney(financialJourney, recs);
     }
-    updateUrl(inputs);
   }
 
-  function updateUrl(inputs: ReturnType<typeof getInputs>) {
-    const url = new URL(window.location.href);
+  function getShareUrl(inputs: ReturnType<typeof getInputs>) {
+    const url = new URL(window.location.pathname, window.location.origin);
     url.searchParams.set("netto", String(inputs.net));
     url.searchParams.set("dagen", String(inputs.days));
     url.searchParams.set("uren", String(inputs.hours));
@@ -696,7 +695,7 @@ const breadcrumbSchema = {
     else url.searchParams.delete("startersaftrek");
     if (inputs.mkb) url.searchParams.set("mkb", "1");
     else url.searchParams.delete("mkb");
-    window.history.replaceState({}, "", url.toString());
+    return url.toString();
   }
 
   function applyUrlParams() {
@@ -761,7 +760,7 @@ const breadcrumbSchema = {
   function initCopyLink() {
     copyLinkBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(getShareUrl(getInputs()));
         copyLinkBtn.classList.add("copy-link-success");
         const text = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
         const original = text.textContent;

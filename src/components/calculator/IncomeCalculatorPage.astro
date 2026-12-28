@@ -279,7 +279,7 @@ const articleSchema = articleIsoDate
         <div class="result-row result-row-total"><span class="label">Voordeel per maand</span><span class="value" id="detailLhkBenefit">{formatEuro(initialResult.netMonthly - initialNoLhkResult.netMonthly, 0)}</span></div>
       </div>
 
-      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" aria-label="Deel deze berekening">
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
         <span class="copy-link-icon" aria-hidden="true">🔗</span>
         <span class="copy-link-text">Deel deze berekening</span>
       </button>
@@ -376,8 +376,8 @@ const articleSchema = articleIsoDate
       });
     }
 
-    function updateUrl() {
-      const params = new URLSearchParams(window.location.search);
+    function getShareUrl() {
+      const params = new URLSearchParams();
       const gross = parseFloat(grossInput.value) || 0;
       const pension = parseFloat(pensionInput.value) || 0;
 
@@ -390,7 +390,7 @@ const articleSchema = articleIsoDate
       params.set("lhk", lhCheckbox.checked ? "1" : "0");
 
       const newUrl = `${window.location.pathname}?${params.toString()}`;
-      window.history.replaceState(window.history.state, "", newUrl);
+      return new URL(newUrl, window.location.origin).href;
     }
 
     function calculate() {
@@ -478,7 +478,6 @@ const articleSchema = articleIsoDate
         updateFinancialJourney(financialJourney, recs);
       }
 
-      updateUrl();
     }
 
     function applyUrlParams() {
@@ -508,7 +507,7 @@ const articleSchema = articleIsoDate
     function initCopyLink() {
       copyLinkBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          await navigator.clipboard.writeText(getShareUrl());
           const textEl = copyLinkBtn.querySelector(".copy-link-text");
           const originalText = textEl.textContent || "Deel deze berekening";
           textEl.textContent = "Link gekopieerd";
