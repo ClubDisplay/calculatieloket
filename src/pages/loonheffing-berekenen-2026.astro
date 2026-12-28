@@ -1,4 +1,5 @@
 ---
+import { taxBracketDisplay } from "../lib/calculators/tax-display";
 import IncomeCalculatorPage from "../components/calculator/IncomeCalculatorPage.astro";
 import type { UseCaseItem, CrossSellItem, SourceItem } from "../components/calculator/IncomeCalculatorPage.astro";
 import { calculateNetIncomeEstimate2026 } from "../lib/calculators/tax";
@@ -94,7 +95,7 @@ const faq = [
   },
   {
     question: "Hoeveel loonheffing betaal ik in 2026?",
-    answer: "Dat hangt af van je inkomen. Over inkomen tot € 38.441 betaal je 35,75%, over € 38.441 tot € 75.518 37,56% en boven € 75.518 49,50%. De heffingskortingen verlagen het uiteindelijke bedrag.",
+    answer: "Dat hangt af van je inkomen. Over inkomen tot € 38.883 betaal je 35,75%, over € 38.883 tot € 78.426 37,56% en boven € 78.426 49,50%. De heffingskortingen verlagen het uiteindelijke bedrag.",
   },
   {
     question: "Wat is het verschil tussen loonheffing en loonheffingskorting?",
@@ -160,9 +161,7 @@ const breadcrumbs = [
     <table class="rate-table">
       <thead><tr><th>Schijf</th><th>Inkomen</th><th>Tarief</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>Tot € 38.441</td><td>35,75%</td></tr>
-        <tr><td>2</td><td>€ 38.441 - € 75.518</td><td>37,56%</td></tr>
-        <tr><td>3</td><td>Boven € 75.518</td><td>49,50%</td></tr>
+        {taxBracketDisplay(2026).map((bracket, index) => <tr><td>{index + 1}</td><td>{bracket.label}</td><td>{bracket.rate}</td></tr>)}
       </tbody>
     </table>
 

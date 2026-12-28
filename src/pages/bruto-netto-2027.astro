@@ -1,0 +1,63 @@
+---
+import IncomeCalculatorPage from "../components/calculator/IncomeCalculatorPage.astro";
+import { calculateNetIncomeEstimate, getIncomeTaxRules } from "../lib/calculators/tax";
+import { taxBracketDisplay } from "../lib/calculators/tax-display";
+import { formatEuro } from "../lib/format/currency";
+
+const year = 2027;
+const title = "Bruto netto salaris 2027 berekenen | Calculatieloket.nl";
+const description = "Bereken een indicatie van je nettoloon in 2027 inclusief 8% vakantiegeld, pensioen en heffingskortingen. Met officiële tarieven van de Belastingdienst.";
+const rules = getIncomeTaxRules(year);
+const sources = [
+  { label: "Officiële bron", title: "Belastingdienst — Box 1 tarieven 2027", description: "Tarieven voor inkomen uit werk en woning.", href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1" },
+  { label: "Officiële bron", title: "Belastingdienst — Algemene heffingskorting 2027", description: "De officiële bedragen en afbouw.", href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027" },
+  { label: "Officiële bron", title: "Belastingdienst — Arbeidskorting 2027", description: "De officiële opbouw en afbouw.", href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027" },
+];
+const faq = [
+  { question: "Voor wie is deze berekening bedoeld?", answer: "Voor iemand die in 2027 de AOW-leeftijd nog niet bereikt, het hele jaar in Nederland werkt en alleen het ingevoerde loon ontvangt. Andere inkomsten, aftrekposten of omstandigheden kunnen de uitkomst veranderen." },
+  { question: "Wordt vakantiegeld meegerekend?", answer: "Ja. De berekening telt 8% vakantiegeld bij het jaarsalaris op en deelt het netto jaarbedrag door twaalf. Een reguliere loonstrook zonder uitbetaling van vakantiegeld kan daarom lager zijn." },
+  { question: "Kan ik mijn salaris over 2026 berekenen?", answer: "Ja, gebruik de aparte bruto-netto 2026 calculator. De schijven en kortingen zijn per jaar verschillend." },
+];
+const howTo = { name: "Bruto netto salaris berekenen 2027", description, steps: [
+  { name: "Vul bruto salaris in", text: "Voer je vaste bruto maandsalaris zonder vakantiegeld in." },
+  { name: "Vul je pensioenpremie in", text: "Voer het werknemersdeel per maand in." },
+  { name: "Kies loonheffingskorting", text: "Pas deze toe indien van toepassing." },
+  { name: "Bekijk je resultaat", text: "Bekijk de indicatie van het gemiddelde netto maand- en jaarbedrag." },
+] };
+const examples = [2500, 3500, 5000, 7000].map(gross => ({ gross, result: calculateNetIncomeEstimate({ grossMonthlySalary: gross, pensionAmount: 0, applyLoonheffingskorting: true }, year) }));
+---
+<IncomeCalculatorPage
+  title={title}
+  description={description}
+  h1="Bruto netto salaris berekenen 2027"
+  pageTitle="Bruto netto 2027"
+  intro={["Bereken hoeveel je in 2027 gemiddeld netto overhoudt. De calculator telt 8% vakantiegeld mee en houdt rekening met de opgegeven pensioenpremie en loonheffingskorting.", 'Wil je een berekening over het vorige jaar? Gebruik de <a href="/bruto-netto-2026/">bruto-netto calculator 2026</a>.']}
+  breadcrumbs={[{label:"Home",href:"/"},{label:"Inkomen",href:"/categorie/inkomen/"},{label:"Bruto netto 2027",current:true}]}
+  sources={sources}
+  useCases={[{ id:"2026",title:"2026 vergelijken",description:"Bekijk de berekening over 2026.",template:"Vergelijk je bruto salaris van {{bruto}} met de tarieven van 2026.",href:"/bruto-netto-2026/",accent:"#2563eb" }]}
+  crossSell={[{ href:"/bruto-netto-2026/", title:"Bruto netto 2026", description:"Vergelijk met het voorgaande belastingjaar.", accent:"#2563eb" }]}
+  relatedLinks={[{href:"/bruto-netto-2026/",label:"Bruto netto salaris 2026"},{href:"/salaris-calculator/",label:"Salaris vergelijken 2026"}]}
+  faq={faq}
+  howTo={howTo}
+  calculatorKey="bruto-netto-2027"
+  taxYear={2027}
+  lastUpdated="28 december 2026"
+  resultTitle="Nettoloon 2027"
+  heroLabel="Gemiddeld netto per maand (incl. vakantiegeld)"
+  footerDisclaimer="Indicatieve jaarberekening voor 2027, voor iemand onder de AOW-leeftijd. Het netto maandbedrag is een gemiddelde inclusief vakantiegeld; je loonstrook kan afwijken. Raadpleeg bij belangrijke beslissingen een adviseur."
+>
+  <Fragment slot="content">
+    <h2>Belastingschijven 2027</h2>
+    <p>Voor inwoners die nog niet de AOW-leeftijd bereiken gelden de volgende Box 1 tarieven:</p>
+    <table class="rate-table"><thead><tr><th>Schijf</th><th>Inkomen</th><th>Tarief</th></tr></thead><tbody>
+      {taxBracketDisplay(year).map((bracket, index) => <tr><td>{index + 1}</td><td>{bracket.label}</td><td>{bracket.rate}</td></tr>)}
+    </tbody></table>
+    <p>De algemene heffingskorting bedraagt maximaal {formatEuro(rules.generalCredit.max)} en de arbeidskorting maximaal {formatEuro(rules.labourCreditBrackets[3].base ?? 0)}. Beide kortingen zijn afhankelijk van je inkomen.</p>
+    <h2>Voorbeelden nettoloon 2027</h2>
+    <p>Met loonheffingskorting, zonder pensioenpremie, inclusief 8% vakantiegeld:</p>
+    <table class="rate-table"><thead><tr><th>Bruto per maand</th><th>Gemiddeld netto per maand</th></tr></thead><tbody>
+      {examples.map(({gross,result}) => <tr><td>{formatEuro(gross)}</td><td>{formatEuro(result.netMonthly)}</td></tr>)}
+    </tbody></table>
+    <p>Deze berekening gebruikt de gepubliceerde tarieven voor 2027. Een loonstrook, afronding of andere persoonlijke factoren kunnen afwijken.</p>
+  </Fragment>
+</IncomeCalculatorPage>
