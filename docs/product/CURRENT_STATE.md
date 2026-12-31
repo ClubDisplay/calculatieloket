@@ -2,15 +2,15 @@
 
 > **Datum:** 2026-12-31
 > **Laatst bijgewerkt:** 2026-12-31
-> **Laatste main commit:** `58f4a54136df8c81f6956af509f1de096161615f`
+> **Laatste main commit:** `17a1d7b295e456f8369b8c9b5c548f7343c018b5`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste productiewijziging** | PR #92 — AdSense/CMP, vergelijkingen en 404-pagina |
-| **Huidige sprint** | SEO: interne links, kennisbankbreadcrumbs en actuele tellingen; publicatie goedgekeurd |
+| **Laatste productiewijziging** | PR #93 — interne links, kennisbankbreadcrumbs en actuele tellingen |
+| **Huidige sprint** | SEO-verbetering afgerond en gevalideerd op productie |
 | **Calculators** | 13 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
@@ -20,7 +20,7 @@
 | **Teststatus** | 275/275 tests geslaagd (17 testbestanden) |
 | **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 275 tests, 42 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
-| **Publicatie** | Goedgekeurd door Barry; PR- en productieprocedure wordt gevolgd |
+| **Publicatie** | PR #93 gemerged; één Cloudflare-deploy geslaagd (`807bf154`) |
 
 ---
 

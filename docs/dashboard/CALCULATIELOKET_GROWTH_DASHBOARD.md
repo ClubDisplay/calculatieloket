@@ -12,15 +12,16 @@
 | Onderdeel | Status | Laatste controle | Opmerking |
 |---|---|---|---|
 | Productie-URL | Live | 2026-12-31 | https://calculatieloket.nl/ |
-| Productie main commit | `58f4a54` | 2026-12-31 | PR #92 |
+| Productie main commit | `17a1d7b` | 2026-12-31 | PR #93 |
 | Actieve calculators | 13 | 2026-12-31 | Op basis van de Atlas-registry |
 | Astro-routes | 42 | 2026-12-31 | 40 sitemap-URL's plus demo en 404 |
 | Sitemap | 40 canonieke URL's | 2026-12-31 | GSC: succesvol gelezen met 40 ontdekte pagina's |
-| Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links lokaal verbeterd |
+| Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links live gevalideerd |
 | Knowledge Objects | 28 | 2026-12-31 | `docs/v2/knowledge/objects/` |
 | Laatste bekende tests | 275/275 passed | 2026-12-31 | 17 testbestanden |
 | Laatste bekende build | Groen; 42 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Publicatie goedgekeurd; nog niet gedeployed | 2026-12-31 | PR- en productieprocedure wordt gevolgd |
+| Huidige wijziging | Live | 2026-12-31 | PR #93; alle 24 gewijzigde pagina's gecontroleerd |
+| Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://807bf154.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 
 ---
