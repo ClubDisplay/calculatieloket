@@ -7,6 +7,7 @@ import CategoryIntro from "../../components/category/CategoryIntro.astro";
 import CategoryFaq from "../../components/category/CategoryFaq.astro";
 import CategorySources from "../../components/category/CategorySources.astro";
 import RelatedCategories from "../../components/category/RelatedCategories.astro";
+import CrossSellCards from "../../components/CrossSellCards.astro";
 import {
   getCategoryList,
   getCalculatorsByCategory,
@@ -129,6 +130,15 @@ const faqSchema = {
       De <a href="/btw-inclusief-exclusief/">BTW inclusief/exclusief</a> calculator geeft je de meeste flexibiliteit. Je kiest zelf de richting en het tarief. Dit is vooral handig als je regelmatig tussen verschillende scenario's schakelt, bijvoorbeeld bij het voorbereiden van offertes of het controleren van inkopen.
     </p>
   </CategoryIntro>
+
+  <CrossSellCards
+    title="Uitleg en vervolgstappen binnen belasting"
+    analyticsCategory="belasting-page"
+    items={[
+      { href: "/kennisbank/btw-berekenen-uitleg/", title: "BTW berekenen uitleg", description: "Lees de formules en bekijk voorbeelden voor inclusief en exclusief btw.", accent: "#2563eb" },
+      { href: "/zzp-calculator/", title: "ZZP calculator", description: "Bereken een indicatie van je uurtarief en netto inkomen als ondernemer.", accent: "#7c3aed" },
+    ]}
+  />
 
   <CategoryFaq title="Veelgestelde vragen over belasting" items={faq} />
 

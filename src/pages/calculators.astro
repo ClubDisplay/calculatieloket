@@ -7,11 +7,13 @@ import RelatedCategories from "../components/category/RelatedCategories.astro";
 import {
   getCategoryList,
   getCalculatorGroupsForHub,
+  getActiveCalculators,
 } from "../lib/calculators/registry";
 import { parseDutchDate } from "../lib/format/date";
 
 const title = "Alle calculators | Calculatieloket.nl";
-const description = "Ontdek alle 10 gratis calculators van Calculatieloket.nl. Van inkomen, belasting en wonen tot ondernemen en auto. Snel, duidelijk en gebaseerd op officiële bronnen.";
+const activeCalculatorCount = getActiveCalculators().length;
+const description = `Ontdek alle ${activeCalculatorCount} gratis calculators van Calculatieloket.nl. Van inkomen, belasting en wonen tot ondernemen en auto. Snel, duidelijk en gebaseerd op officiële bronnen.`;
 
 const categoryList = getCategoryList();
 const calculatorGroups = getCalculatorGroupsForHub();
@@ -49,7 +51,7 @@ const collectionSchema = {
   },
 };
 
-const lastUpdated = "4 augustus 2026";
+const lastUpdated = "31 december 2026";
 const lastUpdatedIso = parseDutchDate(lastUpdated);
 
 const articleSchema = {

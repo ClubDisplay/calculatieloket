@@ -1,7 +1,7 @@
 # Calculatieloket.nl — SEO & AdSense Growth Dashboard
 
 > **Doel:** Centrale documentatie voor het monitoren, plannen en groeien van Calculatieloket.nl op SEO, AdSense, content en technische kwaliteit.  
-> **Laatst bijgewerkt:** 2026-07-27  
+> **Laatst bijgewerkt:** 2026-12-31
 > **Status:** Actief — groeit mee met data.  
 > **Agents:** Zie `docs/agents/` voor vaste werkinstructies. Agents gebruiken dit dashboard als bron van waarheid.
 
@@ -11,19 +11,23 @@
 
 | Onderdeel | Status | Laatste controle | Opmerking |
 |---|---|---|---|
-| Productie-URL | Live | 2026-07-05 | https://calculatieloket.nl/ |
-| Dashboarddomein | Gepland | 2026-07-05 | dashboard.fiscalmesh.com (toekomstig intern control center) |
-| AdSense-status | Getting ready / review loopt | 2026-07-05 | Review aangevraagd na PR #60 |
-| Ads.txt-status | Authorised | 2026-07-05 | `google.com, pub-6003900314370739, DIRECT, f08c47fec0942fa0` |
-| Aantal pagina’s | 23 | 2026-07-05 | Na laatste build |
-| Laatste bekende tests | 253/253 passed | 2026-07-06 | Vitest suite |
-| Laatste bekende build | Groen | 2026-07-06 | `npm run atlas:check` ✅; controleer na deze sprint opnieuw |
-| Laatste deploy | 2026-07-06 | 2026-07-06 | PR #65 live |
-| Open risico’s | AdSense review afwachten | 2026-07-05 | Geen grote productie-wijzigingen tijdens review |
+| Productie-URL | Live | 2026-12-31 | https://calculatieloket.nl/ |
+| Productie main commit | `58f4a54` | 2026-12-31 | PR #92 |
+| Actieve calculators | 13 | 2026-12-31 | Op basis van de Atlas-registry |
+| Astro-routes | 42 | 2026-12-31 | 40 sitemap-URL's plus demo en 404 |
+| Sitemap | 40 canonieke URL's | 2026-12-31 | GSC: succesvol gelezen met 40 ontdekte pagina's |
+| Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links lokaal verbeterd |
+| Knowledge Objects | 28 | 2026-12-31 | `docs/v2/knowledge/objects/` |
+| Laatste bekende tests | 275/275 passed | 2026-12-31 | 17 testbestanden |
+| Laatste bekende build | Groen; 42 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
+| Huidige wijziging | Publicatie goedgekeurd; nog niet gedeployed | 2026-12-31 | PR- en productieprocedure wordt gevolgd |
+| AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 
 ---
 
-## 2. AdSense status
+> De AdSense-accountstatus, Search Console-metingen, PR-details en technische meetwaarden in de secties hieronder zijn historische baselines van juli 2026, tenzij een nieuwere datum is vermeld.
+
+## 2. AdSense status — historische baseline
 
 | Datum | Status in AdSense | Ads.txt status | Actie uitgevoerd | Volgende actie | Opmerking |
 |---|---|---|---|---|---|
@@ -148,7 +152,7 @@ Zie ook: `docs/dashboard/adsense-status-log.md`.
 
 ---
 
-## 6. Technische kwaliteit
+## 6. Technische kwaliteit — historische metingen juli 2026
 
 | Check | Status | Laatste controle | Tool/commando | Opmerking |
 |---|---|---|---|---|

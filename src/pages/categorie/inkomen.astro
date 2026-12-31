@@ -7,6 +7,7 @@ import CategoryIntro from "../../components/category/CategoryIntro.astro";
 import CategoryFaq from "../../components/category/CategoryFaq.astro";
 import CategorySources from "../../components/category/CategorySources.astro";
 import RelatedCategories from "../../components/category/RelatedCategories.astro";
+import CrossSellCards from "../../components/CrossSellCards.astro";
 import {
   getCategoryList,
   getCalculatorsByCategory,
@@ -129,6 +130,17 @@ const faqSchema = {
       Door de verschillende calculators te combineren krijg je een completer beeld. Begin bijvoorbeeld met je bruto-netto salaris, bekijk het effect van de loonheffingskorting en kijk vervolgens wat dit betekent voor je toeslagen of hypotheek. Zo maak je bewustere financiële keuzes, zonder dat je zelf ingewikkelde spreadsheets hoeft te bouwen.
     </p>
   </CategoryIntro>
+
+  <CrossSellCards
+    title="Uitleg over inkomen en toeslagen"
+    analyticsCategory="inkomen-page"
+    items={[
+      { href: "/kennisbank/bruto-netto-salaris-uitleg/", title: "Bruto-netto salaris uitleg", description: "Lees hoe loonheffing, pensioen en heffingskortingen je nettoloon beïnvloeden.", accent: "#2563eb" },
+      { href: "/kennisbank/sparen-vermogen-uitleg/", title: "Sparen en vermogen", description: "Begrijp box 3 en de rol van vermogen bij toeslagen.", accent: "#7c3aed" },
+      { href: "/kennisbank/kindgebonden-budget-uitleg/", title: "Kindgebonden budget uitleg", description: "Lees over de voorwaarden, kinderbijslag en de relatie met andere toeslagen.", accent: "#059669" },
+      { href: "/kennisbank/loonheffing-uitleg/", title: "Loonheffing uitleg", description: "Bekijk welke inhoudingen het verschil tussen bruto en netto bepalen.", accent: "#d97706" },
+    ]}
+  />
 
   <CategoryFaq title="Veelgestelde vragen over inkomen" items={faq} />
 

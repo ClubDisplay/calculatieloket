@@ -7,6 +7,7 @@ import CategoryIntro from "../../components/category/CategoryIntro.astro";
 import CategoryFaq from "../../components/category/CategoryFaq.astro";
 import CategorySources from "../../components/category/CategorySources.astro";
 import RelatedCategories from "../../components/category/RelatedCategories.astro";
+import CrossSellCards from "../../components/CrossSellCards.astro";
 import {
   getCategoryList,
   getCalculatorsByCategory,
@@ -129,6 +130,16 @@ const faqSchema = {
       Of importeren voordelig uitpakt, hangt af van de specifieke situatie. Een goedkopere aanschafprijs kan worden tenietgedaan door hoge bpm of transportkosten. Onze calculator geeft een helder overzicht van alle kostenposten, zodat je een weloverwogen beslissing kunt nemen. Vergeet niet om ook het onderhoudsverleden, de garantie en de restwaarde mee te wegen.
     </p>
   </CategoryIntro>
+
+  <CrossSellCards
+    title="Uitleg en vervolgstappen voor je auto"
+    analyticsCategory="auto-page"
+    items={[
+      { href: "/kennisbank/auto-importkosten-uitleg/", title: "Auto importkosten uitleg", description: "Lees welke kostenposten bij importeren komen kijken, van bpm tot transport.", accent: "#059669" },
+      { href: "/kennisbank/bijtelling-auto-van-de-zaak/", title: "Bijtelling auto van de zaak", description: "Begrijp bijtelling, cataloguswaarde en het mogelijke effect op je nettoloon.", accent: "#2563eb" },
+      { href: "/bruto-netto-2026/", title: "Bruto netto 2026", description: "Bereken een algemene netto-indicatie; bijtelling kan je werkelijke loonstrook veranderen.", accent: "#7c3aed" },
+    ]}
+  />
 
   <CategoryFaq title="Veelgestelde vragen over auto importeren" items={faq} />
 

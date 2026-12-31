@@ -1,7 +1,7 @@
 # 02 — Status
 
 > **Doel:** Statusoverzicht per calculator en levenscyclus-definities.  
-> **Laatst bijgewerkt:** 2026-06-27
+> **Laatst bijgewerkt:** 2026-12-31
 
 ---
 
@@ -28,6 +28,8 @@
 
 ## Huidige status per calculator
 
+De Atlas-registry bevat **13 actieve calculators**.
+
 | Calculator | Status |
 |-----------|--------|
 | BTW Calculator | `live` |
@@ -35,6 +37,10 @@
 | BTW Inclusief/Exclusief | `live` |
 | Salaris Calculator | `live` |
 | Bruto Netto 2026 | `live` |
+| Bruto Netto 2027 | `live` |
+| Vakantiegeld Calculator | `live` |
+| Loonheffing Berekenen 2026 | `live` |
+| Kindgebonden Budget Berekenen | `live` |
 | Hypotheek Calculator | `live` |
 | ZZP Calculator | `live` |
 | Toeslagen Calculator | `live` |
