@@ -18,6 +18,10 @@ describe("search aliases", () => {
     expectCalculator("zorgtoeslag", ["Toeslagen calculator", "Zorgtoeslag berekenen"]);
   });
 
+  it('"zorgtoeslag 2027" toont de Zorgtoeslag 2027 calculator', () => {
+    expectCalculator("zorgtoeslag 2027", ["Zorgtoeslag 2027 berekenen"]);
+  });
+
   it('"huur" toont minimaal de Toeslagen calculator', () => {
     expectCalculator("huur", ["Toeslagen calculator", "Huurtoeslag berekenen"]);
   });

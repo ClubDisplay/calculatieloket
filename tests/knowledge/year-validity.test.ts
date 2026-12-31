@@ -32,6 +32,7 @@ const MULTI_YEAR_OPEN_ENDED = [
   "nl.import.bpm.manual",
   "nl.mortgage.annuity",
   "nl.vat.standard",
+  "nl.allowance.health.2027",
   "nl.tax.ahk.2027",
   "nl.tax.ak.2027",
   "nl.tax.box1.2027",
@@ -44,6 +45,7 @@ const RUNTIME_CALCULATOR_OBJECTS = [
   "nl.tax.ahk.2027",
   "nl.tax.ak.2026",
   "nl.tax.ak.2027",
+  "nl.allowance.health.2027",
   "nl.allowance.rent.2026",
   "nl.mortgage.formula.2026",
   "nl.import.costs.2026",
@@ -75,9 +77,9 @@ const DOCUMENTARY_OBJECTS = [
 const DRAFT_DOCUMENTARY_OBJECTS = ["fr.tax.income.2026", "es.tax.income.2026"] as const;
 
 describe("Knowledge Object year validity and runtime roles", () => {
-  it("contains exactly 28 objects", () => {
-    expect(knowledgeObjects).toHaveLength(28);
-    expect(new Set(ids).size).toBe(28);
+  it("contains exactly 29 objects", () => {
+    expect(knowledgeObjects).toHaveLength(29);
+    expect(new Set(ids).size).toBe(29);
   });
 
   it("closes every year-bound 2026 object after 31 December 2026", () => {
@@ -102,6 +104,14 @@ describe("Knowledge Object year validity and runtime roles", () => {
       expect(object?.effective_from).toBe("2027-01-01");
       expect(object?.status).toBe("active");
     }
+  });
+
+  it("starts the 2027 healthcare allowance object on 1 January 2027", () => {
+    const object = knowledgeObjects.find((candidate) => candidate.id === "nl.allowance.health.2027");
+    expect(object).toBeDefined();
+    expect(object?.effective_from).toBe("2027-01-01");
+    expect(object?.effective_until).toBeNull();
+    expect(object?.status).toBe("active");
   });
 
   it("keeps French and Spanish income tax objects in draft status", () => {

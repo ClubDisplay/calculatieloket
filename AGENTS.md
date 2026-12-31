@@ -108,6 +108,7 @@ src/
     toeslagen-calculator.astro  # Toeslagen cluster (bestaand)
     huurtoeslag-berekenen.astro
     zorgtoeslag-berekenen.astro
+    zorgtoeslag-berekenen-2027.astro
     kindgebonden-budget-berekenen.astro
     toeslagen-2026.astro
     hypotheek-calculator.astro  # Hypotheek cluster (bestaand)
@@ -224,8 +225,8 @@ PUBLIC_ADS_ENABLED=true
 - **Auto ads laden pas na marketingtoestemming**: BaseLayout laadt de uitgeverscode via Cookiebot; er zijn geen handmatige advertentieblokken of voorbeeld-ID's.
 - **Calculator logic is client-side vanilla JS**. Scripts voor calculators staan inline in de pagina's of componenten.
 - **Audit faalt bij hard claims**: vermijd "recht op", "exact", "garantie" in nieuwe content.
-- **Route- en sitemapcount**: de build bevat 42 Astro-routes: 40 canonieke sitemap-URL's plus de demo- en 404-pagina. De sitemap bevat 40 URL's; demo en 404 zijn bewust uitgesloten.
-- **Contentcount**: de Atlas-registry bevat 13 actieve calculators. De kennisbank heeft 13 artikelen plus het overzicht; er zijn 5 categoriepagina's.
+- **Route- en sitemapcount**: de build bevat 43 Astro-routes: 41 canonieke sitemap-URL's plus de demo- en 404-pagina. De sitemap bevat 41 URL's; demo en 404 zijn bewust uitgesloten.
+- **Contentcount**: de Atlas-registry bevat 14 actieve calculators. De kennisbank heeft 13 artikelen plus het overzicht; er zijn 5 categoriepagina's en 29 Knowledge Objects.
 - **Google Search Console cache**: na deploy kan het 24–72 uur duren voordat Search Console de nieuwe sitemap verwerkt. Laatste read date in GSC is de beste indicator.
 
 ## Dutch-specific details

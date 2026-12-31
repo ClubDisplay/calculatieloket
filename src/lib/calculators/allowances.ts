@@ -312,3 +312,237 @@ export function calculateAllowances(input: AllowanceInput): AllowanceResult {
     zorgBenefit,
   };
 }
+
+// ============================================================================
+// Zorgtoeslag 2027 — formula-based (Atlas Rule Resolver)
+// ============================================================================
+
+/** Input for the 2027 healthcare allowance (zorgtoeslag) indication. */
+export interface HealthcareAllowance2027Input {
+  /** Toetsingsinkomen (assessment income) of the applicant, in EUR per year. */
+  income: number;
+  /** Partner assessment income, only used when `hasPartner` is true. */
+  partnerIncome?: number;
+  /** Whether the household has a toeslagpartner. */
+  hasPartner: boolean;
+  /** Age of the applicant (18 or older). */
+  age: number;
+  /** Relevant wealth (rendementsgrondslag box 3) on 1 January 2027. */
+  wealth: number;
+  /** Whether the toeslagpartner is insured under the Zvw (only used when `hasPartner`). */
+  partnerInsured?: boolean;
+}
+
+/** Detailed result of the 2027 healthcare allowance calculation. */
+export interface HealthcareAllowance2027Result {
+  /** True when the situation can be assessed (a monetary result is shown, even if zero). */
+  assessable: boolean;
+  status: "ok" | "invalid_input" | "under_18";
+  /** Why a valid calculation produced zero, if applicable. */
+  reason?: "income_above_limit" | "wealth_above_limit";
+  /** Human-readable message for non-assessable situations. */
+  error?: string;
+  year: number;
+  isCouple: boolean;
+  totalIncome: number;
+  age: number;
+  wealth: number;
+  partnerInsured: boolean;
+  thresholdIncome: number;
+  standardPremium: number;
+  totalStandardPremium: number;
+  normPremium: number;
+  /** Indicative annual amount, rounded to whole euros. */
+  annualAmount: number;
+  /** Indicative monthly amount (1/12 of the annual amount, rounded down). */
+  monthlyAmount: number;
+  incomeLimit: number;
+  wealthLimit: number;
+}
+
+/** Data shape for the 2027 healthcare allowance Knowledge Object. */
+interface HealthcareAllowance2027Data {
+  allowance_type: string;
+  currency: string;
+  period: string;
+  standard_premium: number;
+  reference_monthly_wage: number;
+  threshold_income: number;
+  norm_percentage_single: number;
+  norm_percentage_couple: number;
+  reduction_rate: number;
+  income_limit_single: number;
+  income_limit_couple: number;
+  wealth_limit_single: number;
+  wealth_limit_couple: number;
+  max_monthly_single: number;
+  max_monthly_couple: number;
+}
+
+const REQUIRED_HEALTH_2027_KEYS = [
+  "standard_premium",
+  "threshold_income",
+  "norm_percentage_single",
+  "norm_percentage_couple",
+  "reduction_rate",
+  "income_limit_single",
+  "income_limit_couple",
+  "wealth_limit_single",
+  "wealth_limit_couple",
+] as const;
+
+/**
+ * Load the 2027 healthcare allowance parameters via the Rule Resolver.
+ *
+ * There is deliberately no fallback to 2026 parameters: if the 2027 object is
+ * missing or malformed, the calculation reports a non-assessable result instead
+ * of silently applying the wrong year.
+ */
+function loadHealthcareAllowance2027(): HealthcareAllowance2027Data | undefined {
+  const obj = resolveRule({
+    type: "allowance_threshold",
+    country: "NL",
+    locale: "nl-NL",
+    year: 2027,
+    id: "nl.allowance.health.2027",
+  });
+
+  if (!obj?.data) return undefined;
+  const data = obj.data as HealthcareAllowance2027Data;
+
+  for (const key of REQUIRED_HEALTH_2027_KEYS) {
+    if (typeof data[key] !== "number" || !Number.isFinite(data[key])) {
+      return undefined;
+    }
+  }
+
+  return data;
+}
+
+function emptyHealthcare2027(
+  status: HealthcareAllowance2027Result["status"],
+  error: string,
+  input: HealthcareAllowance2027Input,
+): HealthcareAllowance2027Result {
+  const isCouple = input.hasPartner === true;
+  const partnerIncome = isCouple && Number.isFinite(input.partnerIncome) ? (input.partnerIncome ?? 0) : 0;
+  const income = Number.isFinite(input.income) ? input.income : 0;
+  return {
+    assessable: false,
+    status,
+    error,
+    year: 2027,
+    isCouple,
+    totalIncome: income + partnerIncome,
+    age: input.age,
+    wealth: Number.isFinite(input.wealth) ? input.wealth : 0,
+    partnerInsured: isCouple ? input.partnerInsured !== false : true,
+    thresholdIncome: 0,
+    standardPremium: 0,
+    totalStandardPremium: 0,
+    normPremium: 0,
+    annualAmount: 0,
+    monthlyAmount: 0,
+    incomeLimit: 0,
+    wealthLimit: 0,
+  };
+}
+
+/**
+ * Calculate the 2027 healthcare allowance (zorgtoeslag) using the official
+ * formula loaded from the Knowledge Layer via the Rule Resolver.
+ *
+ * Formula (Wet op de zorgtoeslag / Handboek Dienst Toeslagen):
+ *   normpremie = norm_percentage x drempelinkomen
+ *              + reduction_rate x max(0, toetsingsinkomen - drempelinkomen)
+ *   zorgtoeslag = standaardpremie - normpremie                    (alleen)
+ *   zorgtoeslag = 2 x standaardpremie - normpremie                (met partner)
+ *   zorgtoeslag = (2 x standaardpremie - normpremie) / 2          (partner niet verzekerd)
+ *
+ * A valid zero outcome (income or wealth above the official limit) is
+ * distinguished from a non-assessable situation (invalid input, age under 18)
+ * via `assessable` and `status`.
+ */
+export function calculateHealthcareAllowance2027(
+  input: HealthcareAllowance2027Input,
+): HealthcareAllowance2027Result {
+  const params = loadHealthcareAllowance2027();
+  if (!params) {
+    return emptyHealthcare2027(
+      "invalid_input",
+      "De zorgtoeslagparameters voor 2027 zijn niet beschikbaar.",
+      input,
+    );
+  }
+
+  const isCouple = input.hasPartner === true;
+  const income = Number.isFinite(input.income) ? input.income : NaN;
+  const rawPartnerIncome = isCouple ? (input.partnerIncome ?? 0) : 0;
+  const partnerIncome = Number.isFinite(rawPartnerIncome) ? rawPartnerIncome : NaN;
+  const wealth = Number.isFinite(input.wealth) ? input.wealth : NaN;
+  const age = Number.isFinite(input.age) ? input.age : NaN;
+
+  if (!Number.isFinite(income) || !Number.isFinite(partnerIncome) || !Number.isFinite(wealth) || !Number.isFinite(age)) {
+    return emptyHealthcare2027("invalid_input", "Vul geldige getallen in voor inkomen, vermogen en leeftijd.", input);
+  }
+
+  if (income < 0 || partnerIncome < 0 || wealth < 0) {
+    return emptyHealthcare2027("invalid_input", "Inkomen en vermogen mogen niet negatief zijn.", input);
+  }
+
+  if (age < 18) {
+    return emptyHealthcare2027("under_18", "Zorgtoeslag is voor personen van 18 jaar en ouder. Minderjarigen kunnen geen eigen zorgtoeslag aanvragen.", input);
+  }
+
+  const totalIncome = income + partnerIncome;
+  const partnerInsured = isCouple ? input.partnerInsured !== false : true;
+
+  const threshold = params.threshold_income;
+  const normPercentage = isCouple ? params.norm_percentage_couple : params.norm_percentage_single;
+  const standardPremium = params.standard_premium;
+  const totalStandardPremium = isCouple ? standardPremium * 2 : standardPremium;
+
+  // Dienst Toeslagen rounds the normpremie to whole euros before subtracting it
+  // from the standard premium (verified against the official monthly tables).
+  const normPremiumRaw =
+    threshold * normPercentage + Math.max(0, totalIncome - threshold) * params.reduction_rate;
+  const normPremium = Math.round(normPremiumRaw);
+
+  let annualRaw = totalStandardPremium - normPremium;
+  if (isCouple && !partnerInsured) {
+    annualRaw = annualRaw / 2;
+  }
+
+  const incomeLimit = isCouple ? params.income_limit_couple : params.income_limit_single;
+  const wealthLimit = isCouple ? params.wealth_limit_couple : params.wealth_limit_single;
+
+  let reason: HealthcareAllowance2027Result["reason"];
+  if (wealth > wealthLimit) {
+    reason = "wealth_above_limit";
+  } else if (totalIncome > incomeLimit) {
+    reason = "income_above_limit";
+  }
+
+  const monthlyAmount = reason ? 0 : Math.floor(Math.max(0, annualRaw) / 12);
+  const annualAmount = reason ? 0 : Math.round(Math.max(0, annualRaw));
+
+  return {
+    assessable: true,
+    status: "ok",
+    reason,
+    year: 2027,
+    isCouple,
+    totalIncome,
+    age,
+    wealth,
+    partnerInsured,
+    thresholdIncome: threshold,
+    standardPremium,
+    totalStandardPremium,
+    normPremium,
+    annualAmount,
+    monthlyAmount,
+    incomeLimit,
+    wealthLimit,
+  };
+}

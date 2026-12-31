@@ -4,6 +4,7 @@ import { btwRules } from "./rules/btw";
 import { mortgageRules } from "./rules/mortgage";
 import { zzpRules } from "./rules/zzp";
 import { allowancesRules } from "./rules/allowances";
+import { zorgtoeslag2027Rules } from "./rules/zorgtoeslag-2027";
 import { importCostsRules } from "./rules/import-costs";
 import { vacationPayRules } from "./rules/vacation-pay";
 
@@ -16,6 +17,7 @@ export const recommendationRegistry: Record<string, RecommendationRule> = {
   hypotheek: mortgageRules,
   zzp: zzpRules,
   toeslagen: allowancesRules,
+  "zorgtoeslag-2027": zorgtoeslag2027Rules,
   "auto-importkosten": importCostsRules,
   vakantiegeld: vacationPayRules,
 };
