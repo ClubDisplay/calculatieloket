@@ -11,6 +11,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
 import InlineSources from "../components/calculator/InlineSources.astro";
@@ -178,6 +179,11 @@ const breadcrumbSchema = {
     { label: "Ondernemen", href: "/categorie/ondernemen/" },
     { label: "ZZP calculator", current: true },
   ]} />
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze berekening gebruikt de fiscale regels van 2026. De aftrekgegevens voor 2027 zijn nog niet bevestigd; dit is geen 2027-berekening."
+  />
 
   <CalculatorShell
     title="Bereken je uurtarief als ZZP'er"

@@ -12,6 +12,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import { calculateNetIncomeEstimate2026 } from "../lib/calculators/tax";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
@@ -190,6 +191,13 @@ const breadcrumbSchema = {
   ]} />
 
   <p>Wil je vooruitkijken naar het volgende belastingjaar? Gebruik de <a href="/bruto-netto-2027/">bruto-netto calculator 2027</a>.</p>
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze berekening gebruikt de fiscale regels van 2026. Ze is geen actuele 2027-berekening."
+    href="/bruto-netto-2027/"
+    linkLabel="Gebruik bruto-netto 2027"
+  />
 
   <CalculatorShell title="Salaris calculator 2026" subtitle="Vul je bruto maandsalaris, pensioenpercentage en loonheffingskorting in en zie direct een indicatie van je nettoloon.">
     <InputPanel title="Jouw situatie" slot="input">

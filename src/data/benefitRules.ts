@@ -65,7 +65,7 @@ export const HUURTOESLAG = {
 export const ZORGTOESLAG = {
   maxJaarAlleen: 1550,
   maxJaarSamen: 2963,
-  maxMaandAlleen: 131,
+  maxMaandAlleen: 129,
   inkomensgrensAlleen: 40857,
   inkomensgrensSamen: 51142,
   vermogensgrensAlleen: 146011,

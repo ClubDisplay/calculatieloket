@@ -886,7 +886,7 @@ export const generatedKnowledgeObjects = [
       "period": "year",
       "income_limit_single": 40857,
       "income_limit_couple": 51142,
-      "base_benefit": 131,
+      "base_benefit": 129,
       "reduction_threshold_single": 23000,
       "reduction_threshold_couple": 26000,
       "reduction_rate": 0.15
@@ -1143,7 +1143,7 @@ export const generatedKnowledgeObjects = [
     "sources": [
       {
         "label": "RDW — Voertuigen importeren",
-        "url": "https://www.rdw.nl/particulier/voertuigen/importeren",
+        "url": "https://www.rdw.nl/invoeren-exporteren-doorvoeren/invoeren-binnen-europa",
         "authority_level": "official",
         "domain": "rdw.nl",
         "last_verified": "2026-06-30"
@@ -2004,7 +2004,7 @@ export const generatedKnowledgeObjects = [
     "sources": [
       {
         "label": "Belastingdienst — Startersaftrek 2026",
-        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/startersaftrek-2026",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026",
         "authority_level": "official",
         "domain": "belastingdienst.nl",
         "last_verified": "2026-06-30"

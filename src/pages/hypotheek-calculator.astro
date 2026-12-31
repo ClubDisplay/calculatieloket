@@ -12,6 +12,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import { calculateMortgage, calculateMonthlyPayment } from "../lib/calculators/mortgage";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
@@ -181,6 +182,11 @@ const breadcrumbSchema = {
     { label: "Wonen", href: "/categorie/wonen/" },
     { label: "Hypotheek calculator", current: true },
   ]} />
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze indicatie gebruikt de parameters van 2026. Een actuele 2027-berekening is nog niet beschikbaar."
+  />
 
   <CalculatorShell title="Hypotheek en maandlasten berekenen 2026" subtitle="Vul je bruto jaarinkomen, rente en looptijd in. Bekijk een indicatie van je leenbedrag, bruto maandlasten en vereenvoudigde netto maandlasten.">
     <InputPanel title="Jouw situatie" slot="input">

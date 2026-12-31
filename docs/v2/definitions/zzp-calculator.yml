@@ -277,9 +277,9 @@ rules:
     version: '2026'
     applies_to: calculator
     source:
-      label: Ondernemersplein — Startersaftrek
-      url: https://ondernemersplein.overheid.nl/subsidies-en-regelingen/mkb-winstvrijstelling/
-      authority_level: semi_official
+      label: Belastingdienst — Zelfstandigenaftrek en startersaftrek 2026
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026
+      authority_level: official
     status: active
   - id: mkb_exemption_2026
     type: tax_credit

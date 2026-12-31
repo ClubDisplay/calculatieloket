@@ -1,0 +1,78 @@
+---
+interface Props {
+  year: number;
+  description: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { year, description, href, linkLabel } = Astro.props;
+---
+
+<aside class="tax-year-notice" aria-label={`Belastingjaar ${year}`}>
+  <span class="tax-year-notice-badge">Belastingjaar {year}</span>
+  <span class="tax-year-notice-body">
+    <span class="tax-year-notice-description">{description}</span>
+    {href && linkLabel && <a class="tax-year-notice-link" href={href}>{linkLabel}</a>}
+  </span>
+</aside>
+
+<style>
+  .tax-year-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 1.25rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 12px;
+  }
+
+  .tax-year-notice-badge {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.55;
+  }
+
+  .tax-year-notice-body {
+    display: flex;
+    flex: 1 1 320px;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .tax-year-notice-description {
+    flex: 1 1 260px;
+  }
+
+  .tax-year-notice-link {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .tax-year-notice-link:hover,
+  .tax-year-notice-link:focus-visible {
+    text-decoration: none;
+  }
+
+  @media (max-width: 560px) {
+    .tax-year-notice {
+      gap: 0.35rem;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .tax-year-notice-body {
+      flex-basis: 100%;
+    }
+  }
+</style>
