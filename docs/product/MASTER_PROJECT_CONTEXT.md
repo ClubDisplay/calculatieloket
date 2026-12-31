@@ -2,7 +2,7 @@
 
 > **Doel:** Één centrale context voor iedere nieuwe AI-sessie. Lees dit bestand eerst voordat je aan code of documentatie werkt.  
 > **Laatst bijgewerkt:** 2026-12-31
-> **Productie main commit:** `b45c005f5eeb925f611ae1ceecb7d67ff1359e6c`
+> **Productie main commit:** `0e7825153e719759179f883a0e8b3ef57bdb0b8e`
 > **Productie-URL:** https://calculatieloket.nl/  
 > **Status:** Leidend voor alle volgende sprints.
 
@@ -15,9 +15,9 @@
 - **41 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
 - **29 Knowledge Objects** in `docs/v2/knowledge/objects/`.
-- Laatste productie-PR is #97 (Atlas Rule Resolver year validity en country integrity), na PR #95.
-- PR #95 is gemerged en één keer gedeployed; alle 40 sitemap-URL's, tien jaarcontextmeldingen en de lage-inkomensresultaten zijn op productie gevalideerd.
-- De Atlas-wijziging bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels. PR #97 is gemerged en één keer gedeployed.
+- Laatste productie-PR is #99 (Zorgtoeslag 2027 calculator, Atlas-native), na PR #97.
+- PR #99 voegt de veertiende calculator `/zorgtoeslag-berekenen-2027/` toe via het Knowledge Object `nl.allowance.health.2027` en de Rule Resolver. Gemerged (`0e78251`) en één keer gedeployed (`3c7728e2`).
+- PR #97 bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels.
 
 Oudere PR-statussen, testaantallen en platformscores in dit document zijn historische momentopnames. Historische audits blijven ongewijzigd.
 

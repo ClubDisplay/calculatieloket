@@ -2,15 +2,15 @@
 
 > **Datum:** 2026-12-31
 > **Laatst bijgewerkt:** 2026-12-31
-> **Laatste main commit:** `b45c005f5eeb925f611ae1ceecb7d67ff1359e6c`
+> **Laatste main commit:** `0e7825153e719759179f883a0e8b3ef57bdb0b8e`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste productiewijziging** | PR #97 — Atlas Rule Resolver year validity en country integrity |
-| **Huidige sprint** | Atlas Rule Resolver year validity en country integrity afgerond en gevalideerd op productie |
+| **Laatste productiewijziging** | PR #99 — Zorgtoeslag 2027 calculator (Atlas-native) |
+| **Huidige sprint** | Zorgtoeslag 2027 calculator afgerond, gemerged en gevalideerd op productie |
 | **Calculators** | 14 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
@@ -19,8 +19,8 @@
 | **Sitemap** | 41 URL's; demo en 404 bewust uitgesloten |
 | **Teststatus** | 416/416 tests geslaagd (22 testbestanden) |
 | **Atlas status** | ✅ Groen; 29 Knowledge Objects, 11 definities, 416 tests, 43 pagina's |
-| **Huidige focus** | Nieuwe calculator Zorgtoeslag 2027 berekenen (Atlas-native) lokaal gebouwd; wacht op beoordeling voor publicatie |
-| **Publicatie** | PR #97 gemerged; één Cloudflare-deploy geslaagd (`2e787a39`). Zorgtoeslag 2027 is nog niet gedeployed. |
+| **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
+| **Publicatie** | PR #99 gemerged (`0e78251`); één Cloudflare-deploy geslaagd (`3c7728e2-8140-4b19-810a-0711812380f4`) |
 
 ---
 

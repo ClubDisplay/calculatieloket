@@ -82,8 +82,12 @@
 
 - **Type:** Feature / Atlas / Zorgtoeslag
 - **Wijziging:** Nieuwe calculator Zorgtoeslag 2027 berekenen, Atlas-native via de Rule Resolver
-- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-- **Branch:** `feature/zorgtoeslag-2027-atlas`
+- **Status:** ✅ Gemerged via PR #99 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/99
+- **Merge commit:** `0e7825153e719759179f883a0e8b3ef57bdb0b8e`
+- **Deployment:** https://3c7728e2.calculatieloket.pages.dev
+- **Deployment-ID:** `3c7728e2-8140-4b19-810a-0711812380f4`
+- **Branch:** `feature/zorgtoeslag-2027-atlas` (verwijderd na merge)
 - **Oorzaak:** Uitbreiding van het toeslagencluster met een aparte, jaar-gebonden zorgtoeslagcalculator voor 2027 die de officiële formule gebruikt in plaats van een hardcoded tabel.
 - **Wijziging:**
   - Nieuw Knowledge Object `nl.allowance.health.2027` (`docs/v2/knowledge/objects/nl.allowance.health.2027.yml`) met de officiële 2027-parameters: standaardpremie € 2.286, drempelinkomen € 30.910, normpercentages 1,930% / 4,307%, afbouwpercentage 13,760%, inkomensgrenzen € 43.017 / € 54.290 en vermogensgrenzen € 119.122 / € 158.748.
@@ -92,8 +96,9 @@
   - Calculator Registry (`src/lib/calculators/registry.ts`), Recommendation Engine en Calculator Definition (`docs/v2/definitions/zorgtoeslag-berekenen-2027.yml`) uitgebreid.
 - **Rekenmethode:** Normpremie = normpercentage × drempelinkomen + afbouwpercentage × max(0, toetsingsinkomen − drempelinkomen). Zorgtoeslag = standaardpremie (alleen) of 2 × standaardpremie (met partner) minus normpremie; partner niet verzekerd → 50%. De normpremie wordt afgerond op hele euro's; het maandbedrag is het jaarbedrag gedeeld door 12, naar beneden afgerond.
 - **Officiële bronnen:** Dienst Toeslagen maandtabellen en inkomensgrenzen, Wet op de zorgtoeslag, Staatsblad 2025, 412 (percentages), Staatscourant 2026, 41699 (standaardpremie), 38817 (minimumloon) en 40523 (vermogenstoets), Handboek Dienst Toeslagen.
-- **Validatie:** `npm run build` geslaagd met 43 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 416/416 tests in 22 bestanden; `npm run atlas:check` volledig geslaagd met 29 Knowledge Objects, 11 definities en 17 Rule Resolver-lookups. De nieuwe engine reproduceert de volledige officiële 2027-maandtabel (26 alleenstaand + 47 samen) exact via onafhankelijke testfixtures.
-- **Scope:** Geen wijzigingen aan bestaande 2026-uitkomsten, geen nieuwe routes anders dan de nieuwe calculator, geen AdSense/CMP/privacy-wijzigingen. Eén nieuwe canonieke sitemap-URL (41 totaal); demo en 404 blijven uitgesloten.
+- **Validatie:** `npm run build` geslaagd met 43 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 416/416 tests in 22 bestanden; `npm run atlas:check` volledig geslaagd met 29 Knowledge Objects, 11 definities en 17 Rule Resolver-lookups. De nieuwe engine reproduceert de volledige officiële 2027-maandtabel (26 alleenstaand + 47 samen) exact via onafhankelijke testfixtures. Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten.
+- **Productiecontrole:** Alle 41 live sitemap-URL's geven `200` met correcte canonicals. De nieuwe pagina `/zorgtoeslag-berekenen-2027/` is live met de correcte title, canonical en werkende calculator (standaardresultaat € 140 per maand). Alle 14 calculators blijven bereikbaar.
+- **Scope:** Geen wijzigingen aan bestaande 2026-uitkomsten, geen nieuwe routes anders dan de nieuwe calculator, geen AdSense/CMP/privacy-wijzigingen. Eén nieuwe canonieke sitemap-URL (41 totaal); demo en 404 blijven uitgesloten. Eén productie-deploy uitgevoerd.
 
 ---
 
