@@ -79,10 +79,14 @@
 
 - **Type:** SEO / Interne links / Documentatie
 - **Wijziging:** Kennisbankbreadcrumbs, contextuele interne links en actuele tellingen verbeterd
-- **Status:** ✅ Lokaal gevalideerd en publicatie goedgekeurd; nog niet gemerged of gedeployed
+- **Status:** ✅ Gemerged via PR #93 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/93
+- **Merge commit:** `17a1d7b295e456f8369b8c9b5c548f7343c018b5`
+- **Deployment:** https://807bf154.calculatieloket.pages.dev
+- **Productiecontrole:** Alle 24 gewijzigde pagina's geven `200` en bevatten de verwachte interne links. Canonicals, JSON-LD en breadcrumbs zijn gevalideerd; geen nieuwe `noindex`; alle 40 sitemap-URL's zijn identiek behouden. Cloudflare bevestigt deployment `807bf154-9919-40f4-9bac-406fc9e1a3fb` op source `17a1d7b`.
 - **Details:** Tien kennisbankbreadcrumbs van `/#kennisbank` naar `/kennisbank/` gecorrigeerd, inclusief de gegenereerde BreadcrumbList JSON-LD. Vijf categoriepagina's uitgebreid met relevante kaarten via het bestaande `CrossSellCards`-component. Gerichte artikellinks toegevoegd vanuit bestaande calculators, categorieën en onderlinge artikelen naar onder meer bijtelling, ZZP versus loondienst, hypotheekrente, sparen en vermogen, kindgebonden budget en bruto-netto salaris. Het bruto-netto-artikel linkt nu ook naar `/bruto-netto-2027/`. Het calculatoroverzicht gebruikt `getActiveCalculators().length` en toont daardoor dynamisch 13 actieve calculators. `AGENTS.md`, `docs/catalog/02-STATUS.md`, het Growth Dashboard en actuele productstatussen bijgewerkt naar 13 calculators, 42 Astro-routes, 40 sitemap-URL's, 13 kennisbankartikelen en 28 Knowledge Objects; historische audits en meetpunten zijn als historisch gemarkeerd en niet inhoudelijk herschreven.
 - **Validatie:** `npm run build` geslaagd met 42 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 275/275 tests in 17 bestanden; `npm run atlas:check` volledig geslaagd met 28 Knowledge Objects, 10 calculatordefinities en 17 Rule Resolver-lookups. Alle 40 oorspronkelijke sitemap-URL's zijn identiek behouden. Statische controle op canonicals, noindex, JSON-LD, zichtbare breadcrumbs en kapotte interne links geslaagd. Chrome-controle op desktop en mobiel: kaarten zonder overflow en geen JavaScript-fouten; salariscalculator reageert correct zonder URL-mutatie. De reeds op productie bestaande horizontale clipping in sommige ContentHub-pagina's op mobiel is als bestaand, niet-geïntroduceerd probleem vastgelegd en valt buiten deze SEO-scope.
-- **Scope:** Geen nieuwe routes, geen calculatorlogica of fiscale parameters, geen Recommendation Engine, geen wijziging van deelbare berekeningen, redirects, robots.txt, Cloudflare, AdSense of CMP. Geen live deploy.
+- **Scope:** Geen nieuwe routes, geen calculatorlogica of fiscale parameters, geen Recommendation Engine, geen wijziging van deelbare berekeningen, redirects, robots.txt, Cloudflare-beveiliging, AdSense of CMP. Eén productie-deploy uitgevoerd; geen dubbele deployment.
 
 ---
 
