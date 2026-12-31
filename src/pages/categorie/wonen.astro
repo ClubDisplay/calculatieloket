@@ -7,6 +7,7 @@ import CategoryIntro from "../../components/category/CategoryIntro.astro";
 import CategoryFaq from "../../components/category/CategoryFaq.astro";
 import CategorySources from "../../components/category/CategorySources.astro";
 import RelatedCategories from "../../components/category/RelatedCategories.astro";
+import CrossSellCards from "../../components/CrossSellCards.astro";
 import {
   getCategoryList,
   getCalculatorsByCategory,
@@ -129,6 +130,16 @@ const faqSchema = {
       Het is belangrijk om te beseffen dat de calculator een indicatie geeft. De daadwerkelijke hypotheek hangt af van je persoonlijke situatie, de kredietverstrekker en eventuele overige leningen. Gebruik de uitkomst als startpunt voor een gesprek met een hypotheekadviseur.
     </p>
   </CategoryIntro>
+
+  <CrossSellCards
+    title="Uitleg en vervolgstappen binnen wonen"
+    analyticsCategory="wonen-page"
+    items={[
+      { href: "/kennisbank/hypotheek-berekenen-uitleg/", title: "Hypotheek berekenen uitleg", description: "Lees over leenbedrag, maandlasten, rente en de aannames van een indicatie.", accent: "#d97706" },
+      { href: "/kennisbank/hypotheekrente-uitleg/", title: "Hypotheekrente en rentevaste periode", description: "Begrijp vaste en variabele rente en de gevolgen voor je maandlasten.", accent: "#2563eb" },
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Breng je inkomen voor 2027 in kaart voordat je een hypotheekindicatie bekijkt.", accent: "#059669" },
+    ]}
+  />
 
   <CategoryFaq title="Veelgestelde vragen over wonen" items={faq} />
 

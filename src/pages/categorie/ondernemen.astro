@@ -7,6 +7,7 @@ import CategoryIntro from "../../components/category/CategoryIntro.astro";
 import CategoryFaq from "../../components/category/CategoryFaq.astro";
 import CategorySources from "../../components/category/CategorySources.astro";
 import RelatedCategories from "../../components/category/RelatedCategories.astro";
+import CrossSellCards from "../../components/CrossSellCards.astro";
 import {
   getCategoryList,
   getCalculatorsByCategory,
@@ -129,6 +130,16 @@ const faqSchema = {
       Voor ondernemers die een auto importeren, biedt de <a href="/auto-importkosten-berekenen/">auto importkosten calculator</a> helderheid. Deze tool somt de verwachte kosten op, waaronder bpm, RDW-kosten, keuring, kenteken, transport en overige kosten. Zo voorkom je verrassingen bij het importeren van een zakelijke auto.
     </p>
   </CategoryIntro>
+
+  <CrossSellCards
+    title="Uitleg en vervolgstappen voor ondernemers"
+    analyticsCategory="ondernemen-page"
+    items={[
+      { href: "/kennisbank/zzp-uurtarief-uitleg/", title: "ZZP uurtarief uitleg", description: "Lees hoe kosten, factureerbare uren en belasting je tarief beïnvloeden.", accent: "#7c3aed" },
+      { href: "/kennisbank/zzp-vs-loondienst/", title: "ZZP versus loondienst", description: "Vergelijk inkomen, zekerheid, pensioen en belasting in beide situaties.", accent: "#2563eb" },
+      { href: "/btw-calculator/", title: "BTW calculator", description: "Reken bedragen inclusief en exclusief btw om met 21%, 9% of 0%.", accent: "#059669" },
+    ]}
+  />
 
   <CategoryFaq title="Veelgestelde vragen over ondernemen" items={faq} />
 

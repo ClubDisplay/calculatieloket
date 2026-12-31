@@ -1,10 +1,24 @@
 # MASTER_PROJECT_CONTEXT — Calculatieloket.nl / FiscalMesh
 
 > **Doel:** Één centrale context voor iedere nieuwe AI-sessie. Lees dit bestand eerst voordat je aan code of documentatie werkt.  
-> **Laatst bijgewerkt:** 2026-07-05  
-> **Productie main commit:** `84b2cf06cf363995995923784273d5bd6948bf0e`  
+> **Laatst bijgewerkt:** 2026-12-31
+> **Productie main commit:** `58f4a54136df8c81f6956af509f1de096161615f`
 > **Productie-URL:** https://calculatieloket.nl/  
 > **Status:** Leidend voor alle volgende sprints.
+
+---
+
+## 0. Actuele baseline — 31 december 2026
+
+- **13 actieve calculators** in de Atlas-registry.
+- **42 Astro-routes:** 40 canonieke sitemap-URL's plus de demo- en 404-pagina.
+- **40 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
+- **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
+- **28 Knowledge Objects** in `docs/v2/knowledge/objects/`.
+- Laatste productie-PR's zijn #91 (inkomen 2026/2027) en #92 (AdSense/CMP, vergelijkingen en 404).
+- Publicatie van de SEO-sprint voor interne links en breadcrumbs is goedgekeurd; de productie-deploy volgt na merge van de PR.
+
+Oudere PR-statussen, testaantallen en platformscores in dit document zijn historische momentopnames. Historische audits blijven ongewijzigd.
 
 ---
 
@@ -167,7 +181,7 @@ npm run audit:lighthouse  # Lighthouse audit op 13 pagina's (3 runs median)
 
 ---
 
-## 8. Huidige platformstatus
+## 8. Historische platformstatus (5 juli 2026)
 
 Calculatieloket staat aan het einde van **Fase 1 — Product Completion**. Overall readiness: **95/100**.
 
@@ -194,24 +208,29 @@ Details: `docs/product/18-PRODUCT-COMPLETION-BOARD-v1.md` en `docs/product/CURRE
 
 ## 9. Overzicht van alle calculators
 
-**10 unieke calculators** (de hub toont 11 cards omdat Auto importkosten via `secondaryCategories` in zowel Auto als Ondernemen staat). De centrale Calculator Registry in `src/lib/calculators/registry.ts` is sinds PR #50 de Single Source of Truth voor titels, beschrijvingen, URL's, categorieën en recommendation-metadata.
+**13 actieve calculators** in de centrale Calculator Registry in `src/lib/calculators/registry.ts`. Auto importkosten kan via `secondaryCategories` in zowel Auto als Ondernemen worden getoond.
 
 | # | Calculator | Categorie | URL |
 |---|------------|-----------|-----|
 | 1 | Bruto netto 2026 | Inkomen | `/bruto-netto-2026/` |
-| 2 | Salaris calculator | Inkomen | `/salaris-calculator/` |
-| 3 | Vakantiegeld calculator | Inkomen | `/vakantiegeld-calculator/` |
-| 4 | Toeslagen calculator | Inkomen | `/toeslagen-calculator/` |
-| 5 | Hypotheek calculator | Wonen | `/hypotheek-calculator/` |
-| 6 | BTW calculator | Belasting | `/btw-calculator/` |
-| 7 | BTW terugrekenen | Belasting | `/btw-terugrekenen/` |
-| 8 | BTW inclusief/exclusief | Belasting | `/btw-inclusief-exclusief/` |
-| 9 | ZZP calculator | Ondernemen | `/zzp-calculator/` |
-| 10 | Auto importkosten berekenen | Ondernemen / Auto | `/auto-importkosten-berekenen/` |
+| 2 | Bruto netto 2027 | Inkomen | `/bruto-netto-2027/` |
+| 3 | Salaris calculator | Inkomen | `/salaris-calculator/` |
+| 4 | Vakantiegeld calculator | Inkomen | `/vakantiegeld-calculator/` |
+| 5 | Loonheffing berekenen 2026 | Inkomen | `/loonheffing-berekenen-2026/` |
+| 6 | Kindgebonden budget berekenen | Inkomen | `/kindgebonden-budget-berekenen/` |
+| 7 | Toeslagen calculator | Inkomen | `/toeslagen-calculator/` |
+| 8 | Hypotheek calculator | Wonen | `/hypotheek-calculator/` |
+| 9 | BTW calculator | Belasting | `/btw-calculator/` |
+| 10 | BTW terugrekenen | Belasting | `/btw-terugrekenen/` |
+| 11 | BTW inclusief/exclusief | Belasting | `/btw-inclusief-exclusief/` |
+| 12 | ZZP calculator | Ondernemen | `/zzp-calculator/` |
+| 13 | Auto importkosten berekenen | Ondernemen / Auto | `/auto-importkosten-berekenen/` |
 
 **5 categoriepagina's:** `/categorie/inkomen/`, `/categorie/belasting/`, `/categorie/wonen/`, `/categorie/ondernemen/`, `/categorie/auto/`.
 
-**5 statische pagina's:** `/over-ons/`, `/contact/`, `/privacy/`, `/cookies/`, `/disclaimer/`.
+**6 statische pagina's:** `/over-ons/`, `/contact/`, `/privacy/`, `/cookies/`, `/disclaimer/`, `/onderhoud/`.
+
+**Kennisbank:** 13 artikelen plus `/kennisbank/` als overzicht.
 
 ---
 
@@ -219,7 +238,7 @@ Details: `docs/product/18-PRODUCT-COMPLETION-BOARD-v1.md` en `docs/product/CURRE
 
 De Knowledge Layer bevat gestructureerde feiten over belasting, toeslagen, hypotheken, BTW, etc. als YAML Knowledge Objects.
 
-- **Locatie bron:** `docs/v2/knowledge/objects/` (25 objecten).
+- **Locatie bron:** `docs/v2/knowledge/objects/` (28 objecten).
 - **Runtime registry:** `src/lib/knowledge/generated-objects.ts` (automatisch gegenereerd).
 - **Generatie:** `npm run generate:knowledge`.
 - **Sync check:** `npm run check:knowledge` (ook in `npm run build`).

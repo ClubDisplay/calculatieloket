@@ -1,34 +1,32 @@
 # CURRENT_STATE — Calculatieloket.nl
 
-> **Datum:** 2026-07-05
-> **Laatst bijgewerkt:** 2026-07-05
-> **Laatste ontwerpdocument:** `docs/product/UX_MASTERPLAN.md`
-> **Laatste main commit:** `84b2cf06cf363995995923784273d5bd6948bf0e`
+> **Datum:** 2026-12-31
+> **Laatst bijgewerkt:** 2026-12-31
+> **Laatste main commit:** `58f4a54136df8c81f6956af509f1de096161615f`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste sprint** | PR #60 — AdSense readiness: onder-construction placeholders verwijderd en audit/checklist toegevoegd (in review, niet gedeployed) |
-| **Huidige versie** | v1.0.0+ |
-| **Main commit** | `84b2cf06cf363995995923784273d5bd6948bf0e` |
-| **Calculators** | 10 uniek (hub toont 11 cards; homepage toont 6) |
+| **Laatste productiewijziging** | PR #92 — AdSense/CMP, vergelijkingen en 404-pagina |
+| **Huidige sprint** | SEO: interne links, kennisbankbreadcrumbs en actuele tellingen; publicatie goedgekeurd |
+| **Calculators** | 13 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
-| **Knowledge Objects** | 25 |
-| **Teststatus** | 253 passed, 0 failed |
-| **Atlas status** | ✅ Groen |
-| **Lighthouse status** | ✅ 13/13 pagina's halen drempels |
-| **Product Completion %** | 95% |
-| **Open blockers** | Geen |
-| **Huidige focus** | AdSense readiness afronden: PR #60 reviewen en na merge/deploy AdSense status verifiëren; SEO PR #59 niet mergen zonder akkoord |
-| **Eerstvolgende sprint** | SEO-sprint + homepage search UX versterken (ad-hoc, geen P0); PR #59 pas inzetten na expliciet akkoord |
-| **Open PR's** | PR #60 (fix/adsense-readiness-blockers); PR #59 (seo/btw-cluster-content-quality, niet mergen zonder akkoord) |
-| **Open feature branches** | `fix/adsense-readiness-blockers`; `seo/btw-cluster-content-quality` |
+| **Kennisbank** | 13 artikelen plus het overzicht |
+| **Knowledge Objects** | 28 |
+| **Astro-routes** | 42: 40 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 40 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 275/275 tests geslaagd (17 testbestanden) |
+| **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 275 tests, 42 pagina's |
+| **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
+| **Publicatie** | Goedgekeurd door Barry; PR- en productieprocedure wordt gevolgd |
 
 ---
 
-## Belangrijkste cijfers
+> **Historische gegevens:** de Lighthouse-scores, PR-details, testaantallen, buildaantallen en backlogstatussen hieronder dateren van juli 2026. Ze beschrijven de toenmalige staat en zijn geen actuele baseline.
+
+## Historische cijfers en meetpunten (juli 2026)
 
 ### Lighthouse (lokaal, ads enabled, consent niet gegeven, median 3 runs)
 

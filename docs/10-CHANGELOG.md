@@ -1,13 +1,14 @@
 # 10 — Changelog
 
 > **Doel:** Geconsolideerd changelog van alle releases. Dit is een synchrone kopie van `05_changelog.md` in de project-root.  
-> **Laatst bijgewerkt:** 2026-07-06
+> **Laatst bijgewerkt:** 2026-12-31
 
 ---
 
 ## Inhoudsopgave
 
-1. [2026-07-06 — PR #65 Salary and bruto-netto content cluster improvement](#2026-07-06--pr-65-salary-and-bruto-netto-content-cluster-improvement)
+1. [2026-12-31 — SEO interne links en breadcrumbs](#2026-12-31--seo-interne-links-en-breadcrumbs)
+2. [2026-07-06 — PR #65 Salary and bruto-netto content cluster improvement](#2026-07-06--pr-65-salary-and-bruto-netto-content-cluster-improvement)
 2. [2026-07-06 — PR #64 Salary and bruto-netto cluster audit](#2026-07-06--pr-64-salary-and-bruto-netto-cluster-audit)
 3. [2026-07-05 — PR #63 SEO Growth Agents](#2026-07-05--pr-63-seo-growth-agents)
 2. [2026-07-05 — PR #62 SEO & AdSense Growth Dashboard](#2026-07-05--pr-62-seo--adsense-growth-dashboard)
@@ -71,6 +72,17 @@
 50. [2026-06-30](#2026-06-30)
 51. [2026-06-30](#2026-06-30)
 52. [2026-06-30](#2026-06-30)
+
+---
+
+## 2026-12-31 — SEO interne links en breadcrumbs
+
+- **Type:** SEO / Interne links / Documentatie
+- **Wijziging:** Kennisbankbreadcrumbs, contextuele interne links en actuele tellingen verbeterd
+- **Status:** ✅ Lokaal gevalideerd en publicatie goedgekeurd; nog niet gemerged of gedeployed
+- **Details:** Tien kennisbankbreadcrumbs van `/#kennisbank` naar `/kennisbank/` gecorrigeerd, inclusief de gegenereerde BreadcrumbList JSON-LD. Vijf categoriepagina's uitgebreid met relevante kaarten via het bestaande `CrossSellCards`-component. Gerichte artikellinks toegevoegd vanuit bestaande calculators, categorieën en onderlinge artikelen naar onder meer bijtelling, ZZP versus loondienst, hypotheekrente, sparen en vermogen, kindgebonden budget en bruto-netto salaris. Het bruto-netto-artikel linkt nu ook naar `/bruto-netto-2027/`. Het calculatoroverzicht gebruikt `getActiveCalculators().length` en toont daardoor dynamisch 13 actieve calculators. `AGENTS.md`, `docs/catalog/02-STATUS.md`, het Growth Dashboard en actuele productstatussen bijgewerkt naar 13 calculators, 42 Astro-routes, 40 sitemap-URL's, 13 kennisbankartikelen en 28 Knowledge Objects; historische audits en meetpunten zijn als historisch gemarkeerd en niet inhoudelijk herschreven.
+- **Validatie:** `npm run build` geslaagd met 42 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 275/275 tests in 17 bestanden; `npm run atlas:check` volledig geslaagd met 28 Knowledge Objects, 10 calculatordefinities en 17 Rule Resolver-lookups. Alle 40 oorspronkelijke sitemap-URL's zijn identiek behouden. Statische controle op canonicals, noindex, JSON-LD, zichtbare breadcrumbs en kapotte interne links geslaagd. Chrome-controle op desktop en mobiel: kaarten zonder overflow en geen JavaScript-fouten; salariscalculator reageert correct zonder URL-mutatie. De reeds op productie bestaande horizontale clipping in sommige ContentHub-pagina's op mobiel is als bestaand, niet-geïntroduceerd probleem vastgelegd en valt buiten deze SEO-scope.
+- **Scope:** Geen nieuwe routes, geen calculatorlogica of fiscale parameters, geen Recommendation Engine, geen wijziging van deelbare berekeningen, redirects, robots.txt, Cloudflare, AdSense of CMP. Geen live deploy.
 
 ---
 
