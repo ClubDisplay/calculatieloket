@@ -1,5 +1,6 @@
 ---
 import ContentHubPage from "../components/calculator/ContentHubPage.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import type { SourceItem, CrossSellItem } from "../components/calculator/ContentHubPage.astro";
 
 const title = "Kindgebonden budget 2026 | Voorwaarden en proefberekening";
@@ -79,6 +80,10 @@ const breadcrumbs = [
   }}
 >
   <Fragment slot="content">
+    <TaxYearNotice
+      year={2026}
+      description="Deze uitleg en voorbeelden gelden voor 2026. Controleer actuele bedragen en je situatie via de officiële proefberekening van Dienst Toeslagen."
+    />
     <h2>Wat bepaalt de hoogte?</h2>
     <p>Het bedrag wordt opgebouwd uit bedragen per kind. Voor oudere kinderen en alleenstaande ouders kunnen aanvullende bedragen gelden. Bij een hoger toetsingsinkomen neemt het kindgebonden budget af. Dienst Toeslagen gebruikt de actuele regels voor 2026 in de officiële proefberekening.</p>
 

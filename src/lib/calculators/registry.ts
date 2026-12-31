@@ -305,6 +305,26 @@ export const calculators: CalculatorDefinition[] = [
     popular: false,
     isNew: true,
     lastUpdated: "2026-12-28",
+    officialSources: [
+      {
+        label: "Officiële bron",
+        title: "Belastingdienst — Box 1 tarieven 2027",
+        description: "Tarieven voor inkomen uit werk en woning.",
+        href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1",
+      },
+      {
+        label: "Officiële bron",
+        title: "Belastingdienst — Algemene heffingskorting 2027",
+        description: "De officiële bedragen en afbouw.",
+        href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027",
+      },
+      {
+        label: "Officiële bron",
+        title: "Belastingdienst — Arbeidskorting 2027",
+        description: "De officiële opbouw en afbouw.",
+        href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027",
+      },
+    ],
     seo: { title: "Bruto netto salaris 2027 berekenen | Calculatieloket.nl", description: "Bereken een indicatie van je nettoloon in 2027 inclusief vakantiegeld, pensioen en heffingskortingen." },
   },
   {
@@ -1369,6 +1389,18 @@ export const calculators: CalculatorDefinition[] = [
         title: "Belastingdienst — Box 1 tarieven 2026",
         description: "Actuele tarieven voor de inkomstenbelasting.",
         href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1",
+      },
+      {
+        label: "Officiële bron",
+        title: "Belastingdienst — Algemene heffingskorting 2026",
+        description: "Maximale bedragen voor de algemene heffingskorting.",
+        href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026",
+      },
+      {
+        label: "Officiële bron",
+        title: "Belastingdienst — Arbeidskorting 2026",
+        description: "De officiële opbouw en afbouw.",
+        href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026",
       },
     ],
   },

@@ -14,6 +14,7 @@ import TrustPanel from "./TrustPanel.astro";
 import FinancialJourney from "./FinancialJourney.astro";
 import HowToSchema from "./HowToSchema.astro";
 import InlineSources from "./InlineSources.astro";
+import TaxYearNotice from "./TaxYearNotice.astro";
 import { calculateNetIncomeEstimate, type TaxYear } from "../../lib/calculators/tax";
 import { formatEuro } from "../../lib/format/currency";
 import { parseDutchDate, stripHtml } from "../../lib/format/date";
@@ -75,6 +76,10 @@ export interface Props {
   categoryLabel?: string;
   calculatorKey?: string;
   taxYear?: TaxYear;
+  yearNoticeDescription?: string;
+  yearNoticeHref?: string;
+  yearNoticeLinkLabel?: string;
+  yearNoticeAssumptions?: string;
   noindex?: boolean;
   redirectTo?: string;
 }
@@ -101,6 +106,10 @@ const {
   categoryLabel = "Inkomen",
   calculatorKey = "bruto-netto",
   taxYear = 2026,
+  yearNoticeDescription,
+  yearNoticeHref,
+  yearNoticeLinkLabel,
+  yearNoticeAssumptions,
   noindex = false,
   redirectTo,
 } = Astro.props;
@@ -197,6 +206,16 @@ const articleSchema = articleIsoDate
     <h1 set:html={h1} />
     {intro.map((paragraph) => <p set:html={paragraph} />)}
   </section>
+
+  {yearNoticeDescription && (
+    <TaxYearNotice
+      year={taxYear}
+      description={yearNoticeDescription}
+      href={yearNoticeHref}
+      linkLabel={yearNoticeLinkLabel}
+      assumptions={yearNoticeAssumptions}
+    />
+  )}
 
   <CalculatorShell subtitle="Vul je bruto loon, pensioenpremie en loonheffingskorting in. Zie direct hoeveel je netto per maand en per jaar overhoudt.">
     <InputPanel title="Jouw situatie" slot="input">

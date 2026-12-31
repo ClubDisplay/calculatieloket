@@ -269,6 +269,18 @@ export function calculateLabourTaxCredit(labourIncome: number, year: TaxYear): n
 /**
  * Estimate the selected year’s net yearly and monthly income.
  *
+ * Supported situations: people below the AOW age, resident in the Netherlands
+ * for the full year, with one employment income, 8% holiday pay, an optional
+ * employee pension contribution and a choice whether to apply AHK and AK.
+ * AOW-age transitions, multiple employers, other income or deductions,
+ * international situations, special-payroll rules and other tax credits are
+ * outside this simplified estimate.
+ *
+ * Gross yearly income includes 8% holiday pay. Taxable income is gross yearly
+ * income minus the employee pension contribution. Net income is taxable income
+ * minus income tax plus applicable credits. AHK and AK reduce the calculated
+ * tax to at most zero in this model; they are not added as a separate payment.
+ *
  * @param input The gross salary, pension rate and loonheffingskorting flag.
  * @returns A detailed TaxIncomeResult.
  */
@@ -313,10 +325,9 @@ export function calculateNetIncomeEstimate(input: TaxIncomeInput, year: TaxYear)
   const incomeTax = calculateBox1Tax(taxableIncome, year);
   const generalTaxCredit = input.applyLoonheffingskorting ? calculateGeneralTaxCredit(taxableIncome, year) : 0;
   const labourTaxCredit = input.applyLoonheffingskorting ? calculateLabourTaxCredit(taxableIncome, year) : 0;
-  // For the new 2027 estimate, credits cannot create a negative tax bill.
-  const totalCredits = year === 2027
-    ? Math.min(incomeTax, generalTaxCredit + labourTaxCredit)
-    : generalTaxCredit + labourTaxCredit;
+  // AHK and AK reduce the calculated tax to at most zero; they are not a payment.
+  // Apply the same treatment to the preserved 2026 and current 2027 estimates.
+  const totalCredits = Math.min(incomeTax, generalTaxCredit + labourTaxCredit);
   const netYearly = taxableIncome - incomeTax + totalCredits;
   const netMonthly = netYearly / 12;
 

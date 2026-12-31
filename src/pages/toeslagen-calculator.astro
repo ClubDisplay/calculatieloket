@@ -12,6 +12,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
 import InlineSources from "../components/calculator/InlineSources.astro";
@@ -183,6 +184,11 @@ const breadcrumbSchema = {
     { label: "Inkomen", href: "/categorie/inkomen/" },
     { label: "Toeslagen calculator", current: true },
   ]} />
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze indicatie gebruikt de regels voor 2026. De volledige 2027-tabellen zijn nog niet verwerkt; dit is geen 2027-berekening."
+  />
 
   <CalculatorShell title="Toeslagen calculator 2026" subtitle="Bereken een indicatie van huurtoeslag en zorgtoeslag op basis van jouw inkomen, huur en huishouden.">
     <InputPanel title="Jouw situatie" slot="input">

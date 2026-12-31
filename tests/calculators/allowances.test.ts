@@ -21,6 +21,10 @@ describe("Allowance Engine v0.1", () => {
     expect(health?.id).toBe("nl.allowance.health.2026");
     expect(health?.data.income_limit_single).toBe(40857);
     expect(health?.data.income_limit_couple).toBe(51142);
+    expect(health?.data.base_benefit).toBe(129);
+    expect(health?.data.reduction_threshold_single).toBe(29736);
+    expect(health?.data.reduction_threshold_couple).toBe(29736);
+    expect(health?.data.reduction_rate).toBe(0.1373);
   });
 
   it("loads the rent allowance parameters from the Knowledge Layer", () => {

@@ -7,7 +7,8 @@
 
 ## Inhoudsopgave
 
-1. [2026-12-31 — SEO interne links en breadcrumbs](#2026-12-31--seo-interne-links-en-breadcrumbs)
+1. [2026-12-31 — Fiscale correctie en jaarcontext](#2026-12-31--fiscale-correctie-en-jaarcontext)
+2. [2026-12-31 — SEO interne links en breadcrumbs](#2026-12-31--seo-interne-links-en-breadcrumbs)
 2. [2026-07-06 — PR #65 Salary and bruto-netto content cluster improvement](#2026-07-06--pr-65-salary-and-bruto-netto-content-cluster-improvement)
 2. [2026-07-06 — PR #64 Salary and bruto-netto cluster audit](#2026-07-06--pr-64-salary-and-bruto-netto-cluster-audit)
 3. [2026-07-05 — PR #63 SEO Growth Agents](#2026-07-05--pr-63-seo-growth-agents)
@@ -72,6 +73,18 @@
 50. [2026-06-30](#2026-06-30)
 51. [2026-06-30](#2026-06-30)
 52. [2026-06-30](#2026-06-30)
+
+---
+
+## 2026-12-31 — Fiscale correctie en jaarcontext
+
+- **Type:** Fix / Fiscale betrouwbaarheid / Jaarcontext / Bronnen
+- **Wijziging:** Lage-inkomensrandgeval gecorrigeerd en calculator-jaarcontext verduidelijkt
+- **Status:** ✅ Lokaal gevalideerd; geen push, PR of live deploy
+- **Fase A:** Commit `238c8c4` begrenst AHK en AK in `src/lib/calculators/tax.ts` op de berekende belasting, zonder fiscale 2026-parameters of bestaande 2027-uitkomsten te wijzigen. Bij €500 bruto per maand zonder pensioen verandert de 2026-uitkomst van €7.817,7952 naar €6.480 netto per jaar. Nieuwe onafhankelijke tests dekken nul en lage inkomens, €500, LHK aan/uit, pensioen, vakantiegeld, de overgang naar positieve belasting, 2026/2027-isolatie en gemiddelde/hogere inkomens. De ondersteunde en niet-ondersteunde gebruikerssituaties zijn in de engine gedocumenteerd.
+- **Fase B:** Nieuwe presentatiecomponent `TaxYearNotice.astro` toont vóór de invoer het belastingjaar en of een 2027-berekening beschikbaar is. Meldingen toegevoegd aan salaris, bruto-netto 2026/2027, loonheffing, vakantiegeld, toeslagen, kindgebonden budget, hypotheek, ZZP en auto-import. Wonen-meta description verduidelijkt. Kapotte officiële bronlinks voor BTW, KGB, startersaftrek en RDW hersteld. `bruto-netto-2027.yml` reviewdatum gecorrigeerd naar `2026-12-28`. Registry-bronnen voor 2027 en loonheffing gesynchroniseerd. Zorgtoeslag `base_benefit` en legacy maximummaandbedrag gecorrigeerd naar €129 op basis van het officiële 2026-rekenvoorbeeld. Geen niet-bevestigde 2027-parameters toegevoegd en geen datums uitsluitend voor SEO gewijzigd.
+- **Validatie:** `npm run build` geslaagd met 42 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 289/289 tests in 18 bestanden; `npm run atlas:check` volledig geslaagd met 28 Knowledge Objects, 10 definities en 17 Rule Resolver-lookups. Alle 40 sitemap-URL's identiek behouden; canonicals, JSON-LD, noindex en interne links gecontroleerd. Herstelde officiële bronnen zijn bereikbaar en inhoudelijk bevestigd. Chrome desktop/mobiel: jaarcontext zichtbaar vóór invoer, geen overflow van de nieuwe component en geen JavaScript-fouten. Bij €500 bruto en 0% pensioen tonen salaris en bruto-netto 2027 beide €540, zonder URL-mutatie. Bestaande mobiele ContentHub-clipping is niet geïntroduceerd en buiten scope gehouden.
+- **Scope:** Geen nieuwe routes, redirects, Recommendation Engine, algemene Atlas Resolver-wijziging, AdSense, CMP, Cloudflare, push, PR of live deploy.
 
 ---
 

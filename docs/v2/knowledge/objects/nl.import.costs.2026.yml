@@ -25,7 +25,7 @@ authority:
 
 sources:
   - label: RDW — Voertuigen importeren
-    url: https://www.rdw.nl/particulier/voertuigen/importeren
+    url: https://www.rdw.nl/invoeren-exporteren-doorvoeren/invoeren-binnen-europa
     authority_level: official
     domain: rdw.nl
     last_verified: '2026-06-30'

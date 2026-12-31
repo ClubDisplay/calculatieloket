@@ -11,6 +11,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
 import InlineSources from "../components/calculator/InlineSources.astro";
@@ -196,6 +197,12 @@ const breadcrumbSchema = {
     { label: "Inkomen", href: "/categorie/inkomen/" },
     { label: "Vakantiegeld calculator", current: true },
   ]} />
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze berekening gebruikt de fiscale regels van 2026. Een netto-vakantiegeld berekening voor 2027 is nog niet beschikbaar."
+    assumptions="Deze indicatie gaat uit van één dienstverband, het hele jaar in Nederland, onder de AOW-leeftijd en het gekozen vakantiegeldpercentage. Andere inkomsten en persoonlijke regelingen zijn niet meegenomen."
+  />
 
   <CalculatorShell title="Vakantiegeld berekenen" subtitle="Vul je bruto maandsalaris, vakantiegeldpercentage, pensioenpremie en loonheffingskorting in en zie direct een indicatie van je netto vakantiegeld.">
     <InputPanel title="Jouw situatie" slot="input">

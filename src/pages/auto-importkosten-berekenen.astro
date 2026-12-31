@@ -12,6 +12,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
 import InlineSources from "../components/calculator/InlineSources.astro";
@@ -281,6 +282,11 @@ const breadcrumbSchema = {
     { label: "Auto", href: "/categorie/auto/" },
     { label: "Auto importkosten berekenen", current: true },
   ]} />
+
+  <TaxYearNotice
+    year={2026}
+    description="Deze kostenindicatie is bijgewerkt voor 2026. De RDW-prijzen voor 2027 zijn nog niet definitief; controleer actuele kosten bij RDW en de Belastingdienst."
+  />
 
   <CalculatorShell
     title="Bereken je importkosten"

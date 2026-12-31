@@ -12,6 +12,7 @@ import ToolFooter from "../components/calculator/ToolFooter.astro";
 import SourceCards from "../components/SourceCards.astro";
 import TrustPanel from "../components/calculator/TrustPanel.astro";
 import KennisbankLink from "../components/KennisbankLink.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
 import FinancialJourney from "../components/calculator/FinancialJourney.astro";
 import HowToSchema from "../components/calculator/HowToSchema.astro";
 import InlineSources from "../components/calculator/InlineSources.astro";
@@ -224,6 +225,14 @@ const breadcrumbSchema = {
     <p>De berekening gebruikt de officiële Box 1 tarieven, algemene heffingskorting en arbeidskorting van de Belastingdienst voor 2026. Gebruik deze bruto-netto calculator voor een indicatie van je nettoloon 2026. Houd er rekening mee dat je loonstrook kan afwijken door cao, pensioen, bijtelling en persoonlijke factoren.</p>
   </section>
 
+  <TaxYearNotice
+    year={2026}
+    description="Deze berekening gebruikt de fiscale regels van 2026 en is bedoeld als historische jaarberekening."
+    href="/bruto-netto-2027/"
+    linkLabel="Bereken nettoloon 2027"
+    assumptions="Deze indicatie gaat uit van één dienstverband, het hele jaar in Nederland, onder de AOW-leeftijd en 8% vakantiegeld. Andere inkomsten en persoonlijke regelingen zijn niet meegenomen."
+  />
+
   <p>Wil je vooruitkijken naar het volgende belastingjaar? Gebruik de <a href="/bruto-netto-2027/">bruto-netto calculator 2027</a>.</p>
 
   <CalculatorShell subtitle="Vul je bruto loon, pensioenpremie en loonheffingskorting in. Zie direct hoeveel je netto per maand en per jaar overhoudt.">
@@ -270,7 +279,7 @@ const breadcrumbSchema = {
     <ResultPanel
       slot="result"
       title="Netto salaris"
-      heroLabel="Jouw netto salaris per maand"
+      heroLabel="Gemiddeld netto per maand (incl. vakantiegeld)"
       heroValue={formatEuro(initialResult.netMonthly, 0)}
       heroSubtext={`Je houdt ongeveer ${formatEuro(initialResult.netMonthly, 0)} netto per maand over.`}
       badge="Indicatie"
