@@ -10,11 +10,11 @@
 
 ## 0. Actuele baseline — 31 december 2026
 
-- **13 actieve calculators** in de Atlas-registry.
-- **42 Astro-routes:** 40 canonieke sitemap-URL's plus de demo- en 404-pagina.
-- **40 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
+- **14 actieve calculators** in de Atlas-registry.
+- **43 Astro-routes:** 41 canonieke sitemap-URL's plus de demo- en 404-pagina.
+- **41 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
-- **28 Knowledge Objects** in `docs/v2/knowledge/objects/`.
+- **29 Knowledge Objects** in `docs/v2/knowledge/objects/`.
 - Laatste productie-PR is #97 (Atlas Rule Resolver year validity en country integrity), na PR #95.
 - PR #95 is gemerged en één keer gedeployed; alle 40 sitemap-URL's, tien jaarcontextmeldingen en de lage-inkomensresultaten zijn op productie gevalideerd.
 - De Atlas-wijziging bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels. PR #97 is gemerged en één keer gedeployed.
@@ -209,7 +209,7 @@ Details: `docs/product/18-PRODUCT-COMPLETION-BOARD-v1.md` en `docs/product/CURRE
 
 ## 9. Overzicht van alle calculators
 
-**13 actieve calculators** in de centrale Calculator Registry in `src/lib/calculators/registry.ts`. Auto importkosten kan via `secondaryCategories` in zowel Auto als Ondernemen worden getoond.
+**14 actieve calculators** in de centrale Calculator Registry in `src/lib/calculators/registry.ts`. Auto importkosten kan via `secondaryCategories` in zowel Auto als Ondernemen worden getoond. De Zorgtoeslag 2027 calculator gebruikt het Knowledge Object `nl.allowance.health.2027` via de Rule Resolver.
 
 | # | Calculator | Categorie | URL |
 |---|------------|-----------|-----|

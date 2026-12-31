@@ -893,6 +893,116 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.allowance.health.2027",
+    "type": "allowance_threshold",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Zorgtoeslag 2027 — engine parameters"
+    },
+    "description": {
+      "nl-NL": "Parameters voor de zorgtoeslagberekening in 2027 zoals gebruikt door de Zorgtoeslag 2027 calculator (formuleberekening)."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2026-12-31",
+      "name": "Dienst Toeslagen"
+    },
+    "sources": [
+      {
+        "label": "Dienst Toeslagen — Hoeveel zorgtoeslag krijg ik",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Dienst Toeslagen — Maximaal inkomen voor zorgtoeslag",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Staatsblad 2025, 412 — percentages drempel- en toetsingsinkomen zorgtoeslag",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Staatscourant 2026, 41699 — standaardpremie 2027",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Staatscourant 2026, 38817 — minimumloon 1 januari 2027",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-38817.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Staatscourant 2026, 40523 — vermogenstoets zorgtoeslag 2027",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40523.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2026-12-31"
+      },
+      {
+        "label": "Handboek Dienst Toeslagen — Zorgtoeslag",
+        "url": "https://handboek.toeslagen.nl/htsn/21-zorgtoeslag-zorgtoeslag/",
+        "authority_level": "official",
+        "domain": "handboek.toeslagen.nl",
+        "last_verified": "2026-12-31"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zorgtoeslag-2027",
+        "description": "Gebruikt door de Zorgtoeslag 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zorgtoeslag-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "allowance",
+      "health",
+      "zorgtoeslag",
+      "2027",
+      "netherlands",
+      "engine_parameters"
+    ],
+    "notes": {
+      "nl-NL": "Formuleparameters voor zorgtoeslag 2027 (Wet op de zorgtoeslag). Normpremie = norm_percentage x drempelinkomen + reduction_rate x max(0, toetsingsinkomen - drempelinkomen). Zorgtoeslag = standaardpremie (alleen) of 2 x standaardpremie (met partner) minus normpremie. De normpremie wordt afgerond op hele euro's; het jaarbedrag is de standaardpremie (x2 met partner) minus die afgeronde normpremie. Het maandbedrag is het jaarbedrag gedeeld door 12, naar beneden afgerond op hele euro's. Drempelinkomen = referentiemaandloon 1 januari 2027 (€ 2.385,00) x 12 x 108% = € 30.909,60, afgerond naar € 30.910. Inkomens- en vermogensgrenzen zijn de officieel gepubliceerde waarden van Dienst Toeslagen.\n"
+    },
+    "data": {
+      "allowance_type": "zorgtoeslag",
+      "currency": "EUR",
+      "period": "year",
+      "standard_premium": 2286,
+      "reference_monthly_wage": 2385,
+      "threshold_income": 30910,
+      "norm_percentage_single": 0.0193,
+      "norm_percentage_couple": 0.04307,
+      "reduction_rate": 0.1376,
+      "income_limit_single": 43017,
+      "income_limit_couple": 54290,
+      "wealth_limit_single": 119122,
+      "wealth_limit_couple": 158748,
+      "max_monthly_single": 140,
+      "max_monthly_couple": 270
+    }
+  },
+  {
     "id": "nl.allowance.rent",
     "type": "allowance_threshold",
     "country": "NL",

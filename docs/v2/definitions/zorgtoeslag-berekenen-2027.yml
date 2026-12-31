@@ -1,0 +1,256 @@
+id: zorgtoeslag-2027
+slug: /zorgtoeslag-berekenen-2027/
+product: calculatieloket.nl
+locale: nl-NL
+country: NL
+category: toeslagen
+subcategory: zorgtoeslag
+priority: A
+title:
+  nl-NL: Zorgtoeslag 2027 berekenen
+description:
+  nl-NL: Indicatie van de zorgtoeslag in 2027 op basis van toetsingsinkomen, toeslagpartner, vermogen, leeftijd en verzekeringsvoorwaarden.
+status: live
+route:
+  path: /zorgtoeslag-berekenen-2027/
+  trailing_slash: true
+  canonical: https://calculatieloket.nl/zorgtoeslag-berekenen-2027/
+calculator_module: benefits
+engine_version: '0.0'
+engine_status: inline
+engine_reference: src/pages/zorgtoeslag-berekenen-2027.astro
+inputs:
+  - label:
+      nl-NL: Toetsingsinkomen per jaar
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 28000
+    placeholder: Bijv. 28000
+    required: true
+    group: situatie
+    name: income
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Ongeveer je bruto jaarinkomen
+  - label:
+      nl-NL: Leeftijd
+    type: number
+    min: 18
+    max: 120
+    step: 1
+    default: 35
+    placeholder: Bijv. 35
+    required: true
+    group: situatie
+    name: age
+    privacy_level: personal_input
+  - label:
+      nl-NL: Toeslagpartner
+    type: radio
+    options:
+      - value: single
+        label:
+          nl-NL: Nee, ik heb geen toeslagpartner
+      - value: couple
+        label:
+          nl-NL: Ja, ik heb een toeslagpartner
+    default: single
+    required: true
+    group: situatie
+    name: hasPartner
+    privacy_level: non_personal
+  - label:
+      nl-NL: Toetsingsinkomen toeslagpartner
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 20000
+    placeholder: Bijv. 20000
+    required: false
+    group: situatie
+    depends_on:
+      input: hasPartner
+      value: couple
+    name: partnerIncome
+    privacy_level: financial_input
+  - label:
+      nl-NL: Vermogen op 1 januari 2027
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: true
+    group: vermogen
+    name: wealth
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Spaargeld en beleggingen (rendementsgrondslag box 3)
+  - label:
+      nl-NL: Is je toeslagpartner verzekerd voor de zorgverzekering (Zvw)?
+    type: radio
+    options:
+      - value: insured
+        label:
+          nl-NL: Ja
+      - value: not_insured
+        label:
+          nl-NL: Nee
+    default: insured
+    required: false
+    group: verzekering
+    depends_on:
+      input: hasPartner
+      value: couple
+    name: partnerInsured
+    privacy_level: non_personal
+outputs:
+  - label:
+      nl-NL: Zorgtoeslag per maand
+    decimals: 0
+    group: resultaat
+    highlight: true
+    name: monthlyAmount
+    type: money
+  - label:
+      nl-NL: Zorgtoeslag per jaar
+    decimals: 0
+    group: resultaat
+    name: annualAmount
+    type: money
+  - label:
+      nl-NL: Gebruikt belastingjaar
+    group: resultaat
+    static_value: 2027
+    name: taxYear
+    type: text
+  - label:
+      nl-NL: Toelichting op de uitkomst
+    group: resultaat
+    name: explanation
+    type: text
+rules:
+  - id: non_negative_income_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: income
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Toetsingsinkomen mag niet negatief zijn.
+  - id: age_range_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: age
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Leeftijd moet tussen 18 en 120 liggen.
+    min: 18
+    max: 120
+  - id: non_negative_partner_income_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: partnerIncome
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Toetsingsinkomen van de partner mag niet negatief zijn.
+  - id: non_negative_wealth_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: wealth
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Vermogen mag niet negatief zijn.
+  - id: zorgtoeslag_2027_parameters
+    type: allowance_threshold
+    locale: nl-NL
+    country: NL
+    version: '2027'
+    applies_to: calculator
+    source:
+      label: Dienst Toeslagen — Zorgtoeslag 2027
+      url: https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag
+      authority_level: official
+    status: active
+warnings:
+  - id: indication_only
+    message:
+      nl-NL: 'Dit is een indicatie. Je werkelijke zorgtoeslag wordt door Dienst Toeslagen vastgesteld. Doe altijd de officiële proefberekening.'
+    severity: warning
+seo:
+  title:
+    nl-NL: Zorgtoeslag 2027 berekenen – gratis indicatie
+  description:
+    nl-NL: Bereken een indicatie van je zorgtoeslag in 2027 op basis van toetsingsinkomen, toeslagpartner, vermogen en leeftijd. Gebaseerd op de officiële formule van Dienst Toeslagen.
+  keywords:
+    nl-NL:
+      - zorgtoeslag 2027
+      - zorgtoeslag berekenen 2027
+      - hoeveel zorgtoeslag 2027
+  schema:
+    - WebSite
+    - FAQPage
+    - HowTo
+sources:
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Hoeveel zorgtoeslag krijg ik
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Maximaal inkomen voor zorgtoeslag
+  - url:
+      nl-NL: https://wetten.overheid.nl/BWBR0018451/
+    domain: wetten.overheid.nl
+    label:
+      nl-NL: Wet op de zorgtoeslag
+  - url:
+      nl-NL: https://zoek.officielebekendmakingen.nl/stb-2025-412.html
+    domain: officielebekendmakingen.nl
+    label:
+      nl-NL: Staatsblad 2025, 412 — percentages drempel- en toetsingsinkomen
+disclaimers:
+  nl-NL: Deze berekening is een indicatie. Je werkelijke zorgtoeslag kan afwijken. Doe altijd de officiële proefberekening op Toeslagen.nl. Aan deze indicatie kunnen geen rechten worden ontleend.
+privacy:
+  no_storage: true
+  client_side_only: true
+  no_tracking: true
+  no_personal_data: true
+maintenance:
+  last_review: '2026-12-31'
+  owner: Barry
+  update_frequency: yearly
+  review_on:
+    - tax_year_change
+    - legislation_change
+  source_review_required: true

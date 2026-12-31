@@ -28,7 +28,7 @@
 
 ## Huidige status per calculator
 
-De Atlas-registry bevat **13 actieve calculators**.
+De Atlas-registry bevat **14 actieve calculators**.
 
 | Calculator | Status |
 |-----------|--------|
@@ -44,6 +44,7 @@ De Atlas-registry bevat **13 actieve calculators**.
 | Hypotheek Calculator | `live` |
 | ZZP Calculator | `live` |
 | Toeslagen Calculator | `live` |
+| Zorgtoeslag 2027 Berekenen | `live` |
 | Auto Importkosten Berekenen | `live` |
 
 ## Statusovergangen

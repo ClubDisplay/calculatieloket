@@ -1,0 +1,826 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import FinancialJourney from "../components/calculator/FinancialJourney.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculateHealthcareAllowance2027 } from "../lib/calculators/allowances";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "Zorgtoeslag 2027 berekenen – gratis indicatie";
+const description =
+  "Bereken een indicatie van je zorgtoeslag in 2027 op basis van toetsingsinkomen, toeslagpartner, vermogen en leeftijd. Gebaseerd op de officiële formule van Dienst Toeslagen.";
+
+const defaultIncome = 28000;
+const defaultAge = 35;
+const defaultHasPartner = false;
+const defaultPartnerIncome = 20000;
+const defaultWealth = 0;
+const defaultPartnerInsured = true;
+
+const initialResult = calculateHealthcareAllowance2027({
+  income: defaultIncome,
+  hasPartner: defaultHasPartner,
+  age: defaultAge,
+  wealth: defaultWealth,
+});
+
+const initialRecommendations = getRecommendations({
+  calculator: "zorgtoeslag-2027",
+  values: { totalIncome: initialResult.totalIncome },
+  result: initialResult,
+});
+
+const lastUpdated = "31 december 2026";
+
+const quickIncomeAmounts = [25000, 35000, 45000, 60000];
+
+const useCases = [
+  {
+    id: "bruto-netto-2027",
+    title: "Bruto netto 2027",
+    description: "Bekijk wat je netto overhoudt van het inkomen waarover je zorgtoeslag wordt berekend.",
+    template: "Bekijk je nettoloon bij een inkomen van {{inkomen}}.",
+    href: "/bruto-netto-2027/",
+    accent: "#2563eb",
+  },
+  {
+    id: "toeslagen",
+    title: "Toeslagen calculator",
+    description: "Bereken ook een indicatie van huurtoeslag naast je zorgtoeslag.",
+    href: "/toeslagen-calculator/",
+    accent: "#059669",
+  },
+  {
+    id: "kindgebonden-budget",
+    title: "Kindgebonden budget",
+    description: "Bekijk welke gegevens meetellen voor kindgebonden budget.",
+    href: "/kindgebonden-budget-berekenen/",
+    accent: "#7c3aed",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Hoeveel zorgtoeslag krijg ik",
+    description: "Officiële maandtabellen zorgtoeslag 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag",
+  },
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Maximaal inkomen voor zorgtoeslag",
+    description: "Inkomensgrenzen voor zorgtoeslag in 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag",
+  },
+  {
+    label: "Officiële bron",
+    title: "Wet op de zorgtoeslag",
+    description: "Wettelijke grondslag voor de zorgtoeslagberekening.",
+    href: "https://wetten.overheid.nl/BWBR0018451/",
+  },
+  {
+    label: "Officiële bron",
+    title: "Staatsblad 2025, 412 — percentages drempel- en toetsingsinkomen",
+    description: "Norm- en afbouwpercentages zorgtoeslag voor 2027.",
+    href: "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+  },
+];
+
+const faq = [
+  {
+    question: "Is dit hetzelfde als de officiële proefberekening?",
+    answer: "Nee. Dit is een indicatie op basis van de officiële formule. Dienst Toeslagen kijkt naar meer factoren, waaronder je uiteindelijke toetsingsinkomen en vermogen. Doe de officiële proefberekening op <a href=\"https://www.toeslagen.nl\" target=\"_blank\" rel=\"noopener\">Toeslagen.nl</a>.",
+  },
+  {
+    question: "Wat is het toetsingsinkomen?",
+    answer: "Het toetsingsinkomen is ongeveer je bruto jaarinkomen, meestal net iets hoger. Vakantiegeld en alimentatie voor jezelf tellen bijvoorbeeld ook mee, maar studiefinanciering niet. Je kunt een berekening maken op de website van de Belastingdienst.",
+  },
+  {
+    question: "Telt het inkomen van mijn toeslagpartner mee?",
+    answer: "Ja. Het toetsingsinkomen van jou en je toeslagpartner wordt bij elkaar opgeteld. Een toeslagpartner is de persoon met wie je een gezamenlijk huishouden voert.",
+  },
+  {
+    question: "Waarom telt mijn vermogen mee?",
+    answer: "Zorgtoeslag is alleen mogelijk als je vermogen (de rendementsgrondslag voor box 3) niet boven de vermogensgrens uitkomt. Deze calculator toetst dit met de grens die op 1 januari 2027 geldt.",
+  },
+  {
+    question: "Wat verandert er tussen 2026 en 2027?",
+    answer: "De standaardpremie, de inkomensgrenzen, de vermogensgrenzen en het drempelinkomen zijn voor 2027 geïndexeerd. Daardoor kunnen de bedragen en grenzen afwijken van 2026. Gebruik voor een 2026-berekening de <a href=\"/toeslagen-calculator/\">toeslagen calculator 2026</a>.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Toeslagen", "item": "https://calculatieloket.nl/toeslagen-calculator/" },
+    { "@type": "ListItem", "position": 3, "name": "Zorgtoeslag 2027", "item": "https://calculatieloket.nl/zorgtoeslag-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="Zorgtoeslag 2027 berekenen"
+    description="Stappen om een indicatie van je zorgtoeslag in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Vul je toetsingsinkomen in", text: "Voer je geschatte toetsingsinkomen over 2027 in." },
+      { name: "Geef je leeftijd en huishouden aan", text: "Vul je leeftijd in en geef aan of je een toeslagpartner hebt." },
+      { name: "Vul eventueel partner inkomen in", text: "Als je een toeslagpartner hebt, voer dan ook diens toetsingsinkomen in." },
+      { name: "Vul je vermogen in", text: "Voer je relevante vermogen op 1 januari 2027 in." },
+      { name: "Bekijk je indicatie", text: "De calculator toont een indicatie van je zorgtoeslag per maand en per jaar." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Toeslagen", href: "/toeslagen-calculator/" },
+    { label: "Zorgtoeslag 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële formule en parameters voor belastingjaar 2027. Voor een 2026-berekening gebruik je de toeslagen calculator."
+    href="/toeslagen-calculator/"
+    linkLabel="Naar 2026"
+    assumptions="De uitkomst is een indicatie. Je werkelijke zorgtoeslag wordt door Dienst Toeslagen vastgesteld op basis van je definitieve toetsingsinkomen en vermogen."
+  />
+
+  <CalculatorShell title="Zorgtoeslag 2027 berekenen" subtitle="Bereken een indicatie van je zorgtoeslag in 2027 op basis van toetsingsinkomen, toeslagpartner, vermogen en leeftijd.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">Gebruik je geschatte toetsingsinkomen (ongeveer je bruto jaarinkomen). De calculator houdt rekening met toeslagpartner, vermogen en leeftijd. Andere persoonlijke voorwaarden worden niet beoordeeld.</p>
+
+      <div class="form-group">
+        <label for="income">Toetsingsinkomen per jaar</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="income" value={defaultIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="quick-chips" role="group" aria-labelledby="quickChipsLabel">
+        <span class="quick-chips-label" id="quickChipsLabel">Snel inkomen:</span>
+        {quickIncomeAmounts.map((amount) => (
+          <button type="button" class="quick-chip" data-amount={amount} data-analytics="quick-chip" data-analytics-category="calculator-page" data-analytics-action="select" data-analytics-label={amount}>
+            &euro; {amount.toLocaleString("nl-NL")}
+          </button>
+        ))}
+      </div>
+
+      <div class="form-group">
+        <label for="age">Leeftijd</label>
+        <input type="number" id="age" value={defaultAge} min="18" max="120" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Toeslagpartner</label>
+        <div class="radio-group" id="hasPartner" role="group" aria-label="Toeslagpartner">
+          <button type="button" data-type="single" class={!defaultHasPartner ? "active" : ""} aria-pressed={!defaultHasPartner ? "true" : "false"} data-analytics="radio-button" data-analytics-category="calculator-page" data-analytics-action="select" data-analytics-label="single">Geen toeslagpartner</button>
+          <button type="button" data-type="couple" class={defaultHasPartner ? "active" : ""} aria-pressed={defaultHasPartner ? "true" : "false"} data-analytics="radio-button" data-analytics-category="calculator-page" data-analytics-action="select" data-analytics-label="couple">Wel een toeslagpartner</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="partnerIncomeGroup" style={defaultHasPartner ? undefined : "display:none;"}>
+        <label for="partnerIncome">Toetsingsinkomen toeslagpartner</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="partnerIncome" value={defaultPartnerIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="wealth">Vermogen op 1 januari 2027 <span class="hint">(spaargeld en beleggingen)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="wealth" value={defaultWealth} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="partnerInsuredGroup" style={defaultHasPartner ? undefined : "display:none;"}>
+        <label>Is je toeslagpartner verzekerd voor de zorgverzekering (Zvw)?</label>
+        <div class="radio-group" id="partnerInsured" role="group" aria-label="Partner verzekerd">
+          <button type="button" data-type="insured" class={defaultPartnerInsured ? "active" : ""} aria-pressed={defaultPartnerInsured ? "true" : "false"}>Ja</button>
+          <button type="button" data-type="not_insured" class={!defaultPartnerInsured ? "active" : ""} aria-pressed={!defaultPartnerInsured ? "true" : "false"}>Nee</button>
+        </div>
+      </div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Vul geldige, positieve bedragen in en een leeftijd van 18 jaar of ouder.</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Zorgtoeslag indicatie"
+      heroLabel="Zorgtoeslag per maand"
+      heroValue={initialResult.assessable ? formatEuro(initialResult.monthlyAmount, 0) : "—"}
+      heroSubtext="Indicatie per maand (2027)"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Bron: Dienst Toeslagen</span>
+      </div>
+
+      <div class="result-row"><span class="label">Toetsingsinkomen (totaal)</span><span class="value" id="detailTotalIncome">{formatEuro(initialResult.totalIncome, 0)}</span></div>
+      <div class="result-row"><span class="label">Huishouden</span><span class="value" id="detailHousehold">{defaultHasPartner ? "Met toeslagpartner" : "Alleenstaand"}</span></div>
+      <div class="result-row"><span class="label">Vermogen</span><span class="value" id="detailWealth">{formatEuro(defaultWealth, 0)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Zorgtoeslag per maand</span><span class="value" id="detailMonthly">{formatEuro(initialResult.monthlyAmount, 0)}</span></div>
+      <div class="result-row result-row-total"><span class="label">Zorgtoeslag per jaar</span><span class="value" id="detailAnnual">{formatEuro(initialResult.annualAmount, 0)}</span></div>
+
+      <p class="result-note" id="detailNote" data-state={initialResult.assessable ? "ok" : initialResult.status}>{
+        initialResult.assessable
+          ? initialResult.reason === "income_above_limit"
+            ? "Je toetsingsinkomen ligt boven de inkomensgrens voor 2027; daarom is de indicatie € 0."
+            : initialResult.reason === "wealth_above_limit"
+            ? "Je vermogen ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0."
+            : "Indicatie op basis van de officiële formule. Het maandbedrag is het jaarbedrag gedeeld door 12 en naar beneden afgerond; daardoor kan 12 × het maandbedrag iets afwijken van het jaarbedrag."
+          : initialResult.error
+      }</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Inkomensgrens (alleen)</span><span class="value">€ 43.017</span></div>
+        <div class="result-row"><span class="label">Inkomensgrens (samen)</span><span class="value">€ 54.290</span></div>
+        <div class="result-row"><span class="label">Vermogensgrens (alleen)</span><span class="value">€ 119.122</span></div>
+        <div class="result-row"><span class="label">Vermogensgrens (samen)</span><span class="value">€ 158.748</span></div>
+      </div>
+
+      <FinancialJourney recommendations={initialRecommendations} />
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
+        <span class="copy-link-icon" aria-hidden="true">🔗</span>
+        <span class="copy-link-text">Deel deze berekening</span>
+      </button>
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/toeslagen-calculator/" categoryLabel="Toeslagen"
+      slot="footer"
+      disclaimer="Deze indicatie gebruikt de officiële formule en parameters voor 2027. Je werkelijke zorgtoeslag wordt door Dienst Toeslagen vastgesteld. Doe altijd de officiële proefberekening op Toeslagen.nl. Aan deze indicatie kunnen geen rechten worden ontleend."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">Zorgtoeslag 2027 berekenen</h1>
+    <KennisbankLink href="/kennisbank/toeslagen-berekenen-uitleg/" label="Toeslagen berekenen: complete uitleg" description="Bekijk de officiële bedragen, rekenstappen en een uitgewerkt voorbeeld." />
+    <KennisbankLink href="/kennisbank/sparen-vermogen-uitleg/" label="Sparen en vermogen: hoe het meetelt" description="Lees hoe vermogen meetelt voor toeslagen en andere regelingen." />
+
+    <p>Bereken een indicatie van je zorgtoeslag voor 2027. De calculator gebruikt de officiële formule van de Wet op de zorgtoeslag en de parameters van Dienst Toeslagen, waaronder de standaardpremie, het drempelinkomen en de norm- en afbouwpercentages voor 2027.</p>
+    <p>Wil je weten wat je <a href="/bruto-netto-2027/">netto overhoudt</a> van het inkomen waarover je zorgtoeslag wordt berekend, of bekijk je ook een <a href="/toeslagen-calculator/">indicatie van huurtoeslag</a>?</p>
+
+    <h2>Hoe werkt deze berekening?</h2>
+    <p>De zorgtoeslag is het verschil tussen de <strong>standaardpremie</strong> en de <strong>normpremie</strong>. De standaardpremie is een vast bedrag dat jaarlijks wordt vastgesteld (voor 2027: € 2.286). De normpremie is het bedrag dat je geacht wordt zelf te betalen en hangt af van je inkomen:</p>
+    <ul class="calc-list">
+      <li><strong>Normpremie</strong> = normpercentage × drempelinkomen + afbouwpercentage × (toetsingsinkomen − drempelinkomen), voor zover het inkomen boven het drempelinkomen ligt.</li>
+      <li><strong>Drempelinkomen 2027</strong>: circa € 30.910 (afgeleid van het referentiemaandloon van € 2.385 × 12 × 108%).</li>
+      <li><strong>Normpercentages 2027</strong>: 1,930% zonder partner en 4,307% met partner; het afbouwpercentage is 13,760%.</li>
+      <li><strong>Met toeslagpartner</strong> wordt gerekend met tweemaal de standaardpremie. Is je partner niet verzekerd voor de Zvw, dan geldt de helft van dat bedrag.</li>
+    </ul>
+    <p>De maandelijkse indicatie is het jaarbedrag gedeeld door twaalf, naar beneden afgerond. De uitkomst is een <strong>indicatie</strong>: je werkelijke toeslag hangt af van je definitieve toetsingsinkomen en vermogen.</p>
+
+    <h2>Inkomens- en vermogensgrenzen 2027</h2>
+    <ul class="calc-list">
+      <li><strong>Inkomensgrens zonder toeslagpartner:</strong> € 43.017 per jaar.</li>
+      <li><strong>Inkomensgrens met toeslagpartner:</strong> € 54.290 per jaar (gezamenlijk).</li>
+      <li><strong>Vermogensgrens zonder toeslagpartner:</strong> € 119.122 (rendementsgrondslag box 3 op 1 januari 2027).</li>
+      <li><strong>Vermogensgrens met toeslagpartner:</strong> € 158.748 (gezamenlijk).</li>
+    </ul>
+    <p>Boven deze grenzen is er in 2027 meestal geen zorgtoeslag mogelijk. De calculator toont dan een geldige nuluitkomst met een toelichting.</p>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je bent alleenstaand, 35 jaar, met een toetsingsinkomen van <strong>{formatEuro(defaultIncome, 0)}</strong> en geen relevant vermogen. De calculator toont dan een indicatie van <strong>{formatEuro(initialResult.monthlyAmount, 0)} per maand</strong> en <strong>{formatEuro(initialResult.annualAmount, 0)} per jaar</strong>. Bij een hoger inkomen loopt de zorgtoeslag geleidelijk af, omdat de normpremie toeneemt.</p>
+
+    <h2>Verschillen tussen 2026 en 2027</h2>
+    <ul class="calc-list">
+      <li>De standaardpremie stijgt van € 2.119 (2026) naar <strong>€ 2.286</strong> (2027).</li>
+      <li>De inkomensgrens stijgt van € 40.857 naar <strong>€ 43.017</strong> (alleen) en van € 51.142 naar <strong>€ 54.290</strong> (samen).</li>
+      <li>De vermogensgrenzen dalen door de vereenvoudiging van het partnerbegrip: van € 146.011/€ 184.633 naar <strong>€ 119.122/€ 158.748</strong>.</li>
+      <li>Het drempelinkomen stijgt van € 29.736 naar <strong>circa € 30.910</strong>.</li>
+    </ul>
+    <p>Voor een berekening over 2026 gebruik je de <a href="/toeslagen-calculator/">toeslagen calculator 2026</a>.</p>
+
+    <h2>Veelgemaakte fouten</h2>
+    <ul class="calc-list">
+      <li><strong>Bruto inkomen verwarren met toetsingsinkomen:</strong> het toetsingsinkomen is meestal net iets hoger dan je bruto loon.</li>
+      <li><strong>Het inkomen van je toeslagpartner vergeten:</strong> dat telt mee als je een gezamenlijk huishouden voert.</li>
+      <li><strong>Vermogen niet meenemen:</strong> spaargeld en beleggingen kunnen invloed hebben op of je zorgtoeslag kunt krijgen.</li>
+      <li><strong>Deze indicatie als officiële berekening zien:</strong> doe altijd de officiële proefberekening op <a href="https://www.toeslagen.nl" target="_blank" rel="noopener">Toeslagen.nl</a>.</li>
+    </ul>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Bereken een indicatie van je nettoloon in 2027.", accent: "#2563eb" },
+      { href: "/toeslagen-calculator/", title: "Toeslagen calculator", description: "Bereken ook een indicatie van huurtoeslag.", accent: "#059669" },
+      { href: "/kindgebonden-budget-berekenen/", title: "Kindgebonden budget", description: "Bekijk de voorwaarden voor kindgebonden budget.", accent: "#7c3aed" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculateHealthcareAllowance2027 } from "../lib/calculators/allowances";
+  import { formatEuro } from "../lib/format/currency";
+  import { fillTemplate } from "../lib/format/template";
+  import { getRecommendations } from "../lib/recommendations/engine";
+  import { updateFinancialJourney } from "../lib/recommendations/client";
+
+  const incomeInput = document.getElementById("income") as HTMLInputElement;
+  const ageInput = document.getElementById("age") as HTMLInputElement;
+  const partnerIncomeInput = document.getElementById("partnerIncome") as HTMLInputElement;
+  const partnerIncomeGroup = document.getElementById("partnerIncomeGroup") as HTMLDivElement;
+  const partnerInsuredGroup = document.getElementById("partnerInsuredGroup") as HTMLDivElement;
+  const wealthInput = document.getElementById("wealth") as HTMLInputElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+  const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
+  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+
+  const detailTotalIncome = document.getElementById("detailTotalIncome")!;
+  const detailHousehold = document.getElementById("detailHousehold")!;
+  const detailWealth = document.getElementById("detailWealth")!;
+  const detailMonthly = document.getElementById("detailMonthly")!;
+  const detailAnnual = document.getElementById("detailAnnual")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let hasPartner: "single" | "couple" = "single";
+  let partnerInsured: "insured" | "not_insured" = "insured";
+
+  const formatNumber = (n: number, decimals = 0): string =>
+    n.toFixed(decimals).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  function noteForResult(result: ReturnType<typeof calculateHealthcareAllowance2027>): string {
+    if (!result.assessable) {
+      return result.error ?? "Deze situatie kan niet worden beoordeeld.";
+    }
+    if (result.reason === "income_above_limit") {
+      return "Je toetsingsinkomen ligt boven de inkomensgrens voor 2027; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "wealth_above_limit") {
+      return "Je vermogen ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0.";
+    }
+    return "Indicatie op basis van de officiële formule. Het maandbedrag is het jaarbedrag gedeeld door 12 en naar beneden afgerond; daardoor kan 12 × het maandbedrag iets afwijken van het jaarbedrag.";
+  }
+
+  function updateUseCases(income: number) {
+    document.querySelectorAll("[data-usecase]").forEach((card) => {
+      const desc = card.querySelector(".calc-use-cases-card-desc") as HTMLElement;
+      if (!desc) return;
+      const template = desc.dataset.template;
+      const fallback = desc.dataset.fallback || desc.textContent || "";
+      if (!template || template === fallback) return;
+      desc.textContent = fillTemplate(template, { inkomen: formatNumber(income, 0) }, fallback);
+    });
+  }
+
+  function getShareUrl() {
+    const params = new URLSearchParams();
+    const income = parseFloat(incomeInput.value) || 0;
+    const age = parseFloat(ageInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+
+    if (income > 0) params.set("inkomen", income.toString());
+    if (age > 0) params.set("leeftijd", age.toString());
+    params.set("partner", hasPartner === "couple" ? "1" : "0");
+    if (hasPartner === "couple" && partnerIncome > 0) params.set("partnerInkomen", partnerIncome.toString());
+    if (wealth > 0) params.set("vermogen", wealth.toString());
+    if (hasPartner === "couple") params.set("partnerVerzekerd", partnerInsured === "insured" ? "1" : "0");
+
+    return new URL(`${window.location.pathname}?${params.toString()}`, window.location.origin).href;
+  }
+
+  function calculate() {
+    const income = parseFloat(incomeInput.value) || 0;
+    const age = parseFloat(ageInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+    const isCouple = hasPartner === "couple";
+
+    const result = calculateHealthcareAllowance2027({
+      income,
+      partnerIncome,
+      hasPartner: isCouple,
+      age,
+      wealth,
+      partnerInsured: partnerInsured === "insured",
+    });
+
+    errorBox.style.display = result.assessable ? "none" : "block";
+
+    if (!result.assessable) {
+      hero.textContent = "—";
+      detailMonthly.textContent = "—";
+      detailAnnual.textContent = "—";
+      detailTotalIncome.textContent = formatEuro(isCouple ? income + partnerIncome : income, 0);
+      detailHousehold.textContent = isCouple ? "Met toeslagpartner" : "Alleenstaand";
+      detailWealth.textContent = formatEuro(wealth, 0);
+      detailNote.textContent = noteForResult(result);
+      return;
+    }
+
+    hero.textContent = formatEuro(result.monthlyAmount, 0);
+    detailTotalIncome.textContent = formatEuro(result.totalIncome, 0);
+    detailHousehold.textContent = result.isCouple ? "Met toeslagpartner" : "Alleenstaand";
+    detailWealth.textContent = formatEuro(result.wealth, 0);
+    detailMonthly.textContent = formatEuro(result.monthlyAmount, 0);
+    detailAnnual.textContent = formatEuro(result.annualAmount, 0);
+    detailNote.textContent = noteForResult(result);
+
+    updateUseCases(result.totalIncome);
+    if (financialJourney) {
+      const recs = getRecommendations({
+        calculator: "zorgtoeslag-2027",
+        values: { totalIncome: result.totalIncome },
+        result,
+      });
+      updateFinancialJourney(financialJourney, recs);
+    }
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const income = params.get("inkomen");
+    const age = params.get("leeftijd");
+    const partner = params.get("partner");
+    const partnerIncome = params.get("partnerInkomen");
+    const wealth = params.get("vermogen");
+    const partnerVerzekerd = params.get("partnerVerzekerd");
+
+    if (income !== null) incomeInput.value = income;
+    if (age !== null) ageInput.value = age;
+    if (wealth !== null) wealthInput.value = wealth;
+    if (partner !== null) {
+      hasPartner = partner === "1" ? "couple" : "single";
+      document.querySelectorAll("#hasPartner button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === hasPartner;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      partnerIncomeGroup.style.display = hasPartner === "couple" ? "block" : "none";
+      partnerInsuredGroup.style.display = hasPartner === "couple" ? "block" : "none";
+    }
+    if (partnerIncome !== null) partnerIncomeInput.value = partnerIncome;
+    if (partnerVerzekerd !== null) {
+      partnerInsured = partnerVerzekerd === "1" ? "insured" : "not_insured";
+      document.querySelectorAll("#partnerInsured button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === partnerInsured;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+  }
+
+  function initQuickChips() {
+    document.querySelectorAll(".quick-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amount = (btn as HTMLElement).dataset.amount;
+        if (amount) {
+          incomeInput.value = amount;
+          incomeInput.focus();
+          calculate();
+        }
+      });
+    });
+  }
+
+  function initCopyLink() {
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getShareUrl());
+        const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
+        const originalText = textEl.textContent || "Deel deze berekening";
+        textEl.textContent = "Link gekopieerd";
+        copyLinkBtn.classList.add("copy-link-success");
+        setTimeout(() => {
+          textEl.textContent = originalText;
+          copyLinkBtn.classList.remove("copy-link-success");
+        }, 2000);
+      } catch (err) {
+        console.error("Kon link niet kopiëren", err);
+      }
+    });
+  }
+
+  function initPartnerButtons() {
+    document.getElementById("hasPartner")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#hasPartner button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      hasPartner = btn.dataset.type as "single" | "couple";
+      partnerIncomeGroup.style.display = hasPartner === "couple" ? "block" : "none";
+      partnerInsuredGroup.style.display = hasPartner === "couple" ? "block" : "none";
+      calculate();
+    });
+
+    document.getElementById("partnerInsured")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#partnerInsured button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      partnerInsured = btn.dataset.type as "insured" | "not_insured";
+      calculate();
+    });
+  }
+
+  applyUrlParams();
+  calculate();
+  initQuickChips();
+  initCopyLink();
+  initPartnerButtons();
+
+  incomeInput.addEventListener("input", calculate);
+  ageInput.addEventListener("input", calculate);
+  partnerIncomeInput.addEventListener("input", calculate);
+  wealthInput.addEventListener("input", calculate);
+  incomeInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      calculate();
+      incomeInput.blur();
+    }
+  });
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a {
+    text-decoration: underline;
+  }
+
+  .calc-content a:hover {
+    text-decoration: none;
+  }
+
+  .calc-content ul {
+    margin-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .calc-content li {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .result-row .label {
+    color: var(--color-text-muted);
+  }
+
+  .result-row .value {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .result-row-total .label {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .result-row-total .value {
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 0.35rem 0;
+  }
+
+  .result-note {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem 0 0.5rem;
+    line-height: 1.5;
+  }
+
+  .result-assumptions {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .result-assumptions-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: -0.25rem 0 0.75rem;
+  }
+
+  .quick-chips-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .quick-chip {
+    appearance: none;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+
+  .quick-chip:hover,
+  .quick-chip:focus-visible {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  .copy-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .copy-link-btn:hover,
+  .copy-link-btn:focus-visible {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .copy-link-success {
+    background: var(--color-success-bg, #dcfce7) !important;
+    color: var(--color-success, #166534) !important;
+    border-color: var(--color-success, #166534) !important;
+  }
+
+  .copy-link-icon {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 560px) {
+    .calc-content {
+      padding: 1rem;
+    }
+
+    .calc-content .page-title {
+      font-size: 1.5rem;
+    }
+
+    .quick-chips {
+      gap: 0.3rem;
+    }
+
+    .quick-chip {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+  }
+</style>
