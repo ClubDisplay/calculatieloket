@@ -2,25 +2,25 @@
 
 > **Datum:** 2026-12-31
 > **Laatst bijgewerkt:** 2026-12-31
-> **Laatste main commit:** `81af403ee51edf11bb0562579d80d3575a30d269`
+> **Laatste main commit:** `b45c005f5eeb925f611ae1ceecb7d67ff1359e6c`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste productiewijziging** | PR #95 — fiscale correctie, jaarcontext en bronnen |
-| **Huidige sprint** | Atlas Rule Resolver year validity en country integrity lokaal afgerond |
+| **Laatste productiewijziging** | PR #97 — Atlas Rule Resolver year validity en country integrity |
+| **Huidige sprint** | Atlas Rule Resolver year validity en country integrity afgerond en gevalideerd op productie |
 | **Calculators** | 13 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
 | **Knowledge Objects** | 28 |
 | **Astro-routes** | 42: 40 canonieke sitemap-URL's plus demo en 404 |
 | **Sitemap** | 40 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 313/313 tests geslaagd (20 testbestanden) |
-| **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 313 tests, 42 pagina's |
+| **Teststatus** | 325/325 tests geslaagd (21 testbestanden) |
+| **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 325 tests, 42 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
-| **Publicatie** | Resolver-wijziging alleen lokaal; geen push, PR of deploy |
+| **Publicatie** | PR #97 gemerged; één Cloudflare-deploy geslaagd (`2e787a39`) |
 
 ---
 

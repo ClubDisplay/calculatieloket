@@ -2,7 +2,7 @@
 
 > **Doel:** Één centrale context voor iedere nieuwe AI-sessie. Lees dit bestand eerst voordat je aan code of documentatie werkt.  
 > **Laatst bijgewerkt:** 2026-12-31
-> **Productie main commit:** `81af403ee51edf11bb0562579d80d3575a30d269`
+> **Productie main commit:** `b45c005f5eeb925f611ae1ceecb7d67ff1359e6c`
 > **Productie-URL:** https://calculatieloket.nl/  
 > **Status:** Leidend voor alle volgende sprints.
 
@@ -15,9 +15,9 @@
 - **40 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
 - **28 Knowledge Objects** in `docs/v2/knowledge/objects/`.
-- Laatste productie-PR is #95 (fiscale correctie, jaarcontext en bronnen), na PR #93.
+- Laatste productie-PR is #97 (Atlas Rule Resolver year validity en country integrity), na PR #95.
 - PR #95 is gemerged en één keer gedeployed; alle 40 sitemap-URL's, tien jaarcontextmeldingen en de lage-inkomensresultaten zijn op productie gevalideerd.
-- De lokale Atlas-wijziging bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels. Er is geen push, PR of deploy uitgevoerd.
+- De Atlas-wijziging bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels. PR #97 is gemerged en één keer gedeployed.
 
 Oudere PR-statussen, testaantallen en platformscores in dit document zijn historische momentopnames. Historische audits blijven ongewijzigd.
 
