@@ -1,7 +1,7 @@
 # 01 — Knowledge Objects
 
 > **Status:** Atlas v2 Sprint 051  
-> **Laatst bijgewerkt:** 2026-06-30
+> **Laatst bijgewerkt:** 2026-12-31
 
 ---
 
@@ -224,10 +224,10 @@ data:
   period: year
   income_limit_single: 40857
   income_limit_couple: 51142
-  base_benefit: 131
-  reduction_threshold_single: 23000
-  reduction_threshold_couple: 26000
-  reduction_rate: 0.15
+  base_benefit: 129
+  reduction_threshold_single: 29736
+  reduction_threshold_couple: 29736
+  reduction_rate: 0.1373
 ```
 
 Voor een `import_cost` (auto-importkosten):
@@ -277,6 +277,23 @@ Regels:
 - Algemene referentie-objecten hoeven geen jaartal in de id te hebben; ze beschrijven het beleid voor een bepaalde periode via `effective_from` / `effective_until`.
 - Beide typen kunnen hetzelfde `type` hebben (bijv. `allowance_threshold`), maar hun `data` structuur is afgestemd op hun rol.
 - De `notes` van elk object verwijzen expliciet naar het andere object, zodat de relatie direct duidelijk is.
+
+---
+
+## Geldigheid en runtime-rollen
+
+`effective_from` en `effective_until` zijn inclusieve datums. Een object met `effective_from: 2026-01-01` en `effective_until: 2026-12-31` is dus het hele jaar 2026 geldig en niet meer in 2027. Een ID met suffix `.YYYY` is jaar gebonden bij gewone en automatische resolver-lookups. Een expliciete `version` mag alleen binnen diezelfde geldigheidsperiode een historische selectie maken.
+
+De 17 jaar gebonden 2026-objecten hebben `effective_until: 2026-12-31`. De drie 2027-taxobjecten starten op `2027-01-01`. De overige 11 objecten zijn meerjarig of actueel en behouden `effective_until: null`; hieronder vallen BTW, de annuïteitsformule en de 2027-regels. Er wordt geen generieke einddatum aan meerjarige regels toegevoegd.
+
+| Rol | Objecten |
+|---|---|
+| Runtime calculatorregels | `nl.tax.box1.2026/2027`, `nl.tax.ahk.2026/2027`, `nl.tax.ak.2026/2027`, `nl.allowance.rent.2026`, `nl.mortgage.formula.2026`, `nl.import.costs.2026`, `nl.zzp.mkb_profit_exemption.2026`, `nl.zzp.self_employed_deduction.2026`, `nl.zzp.starter_deduction.2026`, `nl.vat.standard` |
+| Alleen resolver/internationale voorbereiding | `be.tax.income.2026`, `be.tax.income.country_fallback.2026`, `de.tax.income.2026`, `be.vat.country_fallback`, `be.vat.standard`, `de.vat.standard`, `fr.vat.standard`, `es.vat.standard` |
+| Documentair | `nl.allowance.health.2026`, `nl.allowance.health`, `nl.allowance.rent`, `nl.import.bpm.manual`, `nl.mortgage.annuity` |
+| Draft/documentair | `fr.tax.income.2026`, `es.tax.income.2026` |
+
+`nl.allowance.health.2026` is dus geen runtime-parameter voor de huidige zorgtoeslagtabel; de Allowance Engine gebruikt daarvoor nog een eigen tabel. De buitenlandse draft-objecten worden niet automatisch actief. Deze rollen en alle geldigheidsdatums worden getest in `tests/knowledge/year-validity.test.ts`.
 
 ---
 

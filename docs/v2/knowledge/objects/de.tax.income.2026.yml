@@ -10,7 +10,7 @@ description:
   en-US: German income tax basic tariff for assessment period 2026, based on § 32a EStG.
 status: active
 effective_from: '2026-01-01'
-effective_until: null
+effective_until: '2026-12-31'
 authority:
   level: official
   last_review: '2026-06-30'

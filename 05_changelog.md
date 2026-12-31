@@ -2,6 +2,20 @@
 
 ## 2026-12-31
 
+**Type:** Atlas / Rule Resolver / Betrouwbaarheid
+**Wijziging:** Year Validity & Country Integrity toegevoegd aan de bestaande Rule Resolver
+**Status:** ✅ Lokaal gevalideerd; geen push, PR of live deploy
+**Oorzaak:** Jaar gebonden 2026-objecten met `effective_until: null` konden bij een expliciete 2027-aanvraag worden teruggegeven. De resolver filterde al op land, status en geldigheidsperiode, maar ontbrekende einddatums maakten een verkeerd jaar mogelijk.
+**Wijziging:** `src/lib/rules/resolver.ts` verwerpt jaar gebonden ID's met suffix `.YYYY` bij gewone en automatische lookups voor een ander jaar. Een expliciete `version` blijft een bewuste historische selectie binnen de geldigheidsperiode. Zeventien jaar gebonden 2026-objecten hebben nu `effective_until: 2026-12-31`. Meerjarige regels behouden een open einddatum. Ontbrekende regels retourneren `undefined`; er is geen nieuwe parallelle engine of resolver-status. Generated Knowledge Objects zijn opnieuw gegenereerd.
+**Documentatie:** Resolver-contract bijgewerkt in `src/lib/rules/README.md` en `docs/v2/03-RULE-ENGINE.md`. `docs/v2/knowledge/01-KNOWLEDGE-OBJECTS.md` beschrijft inclusieve begin-/einddatums, jaarsuffixen, 17 gesloten 2026-objecten, 11 open objecten en runtime-, resolver-only-, documentaire en draft-rollen. Actuele statusdocumenten bijgewerkt.
+**Tests:** Nieuwe `tests/rules/resolver-year-country.test.ts` test geldige/ongeldige jaren, expliciete ID's, automatische selectie, verkeerd land, ontbrekende regels, draft, overlap, inclusieve datums, meerjarige regels en versie-selectie met synthetische NL/DE/FR/ES-fixtures zonder fictieve tarieven. Nieuwe `tests/knowledge/year-validity.test.ts` verifieert alle 28 objecten, einddatums, statussen en runtime-rollen. Een bestaande test-only verwachting is aangescherpt zodat een expliciete ID met verkeerd jaar wordt verworpen; bewuste versie-selectie blijft behouden. Alle bestaande calculatoruitkomsten zijn byte-identiek aan de vooraf vastgelegde baseline.
+**Validatie:** `npm run build` geslaagd met 42 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 313/313 tests in 20 bestanden; `npm run atlas:check` volledig geslaagd met 28 Knowledge Objects, 10 definities en 17 Rule Resolver-lookups. Alle 40 sitemap-URL's, canonicals, JSON-LD, noindex en interne links gecontroleerd. Alle 13 calculators zijn in Chrome op mobiel gecontroleerd zonder JavaScript-fouten. Lokale preview: http://127.0.0.1:4321/.
+**Scope:** Geen nieuwe calculators, routes, fiscale tarieven, Recommendation Engine, UI-redesign, push, PR of live deploy.
+
+---
+
+## 2026-12-31
+
 **Type:** Fix / Fiscale betrouwbaarheid / Jaarcontext / Bronnen
 **Wijziging:** Lage-inkomensrandgeval gecorrigeerd en calculator-jaarcontext verduidelijkt
 **Status:** ✅ Gemerged via PR #95 en één keer gedeployed naar productie

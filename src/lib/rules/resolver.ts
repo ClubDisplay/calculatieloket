@@ -82,6 +82,17 @@ export function clearRuleResolverDiagnostics(): void {
   };
 }
 
+/**
+ * IDs ending in .YYYY are year-bound during ordinary and automatic lookups.
+ * An explicit `version` remains a deliberate historical selection, but is still
+ * constrained by the object's effective dates. IDs without a year suffix remain
+ * eligible for multi-year use, subject to effective dates.
+ */
+function hasYearBoundIdMismatch(id: string, requestedYear: number): boolean {
+  const match = id.match(/\.(\d{4})$/);
+  return match !== null && Number(match[1]) !== requestedYear;
+}
+
 function findRuleInRegistry(
   input: Omit<RuleResolverInput, "locale">,
   locale: string,
@@ -96,6 +107,7 @@ function findRuleInRegistry(
     if (obj.country !== country) return false;
     if (obj.locale !== locale) return false;
     if (obj.status !== "active") return false;
+    if (!version && hasYearBoundIdMismatch(obj.id, year)) return false;
     if (obj.effective_from && obj.effective_from > yearEnd) return false;
     if (obj.effective_until && obj.effective_until < yearStart) return false;
     return true;

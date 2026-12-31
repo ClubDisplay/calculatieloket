@@ -24,7 +24,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -99,7 +99,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -331,7 +331,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -485,7 +485,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "draft",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -628,7 +628,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "draft",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -766,7 +766,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-29",
@@ -836,7 +836,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -905,7 +905,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-29",
@@ -973,7 +973,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-09-22",
@@ -1134,7 +1134,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -1286,7 +1286,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "semi_official",
       "last_review": "2026-06-30",
@@ -1349,7 +1349,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-29",
@@ -1481,7 +1481,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-29",
@@ -1655,7 +1655,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-29",
@@ -1885,7 +1885,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -1940,7 +1940,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",
@@ -1995,7 +1995,7 @@ export const generatedKnowledgeObjects = [
     },
     "status": "active",
     "effective_from": "2026-01-01",
-    "effective_until": null,
+    "effective_until": "2026-12-31",
     "authority": {
       "level": "official",
       "last_review": "2026-06-30",

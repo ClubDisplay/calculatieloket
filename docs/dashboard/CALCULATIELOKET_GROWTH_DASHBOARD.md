@@ -18,9 +18,9 @@
 | Sitemap | 40 canonieke URL's | 2026-12-31 | GSC: succesvol gelezen met 40 ontdekte pagina's |
 | Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links live gevalideerd |
 | Knowledge Objects | 28 | 2026-12-31 | `docs/v2/knowledge/objects/` |
-| Laatste bekende tests | 289/289 passed | 2026-12-31 | 18 testbestanden |
+| Laatste bekende tests | 313/313 passed | 2026-12-31 | 20 testbestanden |
 | Laatste bekende build | Groen; 42 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Live | 2026-12-31 | PR #95; fiscale correctie en jaarcontext gecontroleerd |
+| Huidige wijziging | Alleen lokaal | 2026-12-31 | Atlas Rule Resolver year validity en country integrity |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://e3d1a4d6.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 

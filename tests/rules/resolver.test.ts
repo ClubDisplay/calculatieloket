@@ -490,7 +490,7 @@ describe("Rule Resolver v1", () => {
       expect(result).toBeUndefined();
     });
 
-    it("matches id exactly when multiple versions exist", () => {
+    it("rejects an explicit id when its year suffix differs from the requested year", () => {
       const mockObjects = [
         {
           id: "nl.vat.2025",
@@ -516,8 +516,7 @@ describe("Rule Resolver v1", () => {
         { type: "vat_rate", country: "NL", locale: "nl-NL", year: 2026, id: "nl.vat.2025" },
         mockObjects,
       );
-      expect(result).toBeDefined();
-      expect(result?.id).toBe("nl.vat.2025");
+      expect(result).toBeUndefined();
     });
 
     it("applies locale fallback when the exact-locale version is missing", () => {

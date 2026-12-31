@@ -12,7 +12,7 @@ description:
   en-US: Tax rates and tax-free amount for income year 2026 (assessment year 2027), based on FPS Finance.
 status: active
 effective_from: '2026-01-01'
-effective_until: null
+effective_until: '2026-12-31'
 authority:
   level: official
   last_review: '2026-06-30'
