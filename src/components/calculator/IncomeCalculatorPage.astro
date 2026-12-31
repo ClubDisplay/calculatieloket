@@ -79,6 +79,7 @@ export interface Props {
   yearNoticeDescription?: string;
   yearNoticeHref?: string;
   yearNoticeLinkLabel?: string;
+  yearNoticeAssumptions?: string;
   noindex?: boolean;
   redirectTo?: string;
 }
@@ -108,6 +109,7 @@ const {
   yearNoticeDescription,
   yearNoticeHref,
   yearNoticeLinkLabel,
+  yearNoticeAssumptions,
   noindex = false,
   redirectTo,
 } = Astro.props;
@@ -211,6 +213,7 @@ const articleSchema = articleIsoDate
       description={yearNoticeDescription}
       href={yearNoticeHref}
       linkLabel={yearNoticeLinkLabel}
+      assumptions={yearNoticeAssumptions}
     />
   )}
 

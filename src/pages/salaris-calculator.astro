@@ -197,6 +197,7 @@ const breadcrumbSchema = {
     description="Deze berekening gebruikt de fiscale regels van 2026. Ze is geen actuele 2027-berekening."
     href="/bruto-netto-2027/"
     linkLabel="Gebruik bruto-netto 2027"
+    assumptions="Deze indicatie gaat uit van één dienstverband, het hele jaar in Nederland, onder de AOW-leeftijd en 8% vakantiegeld. Andere inkomsten en persoonlijke regelingen zijn niet meegenomen."
   />
 
   <CalculatorShell title="Salaris calculator 2026" subtitle="Vul je bruto maandsalaris, pensioenpercentage en loonheffingskorting in en zie direct een indicatie van je nettoloon.">
@@ -243,7 +244,7 @@ const breadcrumbSchema = {
     <ResultPanel
       slot="result"
       title="Netto salaris"
-      heroLabel="Jouw netto salaris per maand"
+      heroLabel="Gemiddeld netto per maand (incl. vakantiegeld)"
       heroValue={formatEuro(initialResult.netMonthly, 0)}
       heroSubtext="Indicatie op basis van 2026-tarieven"
       badge="Indicatie"

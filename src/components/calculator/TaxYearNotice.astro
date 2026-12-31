@@ -4,9 +4,10 @@ interface Props {
   description: string;
   href?: string;
   linkLabel?: string;
+  assumptions?: string;
 }
 
-const { year, description, href, linkLabel } = Astro.props;
+const { year, description, href, linkLabel, assumptions } = Astro.props;
 ---
 
 <aside class="tax-year-notice" aria-label={`Belastingjaar ${year}`}>
@@ -14,6 +15,7 @@ const { year, description, href, linkLabel } = Astro.props;
   <span class="tax-year-notice-body">
     <span class="tax-year-notice-description">{description}</span>
     {href && linkLabel && <a class="tax-year-notice-link" href={href}>{linkLabel}</a>}
+    {assumptions && <span class="tax-year-notice-assumptions">{assumptions}</span>}
   </span>
 </aside>
 
@@ -63,6 +65,12 @@ const { year, description, href, linkLabel } = Astro.props;
   .tax-year-notice-link:hover,
   .tax-year-notice-link:focus-visible {
     text-decoration: none;
+  }
+
+  .tax-year-notice-assumptions {
+    flex-basis: 100%;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
   }
 
   @media (max-width: 560px) {

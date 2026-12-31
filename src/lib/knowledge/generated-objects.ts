@@ -887,9 +887,9 @@ export const generatedKnowledgeObjects = [
       "income_limit_single": 40857,
       "income_limit_couple": 51142,
       "base_benefit": 129,
-      "reduction_threshold_single": 23000,
-      "reduction_threshold_couple": 26000,
-      "reduction_rate": 0.15
+      "reduction_threshold_single": 29736,
+      "reduction_threshold_couple": 29736,
+      "reduction_rate": 0.1373
     }
   },
   {
