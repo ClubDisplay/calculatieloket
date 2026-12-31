@@ -20,7 +20,7 @@ status: draft
 
 effective_from: '2026-01-01'
 
-effective_until: null
+effective_until: '2026-12-31'
 
 authority:
   level: official

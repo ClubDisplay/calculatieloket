@@ -8,7 +8,7 @@ description:
   nl-NL: Inkomstenbelastingschijven voor 2026 voor personen onder de AOW-leeftijd.
 status: active
 effective_from: '2026-01-01'
-effective_until: null
+effective_until: '2026-12-31'
 authority:
   level: official
   last_review: '2026-06-29'

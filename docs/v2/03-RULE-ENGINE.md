@@ -111,6 +111,19 @@ Regels veranderen per jaar of per wetgevingswijziging. Daarom heeft elke rule ee
 
 De Rule Engine kan meerdere versies van dezelfde rule naast elkaar ontsluiten. Als een definitie geen versie specificeert, gebruikt de engine de actiefste (`status: active`) versie voor de gevraagde locale, waarbij het object met de meest recente `effective_from` wint.
 
+### Year Validity & Country Integrity
+
+De centrale resolver bewaakt jaar- en landisolatie zonder een tweede rule-engine:
+
+- Land en `active`-status zijn verplicht; een fallback verandert nooit het land of belastingjaar.
+- Begin- en einddatums zijn inclusief. Jaar gebonden 2026-objecten eindigen op `2026-12-31`.
+- Een ID met suffix `.YYYY` wordt bij gewone en automatische lookups niet voor een ander jaar gekozen, ook niet bij een open einddatum.
+- Een expliciete `version` is een bewuste historische selectie, maar blijft aan de geldigheidsperiode gebonden.
+- Meerjarige regels zonder jaarsuffix behouden een open einddatum. Er wordt geen generieke einddatum opgelegd.
+- Een ontbrekende regel retourneert `undefined`; een ander belastingjaar wordt nooit stilzwijgend gesubstitueerd.
+
+Het volledige resolver-contract, foutafhandeling en de runtime/documentaire objectinventaris staan in `src/lib/rules/README.md`. De bijbehorende tests staan in `tests/rules/resolver-year-country.test.ts` en `tests/knowledge/year-validity.test.ts`.
+
 ---
 
 ## Regels mogen nooit hardcoded in pagina’s eindigen

@@ -17,6 +17,7 @@
 - **28 Knowledge Objects** in `docs/v2/knowledge/objects/`.
 - Laatste productie-PR is #95 (fiscale correctie, jaarcontext en bronnen), na PR #93.
 - PR #95 is gemerged en één keer gedeployed; alle 40 sitemap-URL's, tien jaarcontextmeldingen en de lage-inkomensresultaten zijn op productie gevalideerd.
+- De lokale Atlas-wijziging bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels. Er is geen push, PR of deploy uitgevoerd.
 
 Oudere PR-statussen, testaantallen en platformscores in dit document zijn historische momentopnames. Historische audits blijven ongewijzigd.
 

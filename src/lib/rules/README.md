@@ -88,6 +88,41 @@ Return value: a `KnowledgeObject` or `undefined` if no matching active rule is f
 4. If `id` is provided, return only an object with that exact id. If no such object matches, return `undefined`.
 5. Otherwise, return the most recently effective object (`effective_from` descending).
 
+## Year validity and country integrity
+
+The resolver applies one central contract for exact-ID and automatic lookups:
+
+1. `country` must match exactly. Locale fallback never changes the requested country or fiscal year.
+2. Only `status === "active"` is eligible. Draft and deprecated objects are never selected automatically.
+3. `effective_from` and `effective_until` are **inclusive**. A rule starting on `2026-01-01` and ending on `2026-12-31` is valid throughout 2026, not before or after.
+4. An ID ending in `.YYYY` is year-bound during ordinary and automatic lookups. For example, `nl.tax.box1.2026` is rejected for a 2027 request even when `effective_until` is open.
+5. An explicit `version` remains a deliberate historical selection, but never bypasses the effective dates. A closed 2026 rule cannot be selected for 2027 by adding `version: "2026-01-01"`.
+6. IDs without a year suffix can be multi-year rules. They remain eligible when their effective period is open, for example VAT rates and the annuity formula.
+7. When valid periods overlap, the most recently effective active object wins. When no valid object exists, the resolver returns `undefined`; it never silently substitutes another fiscal year.
+
+Callers must handle `undefined` explicitly. The tax engine already throws a recognisable error for a missing requested year instead of producing NaN or a misleading result. Other engines keep their existing historical fallback behaviour and must not use a missing 2027 rule as if it were present.
+
+### Current 2026 validity
+
+Year-bound 2026 objects end on `2026-12-31`. The three current 2027 tax objects start on `2027-01-01` and remain open-ended. Multi-year objects deliberately keep `effective_until: null`; no generic end date is applied to them.
+
+### Runtime versus documentary objects
+
+| Role | Objects |
+|---|---|
+| Runtime calculator rules | `nl.tax.box1.2026/2027`, `nl.tax.ahk.2026/2027`, `nl.tax.ak.2026/2027`, `nl.allowance.rent.2026`, `nl.mortgage.formula.2026`, `nl.import.costs.2026`, the three `nl.zzp.*.2026` objects and `nl.vat.standard` |
+| Resolver-only international objects | `be.tax.income.2026`, `be.tax.income.country_fallback.2026`, `de.tax.income.2026`, `be.vat.country_fallback`, `be.vat.standard`, `de.vat.standard`, `fr.vat.standard`, `es.vat.standard` |
+| Documentary only | `nl.allowance.health.2026` (the allowance engine currently uses its own table), `nl.allowance.health`, `nl.allowance.rent`, `nl.import.bpm.manual`, `nl.mortgage.annuity` |
+| Draft documentary | `fr.tax.income.2026`, `es.tax.income.2026`; these never become active through year selection |
+
+The complete role inventory is also asserted in `tests/knowledge/year-validity.test.ts`.
+
+### Regression strategy
+
+`tests/rules/resolver-year-country.test.ts` covers valid and invalid years, explicit IDs, automatic selection, missing rules, wrong countries, drafts, overlapping periods, inclusive begin/end dates, multi-year rules and deliberate version selection. Synthetic NL/DE/FR/ES fixtures contain markers only and no invented fiscal tariffs. `tests/knowledge/year-validity.test.ts` verifies all 28 real objects, their end dates, statuses and runtime roles. Existing calculator tests protect current outcomes.
+
+---
+
 Future versions will add:
 
 - ✅ In-memory caching for repeated lookups (added in Sprint 025).

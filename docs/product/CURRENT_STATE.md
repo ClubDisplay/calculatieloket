@@ -10,17 +10,17 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #95 — fiscale correctie, jaarcontext en bronnen |
-| **Huidige sprint** | Fiscale correctie en jaarcontext afgerond en gevalideerd op productie |
+| **Huidige sprint** | Atlas Rule Resolver year validity en country integrity lokaal afgerond |
 | **Calculators** | 13 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
 | **Knowledge Objects** | 28 |
 | **Astro-routes** | 42: 40 canonieke sitemap-URL's plus demo en 404 |
 | **Sitemap** | 40 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 289/289 tests geslaagd (18 testbestanden) |
-| **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 289 tests, 42 pagina's |
+| **Teststatus** | 313/313 tests geslaagd (20 testbestanden) |
+| **Atlas status** | ✅ Groen; 28 Knowledge Objects, 10 definities, 313 tests, 42 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
-| **Publicatie** | PR #95 gemerged; één Cloudflare-deploy geslaagd (`e3d1a4d6`) |
+| **Publicatie** | Resolver-wijziging alleen lokaal; geen push, PR of deploy |
 
 ---
 
