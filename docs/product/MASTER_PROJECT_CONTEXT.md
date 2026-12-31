@@ -2,7 +2,7 @@
 
 > **Doel:** Één centrale context voor iedere nieuwe AI-sessie. Lees dit bestand eerst voordat je aan code of documentatie werkt.  
 > **Laatst bijgewerkt:** 2026-12-31
-> **Productie main commit:** `17a1d7b295e456f8369b8c9b5c548f7343c018b5`
+> **Productie main commit:** `81af403ee51edf11bb0562579d80d3575a30d269`
 > **Productie-URL:** https://calculatieloket.nl/  
 > **Status:** Leidend voor alle volgende sprints.
 
@@ -15,8 +15,8 @@
 - **40 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
 - **28 Knowledge Objects** in `docs/v2/knowledge/objects/`.
-- Laatste productie-PR is #93 (interne links, kennisbankbreadcrumbs en actuele tellingen), na PR #91 en #92.
-- PR #93 is gemerged en één keer gedeployed; alle 24 gewijzigde pagina's en 40 sitemap-URL's zijn op productie gevalideerd.
+- Laatste productie-PR is #95 (fiscale correctie, jaarcontext en bronnen), na PR #93.
+- PR #95 is gemerged en één keer gedeployed; alle 40 sitemap-URL's, tien jaarcontextmeldingen en de lage-inkomensresultaten zijn op productie gevalideerd.
 
 Oudere PR-statussen, testaantallen en platformscores in dit document zijn historische momentopnames. Historische audits blijven ongewijzigd.
 
