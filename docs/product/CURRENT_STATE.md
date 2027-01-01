@@ -10,15 +10,15 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #101 — Kindgebonden budget 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Kindgebonden budget 2027 calculator afgerond, gemerged en gevalideerd op productie |
-| **Calculators** | 16 actief in de Atlas-registry |
+| **Huidige sprint** | Vakantiegeld 2027 calculator (Atlas-native) lokaal gebouwd; wacht op beoordeling |
+| **Calculators** | 17 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
-| **Knowledge Objects** | 31 |
-| **Astro-routes** | 45: 43 canonieke sitemap-URL's plus demo en 404 |
-| **Sitemap** | 43 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 503/503 tests geslaagd (24 testbestanden) |
-| **Atlas status** | ✅ Groen; 31 Knowledge Objects, 13 definities, 503 tests, 45 pagina's |
+| **Knowledge Objects** | 32 |
+| **Astro-routes** | 46: 44 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 44 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 524/524 tests geslaagd (25 testbestanden) |
+| **Atlas status** | ✅ Groen; 32 Knowledge Objects, 14 definities, 524 tests, 46 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
 | **Publicatie** | PR #101 gemerged (`959cb23c`); één Cloudflare-deploy geslaagd (`570b4461-cf6a-4ecf-b61f-3b670b762344`) |
 

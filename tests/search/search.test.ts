@@ -30,6 +30,10 @@ describe("search aliases", () => {
     expectCalculator("kindgebonden budget 2027", ["Kindgebonden budget 2027 berekenen"]);
   });
 
+  it('"vakantiegeld 2027" toont de Vakantiegeld 2027 calculator', () => {
+    expectCalculator("vakantiegeld 2027", ["Vakantiegeld 2027 berekenen"]);
+  });
+
   it('"huur" toont minimaal de Toeslagen calculator', () => {
     expectCalculator("huur", ["Toeslagen calculator", "Huurtoeslag berekenen"]);
   });

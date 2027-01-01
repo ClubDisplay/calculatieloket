@@ -13,14 +13,14 @@
 |---|---|---|---|
 | Productie-URL | Live | 2026-12-31 | https://calculatieloket.nl/ |
 | Productie main commit | `b45c005` | 2026-12-31 | PR #97 |
-| Actieve calculators | 16 | 2027-01-01 | Op basis van de Atlas-registry |
-| Astro-routes | 45 | 2027-01-01 | 43 sitemap-URL's plus demo en 404 |
-| Sitemap | 43 canonieke URL's | 2027-01-01 | Inclusief nieuwe /kindgebonden-budget-berekenen-2027/ |
+| Actieve calculators | 17 | 2027-01-01 | Op basis van de Atlas-registry |
+| Astro-routes | 46 | 2027-01-01 | 44 sitemap-URL's plus demo en 404 |
+| Sitemap | 44 canonieke URL's | 2027-01-01 | Inclusief nieuwe /vakantiegeld-berekenen-2027/ |
 | Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links live gevalideerd |
-| Knowledge Objects | 31 | 2027-01-01 | `docs/v2/knowledge/objects/` |
-| Laatste bekende tests | 503/503 passed | 2027-01-01 | 24 testbestanden |
-| Laatste bekende build | Groen; 45 pagina's | 2027-01-01 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Live | 2027-01-01 | PR #101; Kindgebonden budget 2027 Atlas-native gedeployed (`570b4461`) |
+| Knowledge Objects | 32 | 2027-01-01 | `docs/v2/knowledge/objects/` |
+| Laatste bekende tests | 524/524 passed | 2027-01-01 | 25 testbestanden |
+| Laatste bekende build | Groen; 46 pagina's | 2027-01-01 | `npm run atlas:check` volledig groen |
+| Huidige wijziging | Lokaal | 2027-01-01 | Vakantiegeld 2027 Atlas-native; wacht op beoordeling voor deploy |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 

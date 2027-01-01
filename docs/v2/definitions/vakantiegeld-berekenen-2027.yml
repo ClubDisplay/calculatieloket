@@ -1,0 +1,194 @@
+id: vakantiegeld-2027
+slug: /vakantiegeld-berekenen-2027/
+product: calculatieloket.nl
+locale: nl-NL
+country: NL
+category: salaris
+subcategory: vakantiegeld
+priority: A
+title:
+  nl-NL: Vakantiegeld 2027 berekenen
+description:
+  nl-NL: Indicatie van bruto vakantiegeld en geschatte loonheffing in 2027 op basis van de witte tabel bijzondere beloningen.
+status: live
+route:
+  path: /vakantiegeld-berekenen-2027/
+  trailing_slash: true
+  canonical: https://calculatieloket.nl/vakantiegeld-berekenen-2027/
+calculator_module: benefits
+engine_version: '0.0'
+engine_status: inline
+engine_reference: src/pages/vakantiegeld-berekenen-2027.astro
+inputs:
+  - label:
+      nl-NL: Bruto maandsalaris
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 3000
+    placeholder: Bijv. 3000
+    required: true
+    group: salaris
+    name: grossMonthlySalary
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Exclusief vakantiegeld
+  - label:
+      nl-NL: Opbouwperiode
+    type: number
+    min: 1
+    max: 12
+    step: 1
+    default: 12
+    required: true
+    group: salaris
+    name: accrualMonths
+    privacy_level: non_personal
+  - label:
+      nl-NL: Vakantiegeldpercentage
+    type: percentage
+    min: 0
+    max: 100
+    step: 0.1
+    default: 8
+    required: true
+    group: salaris
+    name: vacationPayPercentage
+    privacy_level: non_personal
+  - label:
+      nl-NL: Loonheffingskorting toepassen
+    type: checkbox
+    default: true
+    required: false
+    group: salaris
+    name: applyLoonheffingskorting
+    privacy_level: non_personal
+  - label:
+      nl-NL: Jaarloon bijzondere beloningen
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    required: false
+    group: salaris
+    name: annualWage
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Van de loonstrook, optioneel
+outputs:
+  - label:
+      nl-NL: Netto vakantiegeld indicatie
+    decimals: 0
+    group: resultaat
+    highlight: true
+    name: netVacationPay
+    type: money
+  - label:
+      nl-NL: Bruto vakantiegeld
+    decimals: 0
+    group: resultaat
+    name: grossVacationPay
+    type: money
+  - label:
+      nl-NL: Geschatte loonheffing
+    decimals: 0
+    group: resultaat
+    name: estimatedLoonheffing
+    type: money
+  - label:
+      nl-NL: Gebruikt belastingjaar
+    group: resultaat
+    static_value: 2027
+    name: taxYear
+    type: text
+rules:
+  - id: positive_gross_salary
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: grossMonthlySalary
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Vul een geldig bruto maandsalaris in (hoger dan 0).
+  - id: accrual_range
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: accrualMonths
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: De opbouwperiode moet tussen 1 en 12 maanden liggen.
+    min: 1
+    max: 12
+  - id: special_remuneration_2027
+    type: informational
+    locale: nl-NL
+    country: NL
+    version: '2027'
+    applies_to: calculator
+    source:
+      label: Witte tabel bijzondere beloningen 2027
+      url: https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_bb_nl_std_20270101.pdf
+      authority_level: official
+    status: active
+warnings:
+  - id: indication_only
+    message:
+      nl-NL: 'Dit is een indicatie van de loonheffing. Je werkgever past de definitieve loonheffing toe; bij je aangifte wordt dit verrekend.'
+    severity: warning
+seo:
+  title:
+    nl-NL: Vakantiegeld 2027 berekenen – bruto en netto | Calculatieloket
+  description:
+    nl-NL: Bereken je bruto vakantiegeld en een netto-indicatie voor 2027. Gebaseerd op de officiële witte tabel bijzondere beloningen 2027.
+  keywords:
+    nl-NL:
+      - vakantiegeld 2027
+      - netto vakantiegeld berekenen
+      - bijzonder tarief vakantiegeld
+  schema:
+    - WebSite
+    - FAQPage
+    - HowTo
+sources:
+  - url:
+      nl-NL: https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_bb_nl_std_20270101.pdf
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Witte tabel bijzondere beloningen 2027
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/tarieven-bedragen-percentages-loonheffingen-2027
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Belastingdienst — Loonheffingen 2027
+  - url:
+      nl-NL: https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld
+    domain: rijksoverheid.nl
+    label:
+      nl-NL: Rijksoverheid — Vakantiegeld
+disclaimers:
+  nl-NL: Deze berekening is een indicatie van de loonheffing. Aan deze indicatie kunnen geen rechten worden ontleend.
+privacy:
+  no_storage: true
+  client_side_only: true
+  no_tracking: true
+  no_personal_data: true
+maintenance:
+  last_review: '2027-01-01'
+  owner: Barry
+  update_frequency: yearly
+  review_on:
+    - tax_year_change
+    - legislation_change
+  source_review_required: true
