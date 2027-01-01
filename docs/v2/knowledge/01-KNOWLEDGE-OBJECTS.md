@@ -269,7 +269,7 @@ Binnen één domein kunnen meerdere Knowledge Objects naast elkaar bestaan. We o
 | Rol | Voorbeeld | Doel | Tags |
 |---|---|---|---|
 | **Algemeen referentie-object** | `nl.allowance.health` | Bevat brede beleidsdrempels, maximumbedragen, vermogensgrenzen en andere referentiegegevens. | `reference`, `general` |
-| **Engine-parameter object** | `nl.allowance.health.2026`, `nl.allowance.health.2027` | Bevat de exacte parameters die een calculator engine gebruikt voor de berekening. | `engine_parameters` |
+| **Engine-parameter object** | `nl.allowance.health.2026`, `nl.allowance.health.2027`, `nl.allowance.rent.2026`, `nl.allowance.rent.2027` | Bevat de exacte parameters die een calculator engine gebruikt voor de berekening. | `engine_parameters` |
 
 Regels:
 
@@ -284,16 +284,16 @@ Regels:
 
 `effective_from` en `effective_until` zijn inclusieve datums. Een object met `effective_from: 2026-01-01` en `effective_until: 2026-12-31` is dus het hele jaar 2026 geldig en niet meer in 2027. Een ID met suffix `.YYYY` is jaar gebonden bij gewone en automatische resolver-lookups. Een expliciete `version` mag alleen binnen diezelfde geldigheidsperiode een historische selectie maken.
 
-De 17 jaar gebonden 2026-objecten hebben `effective_until: 2026-12-31`. De drie 2027-taxobjecten en het 2027-zorgtoeslagobject (`nl.allowance.health.2027`) starten op `2027-01-01`. De overige 12 objecten zijn meerjarig of actueel en behouden `effective_until: null`; hieronder vallen BTW, de annuïteitsformule en de 2027-regels. Er wordt geen generieke einddatum aan meerjarige regels toegevoegd.
+De 17 jaar gebonden 2026-objecten hebben `effective_until: 2026-12-31`. De drie 2027-taxobjecten, het 2027-zorgtoeslagobject (`nl.allowance.health.2027`) en het 2027-huurtoeslagobject (`nl.allowance.rent.2027`) starten op `2027-01-01`. De overige 13 objecten zijn meerjarig of actueel en behouden `effective_until: null`; hieronder vallen BTW, de annuïteitsformule en de 2027-regels. Er wordt geen generieke einddatum aan meerjarige regels toegevoegd.
 
 | Rol | Objecten |
 |---|---|
-| Runtime calculatorregels | `nl.tax.box1.2026/2027`, `nl.tax.ahk.2026/2027`, `nl.tax.ak.2026/2027`, `nl.allowance.rent.2026`, `nl.allowance.health.2027`, `nl.mortgage.formula.2026`, `nl.import.costs.2026`, `nl.zzp.mkb_profit_exemption.2026`, `nl.zzp.self_employed_deduction.2026`, `nl.zzp.starter_deduction.2026`, `nl.vat.standard` |
+| Runtime calculatorregels | `nl.tax.box1.2026/2027`, `nl.tax.ahk.2026/2027`, `nl.tax.ak.2026/2027`, `nl.allowance.rent.2026`, `nl.allowance.rent.2027`, `nl.allowance.health.2027`, `nl.mortgage.formula.2026`, `nl.import.costs.2026`, `nl.zzp.mkb_profit_exemption.2026`, `nl.zzp.self_employed_deduction.2026`, `nl.zzp.starter_deduction.2026`, `nl.vat.standard` |
 | Alleen resolver/internationale voorbereiding | `be.tax.income.2026`, `be.tax.income.country_fallback.2026`, `de.tax.income.2026`, `be.vat.country_fallback`, `be.vat.standard`, `de.vat.standard`, `fr.vat.standard`, `es.vat.standard` |
 | Documentair | `nl.allowance.health.2026`, `nl.allowance.health`, `nl.allowance.rent`, `nl.import.bpm.manual`, `nl.mortgage.annuity` |
 | Draft/documentair | `fr.tax.income.2026`, `es.tax.income.2026` |
 
-`nl.allowance.health.2026` is een documentair object voor de bestaande 2026-zorgtoeslagtabel. De nieuwe Zorgtoeslag 2027 calculator gebruikt `nl.allowance.health.2027` als runtime-parameter via de Rule Resolver. De buitenlandse draft-objecten worden niet automatisch actief. Deze rollen en alle geldigheidsdatums worden getest in `tests/knowledge/year-validity.test.ts`.
+`nl.allowance.health.2026` is een documentair object voor de bestaande 2026-zorgtoeslagtabel. De Zorgtoeslag 2027 calculator gebruikt `nl.allowance.health.2027` en de Huurtoeslag 2027 calculator gebruikt `nl.allowance.rent.2027` als runtime-parameter via de Rule Resolver. De buitenlandse draft-objecten worden niet automatisch actief. Deze rollen en alle geldigheidsdatums worden getest in `tests/knowledge/year-validity.test.ts`.
 
 ---
 

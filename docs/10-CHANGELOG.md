@@ -7,7 +7,8 @@
 
 ## Inhoudsopgave
 
-1. [2026-12-31 — Zorgtoeslag 2027 Atlas-native](#2026-12-31--zorgtoeslag-2027-atlas-native)
+1. [2026-12-31 — Huurtoeslag 2027 Atlas-native](#2026-12-31--huurtoeslag-2027-atlas-native)
+2. [2026-12-31 — Zorgtoeslag 2027 Atlas-native](#2026-12-31--zorgtoeslag-2027-atlas-native)
 2. [2026-12-31 — Atlas Year Validity and Country Integrity](#2026-12-31--atlas-year-validity-and-country-integrity)
 2. [2026-12-31 — Fiscale correctie en jaarcontext](#2026-12-31--fiscale-correctie-en-jaarcontext)
 2. [2026-12-31 — SEO interne links en breadcrumbs](#2026-12-31--seo-interne-links-en-breadcrumbs)
@@ -75,6 +76,28 @@
 50. [2026-06-30](#2026-06-30)
 51. [2026-06-30](#2026-06-30)
 52. [2026-06-30](#2026-06-30)
+
+---
+
+## 2026-12-31 — Huurtoeslag 2027 Atlas-native
+
+- **Type:** Feature / Atlas / Huurtoeslag
+- **Wijziging:** Nieuwe calculator Huurtoeslag 2027 berekenen, Atlas-native via de Rule Resolver
+- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
+- **Branch:** `feature/huurtoeslag-2027-atlas`
+- **Oorzaak:** Uitbreiding van het toeslagencluster met een aparte, jaar-gebonden huurtoeslagcalculator voor 2027.
+- **Wijziging:**
+  - Nieuw Knowledge Object `nl.allowance.rent.2027` met de officiële 2027-parameters (maximale huurgrens € 959,71, jongerengrens € 517,14, basishuur € 212,70 / € 210,89, aftoppingsgrenzen € 740,12 / € 793,18, minimum-inkomensijkpunten € 24.150 / € 32.475, afbouw 27% / 22%, vermogensgrenzen € 39.480 / € 78.960).
+  - Formuleberekening `calculateRentAllowance2027()` in de Allowance Engine via `resolveRule()`.
+  - Nieuwe pagina `/huurtoeslag-berekenen-2027/` met invoer voor kale huur, leeftijd, huishoudgrootte, toeslagpartner, toetsingsinkomen (aanvrager/partner/medebewoners), thuiswonende kinderen en vermogen.
+  - Vermogensmodel gecorrigeerd: zonder toeslagpartner € 39.480, met toeslagpartner samen € 78.960, elke medebewoner afzonderlijk € 39.480.
+  - Inkomensvrijstelling thuiswonende kinderen tot 23 jaar (€ 6.380 per kind, individueel per kind toegepast) toegevoegd aan engine en Knowledge Object.
+  - Calculator Registry, Recommendation Engine en Calculator Definition uitgebreid.
+  - Mobiele overflow in het gedeelde `SourceCards`-component hersteld.
+- **Rekenmethode:** Rekenhuur = min(kale huur, maximale huurgrens). 100% tot de kwaliteitskortingsgrens, 65% tot de aftoppingsgrens, 40% tot de maximale huurgrens, minus de basishuur; daarna inkomensafbouw (27% eenpersoons / 22% meerpersoons). Het jaarbedrag wordt rekenkundig afgerond; een jaarhuurtoeslag onder € 24 wordt niet toegekend (doelmatigheidsgrens).
+- **Bronverschil en oplossing:** De aftoppingsgrens voor twee personen verschilt tussen bronnen. De Regeling en het Handboek stellen € 740,12 voor 1-2 personen en € 793,18 voor 3+; een uitlegpagina van Volkshuisvesting Nederland noemt abusievelijk 'alleenstaanden' versus 'meerpersoons'. Gevolgd is de wettelijke indeling (1-2 versus 3+).
+- **Validatie:** `npm run build` 44 pagina's; `audit:content` ✅; 463/463 tests in 23 bestanden; `atlas:check` volledig groen met 30 Knowledge Objects, 12 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures (waaronder vermogenstoets toeslagpartner/medebewoner, inkomensvrijstelling kinderen en de doelmatigheidsgrens). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten; regressiecheck op andere SourceCards-pagina's zonder overflow.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (42 totaal).
 
 ---
 

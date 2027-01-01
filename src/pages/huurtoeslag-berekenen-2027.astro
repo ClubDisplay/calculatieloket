@@ -1,0 +1,1021 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import FinancialJourney from "../components/calculator/FinancialJourney.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculateRentAllowance2027 } from "../lib/calculators/allowances";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "Huurtoeslag 2027 berekenen | Calculatieloket";
+const description =
+  "Bereken een indicatie van je huurtoeslag in 2027 op basis van kale huur, huishouden, toetsingsinkomen en vermogen. Gebaseerd op de officiële formule van Dienst Toeslagen.";
+
+const defaultRent = 700;
+const defaultAge = 35;
+const defaultHouseholdSize = 1;
+const defaultHasToeslagpartner = false;
+const defaultIncome = 28000;
+const defaultPartnerIncome = 0;
+const defaultMedebewonerIncome = 0;
+const defaultWealth = 0;
+const defaultMedebewonerMaxWealth = 0;
+const defaultChildrenCount = 0;
+
+const initialResult = calculateRentAllowance2027({
+  rent: defaultRent,
+  age: defaultAge,
+  householdSize: defaultHouseholdSize,
+  hasToeslagpartner: defaultHasToeslagpartner,
+  income: defaultIncome,
+  wealth: defaultWealth,
+});
+
+const initialRecommendations = getRecommendations({
+  calculator: "huurtoeslag-2027",
+  values: { totalIncome: initialResult.totalIncome },
+  result: initialResult,
+});
+
+const lastUpdated = "31 december 2026";
+
+const quickRentAmounts = [500, 700, 900, 1100];
+
+const useCases = [
+  {
+    id: "zorgtoeslag-2027",
+    title: "Zorgtoeslag 2027",
+    description: "Bereken ook een indicatie van je zorgtoeslag in 2027.",
+    href: "/zorgtoeslag-berekenen-2027/",
+    accent: "#059669",
+  },
+  {
+    id: "toeslagen",
+    title: "Toeslagen calculator",
+    description: "Bereken huurtoeslag en zorgtoeslag samen in één overzicht.",
+    href: "/toeslagen-calculator/",
+    accent: "#2563eb",
+  },
+  {
+    id: "bruto-netto-2027",
+    title: "Bruto netto 2027",
+    description: "Bekijk wat je netto overhoudt van het inkomen waarover je huurtoeslag wordt berekend.",
+    href: "/bruto-netto-2027/",
+    accent: "#3b82f6",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Hoeveel huurtoeslag krijg ik",
+    description: "Informatie en voorwaarden voor huurtoeslag.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+  },
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Maximaal vermogen huurtoeslag",
+    description: "Vermogensgrenzen voor huurtoeslag 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag",
+  },
+  {
+    label: "Officiële bron",
+    title: "Regeling huurtoeslaggrenzen 2027",
+    description: "Wettelijk vastgestelde grenzen en parameters voor 2027.",
+    href: "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
+  },
+  {
+    label: "Officiële bron",
+    title: "Volkshuisvesting Nederland — Huurtoeslagparameters",
+    description: "Overzicht van de huurtoeslagparameters voor 2026 en 2027.",
+    href: "https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters",
+  },
+];
+
+const faq = [
+  {
+    question: "Is dit hetzelfde als de officiële proefberekening?",
+    answer: "Nee. Dit is een indicatie op basis van de officiële formule. Dienst Toeslagen kijkt naar meer factoren, waaronder je uiteindelijke toetsingsinkomen en vermogen. Doe de officiële proefberekening op <a href=\"https://www.toeslagen.nl\" target=\"_blank\" rel=\"noopener\">Toeslagen.nl</a>.",
+  },
+  {
+    question: "Wat is het verschil tussen kale huur en servicekosten?",
+    answer: "Huurtoeslag wordt berekend over de kale huur: het bedrag voor alleen de woning. Servicekosten (zoals schoonmaak van gemeenschappelijke ruimtes) en kosten voor gas, water en licht tellen niet mee.",
+  },
+  {
+    question: "Telt het inkomen van mijn partner en medebewoners mee?",
+    answer: "Ja. Het toetsingsinkomen van jou, je toeslagpartner en eventuele medebewoners wordt bij elkaar opgeteld voor de berekening. Voor thuiswonende kinderen tot 23 jaar geldt een vrijstelling van € 6.380 per kind.",
+  },
+  {
+    question: "Welke vermogensgrenzen gelden in 2027?",
+    answer: "Zonder toeslagpartner mag je vermogen op 1 januari 2027 niet boven € 39.480 uitkomen. Met een toeslagpartner is de gezamenlijke grens € 78.960. Elke medebewoner mag afzonderlijk niet boven € 39.480 uitkomen.",
+  },
+  {
+    question: "Krijg ik huurtoeslag als mijn huur boven de huurgrens ligt?",
+    answer: "Sinds 2026 kom je bij een huur boven de maximale huurgrens meestal nog in aanmerking voor huurtoeslag. Het deel van de huur boven € 959,71 wordt alleen niet meegerekend. Voor huishoudens waarvan iedereen jonger is dan 21 jaar geldt een lagere grens van € 517,14.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Toeslagen", "item": "https://calculatieloket.nl/toeslagen-calculator/" },
+    { "@type": "ListItem", "position": 3, "name": "Huurtoeslag 2027", "item": "https://calculatieloket.nl/huurtoeslag-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="Huurtoeslag 2027 berekenen"
+    description="Stappen om een indicatie van je huurtoeslag in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Vul je kale maandhuur in", text: "Voer de kale huur in, exclusief servicekosten." },
+      { name: "Geef je leeftijd en huishouden aan", text: "Vul je leeftijd in en geef de samenstelling van je huishouden aan." },
+      { name: "Vul je toetsingsinkomen in", text: "Voer je geschatte toetsingsinkomen over 2027 in." },
+      { name: "Vul je vermogen in", text: "Voer je relevante vermogen op 1 januari 2027 in." },
+      { name: "Bekijk je indicatie", text: "De calculator toont een indicatie van je huurtoeslag per maand en per jaar." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Toeslagen", href: "/toeslagen-calculator/" },
+    { label: "Huurtoeslag 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële formule en parameters voor belastingjaar 2027. Voor een 2026-berekening gebruik je de toeslagen calculator."
+    href="/toeslagen-calculator/"
+    linkLabel="Naar 2026"
+    assumptions="De uitkomst is een indicatie. Je werkelijke huurtoeslag wordt door Dienst Toeslagen vastgesteld op basis van je definitieve toetsingsinkomen, huur en vermogen."
+  />
+
+  <CalculatorShell title="Huurtoeslag 2027 berekenen" subtitle="Bereken een indicatie van je huurtoeslag in 2027 op basis van kale huur, huishouden, toetsingsinkomen en vermogen.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">Gebruik de kale huur (exclusief servicekosten). De calculator neemt zelfstandige woonruimte aan. Medebewoners worden individueel op vermogen getoetst; thuiswonende kinderen tot 23 jaar krijgen een inkomensvrijstelling. Bijzondere situaties worden niet getoetst.</p>
+
+      <div class="form-group">
+        <label for="rent">Kale maandhuur <span class="hint">(excl. servicekosten)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="rent" value={defaultRent} min="0" step="1" />
+        </div>
+      </div>
+
+      <div class="quick-chips" role="group" aria-labelledby="quickChipsLabel">
+        <span class="quick-chips-label" id="quickChipsLabel">Snel huur:</span>
+        {quickRentAmounts.map((amount) => (
+          <button type="button" class="quick-chip" data-amount={amount} data-analytics="quick-chip" data-analytics-category="calculator-page" data-analytics-action="select" data-analytics-label={amount}>
+            &euro; {amount.toLocaleString("nl-NL")}
+          </button>
+        ))}
+      </div>
+
+      <div class="form-group">
+        <label for="age">Leeftijd</label>
+        <input type="number" id="age" value={defaultAge} min="18" max="120" step="1" />
+      </div>
+
+      <div class="form-group" id="olderMemberGroup" style="display:none;">
+        <label>Is er iemand in het huishouden van 21 jaar of ouder?</label>
+        <div class="radio-group" id="hasOlderHouseholdMember" role="group" aria-label="Iemand van 21 jaar of ouder">
+          <button type="button" data-type="older" class="active" aria-pressed="true">Ja</button>
+          <button type="button" data-type="none_older" aria-pressed="false">Nee, iedereen is jonger dan 21</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Huishoudgrootte</label>
+        <div class="radio-group" id="householdSize" role="group" aria-label="Huishoudgrootte">
+          <button type="button" data-type="1" class="active" aria-pressed="true">1 persoon</button>
+          <button type="button" data-type="2" aria-pressed="false">2 personen</button>
+          <button type="button" data-type="3" aria-pressed="false">3 of meer</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="partnerGroup" style="display:none;">
+        <label>Heb je een toeslagpartner?</label>
+        <div class="radio-group" id="hasToeslagpartner" role="group" aria-label="Toeslagpartner">
+          <button type="button" data-type="yes" aria-pressed="false">Ja, ik heb een toeslagpartner</button>
+          <button type="button" data-type="no" class="active" aria-pressed="true">Nee, de ander is een medebewoner</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="income">Toetsingsinkomen per jaar <span class="hint">(van jou)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="income" value={defaultIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="partnerIncomeGroup" style="display:none;">
+        <label for="partnerIncome">Toetsingsinkomen toeslagpartner</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="partnerIncome" value={defaultPartnerIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="medebewonerIncomeGroup" style="display:none;">
+        <label for="medebewonerIncome">Toetsingsinkomen medebewoners <span class="hint">(samen)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="medebewonerIncome" value={defaultMedebewonerIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="childrenGroup">
+        <label for="childrenCount">Aantal thuiswonende kinderen met vrijstelling <span class="hint">(jonger dan 23, of wordt 23 in 2027)</span></label>
+        <input type="number" id="childrenCount" value={defaultChildrenCount} min="0" max="10" step="1" />
+        <p class="field-hint">Kinderen die vóór 2027 al 23 waren, tellen volledig mee als medebewoner (geen vrijstelling).</p>
+      </div>
+
+      <div id="childrenFields"></div>
+
+      <div class="form-group">
+        <label for="wealth">Vermogen op 1 januari 2027 <span class="hint" id="wealthHint">(van jou)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="wealth" value={defaultWealth} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="medebewonerWealthGroup" style="display:none;">
+        <label for="medebewonerMaxWealth">Hoogste vermogen van een medebewoner</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="medebewonerMaxWealth" value={defaultMedebewonerMaxWealth} min="0" step="100" />
+        </div>
+      </div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Vul geldige, positieve bedragen in en een leeftijd van 18 jaar of ouder.</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Huurtoeslag indicatie"
+      heroLabel="Huurtoeslag per maand"
+      heroValue={initialResult.assessable ? formatEuro(initialResult.monthlyAmount, 0) : "—"}
+      heroSubtext="Indicatie per maand (2027)"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Bron: Dienst Toeslagen</span>
+      </div>
+
+      <div class="result-row"><span class="label">Kale huur</span><span class="value" id="detailRent">{formatEuro(defaultRent, 0)}</span></div>
+      <div class="result-row"><span class="label">Huishouden</span><span class="value" id="detailHousehold">{defaultHouseholdSize === 1 ? "1 persoon" : defaultHouseholdSize === 2 ? "2 personen" : "3 of meer personen"}</span></div>
+      <div class="result-row"><span class="label">Toetsingsinkomen (totaal)</span><span class="value" id="detailTotalIncome">{formatEuro(initialResult.totalIncome, 0)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Huurtoeslag per maand</span><span class="value" id="detailMonthly">{formatEuro(initialResult.monthlyAmount, 0)}</span></div>
+      <div class="result-row result-row-total"><span class="label">Huurtoeslag per jaar</span><span class="value" id="detailAnnual">{formatEuro(initialResult.annualAmount, 0)}</span></div>
+
+      <p class="result-note" id="detailNote">{
+        initialResult.assessable
+          ? initialResult.reason === "wealth_above_limit"
+            ? "Je vermogen (of dat van een medebewoner) ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0."
+            : initialResult.reason === "rent_below_base_rent"
+            ? "Je huur ligt onder de basishuur; dat deel betaal je altijd zelf, daarom is de indicatie € 0."
+            : initialResult.reason === "income_too_high"
+            ? "Je toetsingsinkomen is te hoog voor huurtoeslag; daarom is de indicatie € 0."
+            : initialResult.reason === "below_minimum"
+            ? "De huurtoeslag valt onder de doelmatigheidsgrens van € 24 per jaar en wordt niet toegekend."
+            : "Indicatie op basis van de officiële formule. Het maandbedrag is het jaarbedrag gedeeld door 12 en rekenkundig afgerond."
+          : initialResult.error
+      }</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Basishuur (alleen / samen)</span><span class="value">€ 212,70 / € 210,89</span></div>
+        <div class="result-row"><span class="label">Maximale huurgrens</span><span class="value">€ 959,71</span></div>
+        <div class="result-row"><span class="label">Jongerengrens (&lt; 21)</span><span class="value">€ 517,14</span></div>
+        <div class="result-row"><span class="label">Vermogensgrens (alleen / partner)</span><span class="value">€ 39.480 / € 78.960</span></div>
+        <div class="result-row"><span class="label">Vermogensgrens medebewoner</span><span class="value">€ 39.480</span></div>
+      </div>
+
+      <FinancialJourney recommendations={initialRecommendations} />
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
+        <span class="copy-link-icon" aria-hidden="true">🔗</span>
+        <span class="copy-link-text">Deel deze berekening</span>
+      </button>
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/toeslagen-calculator/" categoryLabel="Toeslagen"
+      slot="footer"
+      disclaimer="Deze indicatie gebruikt de officiële formule en parameters voor 2027. Je werkelijke huurtoeslag wordt door Dienst Toeslagen vastgesteld. Doe altijd de officiële proefberekening op Toeslagen.nl. Aan deze indicatie kunnen geen rechten worden ontleend."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">Huurtoeslag 2027 berekenen</h1>
+    <KennisbankLink href="/kennisbank/toeslagen-berekenen-uitleg/" label="Toeslagen berekenen: complete uitleg" description="Bekijk de officiële bedragen, rekenstappen en een uitgewerkt voorbeeld." />
+    <KennisbankLink href="/kennisbank/sparen-vermogen-uitleg/" label="Sparen en vermogen: hoe het meetelt" description="Lees hoe vermogen meetelt voor toeslagen en andere regelingen." />
+
+    <p>Bereken een indicatie van je huurtoeslag voor 2027. De calculator gebruikt de officiële formule van de Wet op de huurtoeslag en de parameters van de Regeling huurtoeslaggrenzen 2027.</p>
+    <p>Wil je ook weten wat je <a href="/bruto-netto-2027/">netto overhoudt</a> van het inkomen waarover je huurtoeslag wordt berekend, of bekijk je ook je <a href="/zorgtoeslag-berekenen-2027/">indicatie zorgtoeslag 2027</a>?</p>
+
+    <h2>Hoe werkt deze berekening?</h2>
+    <p>Huurtoeslag is een bijdrage in je huurkosten. Je betaalt altijd een deel van de huur zelf: de <strong>basishuur</strong>. Voor 2027 is dat € 212,70 (alleenstaand) of € 210,89 (meerpersoons). Over de huur daarboven krijg je een vergoeding:</p>
+    <ul class="calc-list">
+      <li><strong>100%</strong> van de huur tussen de basishuur en de kwaliteitskortingsgrens (€ 517,14).</li>
+      <li><strong>65%</strong> van de huur tussen de kwaliteitskortingsgrens en de aftoppingsgrens (€ 740,12 voor 1-2 personen, € 793,18 voor 3 of meer personen).</li>
+      <li><strong>40%</strong> van de huur tussen de aftoppingsgrens en de maximale huurgrens (€ 959,71).</li>
+    </ul>
+    <p>Boven de maximale huurgrens wordt geen huurtoeslag berekend, maar sinds 2026 kom je daardoor meestal nog in aanmerking voor huurtoeslag. De calculator gebruikt de <strong>kale huur</strong> (exclusief servicekosten).</p>
+
+    <h2>Invloed van inkomen en vermogen</h2>
+    <p>Boven het minimum-inkomensijkpunt (€ 24.150 alleenstaand, € 32.475 meerpersoons) wordt je huurtoeslag geleidelijk lager. Bij een alleenstaande gebeurt dit met 27% van het meerdere inkomen per jaar, bij een meerpersoonshuishouden met 22%. Het inkomen van je toeslagpartner en medebewoners telt mee.</p>
+    <p>Thuiswonende kinderen tot 23 jaar krijgen een <strong>inkomensvrijstelling van € 6.380 per kind</strong>: alleen hun inkomen boven dat bedrag telt mee. De vrijstelling geldt nog in het hele kalenderjaar waarin een kind 23 wordt.</p>
+    <p>Voor vermogen geldt: zonder toeslagpartner maximaal <strong>€ 39.480</strong> op 1 januari 2027; met toeslagpartner samen <strong>€ 78.960</strong>. Elke <strong>medebewoner</strong> mag afzonderlijk niet boven <strong>€ 39.480</strong> uitkomen. Daarnaast geldt een <strong>doelmatigheidsgrens</strong>: een huurtoeslag van minder dan € 24 per jaar wordt niet toegekend.</p>
+
+    <h2>Voorwaarden in het kort</h2>
+    <ul class="calc-list">
+      <li>Je bent 18 jaar of ouder en woont in <strong>zelfstandige woonruimte</strong> (eigen voordeur, keuken en toilet).</li>
+      <li>Je huurt van een toegelaten instelling of een particuliere verhuurder.</li>
+      <li>Je hebt de Nederlandse nationaliteit of een geldige verblijfsvergunning.</li>
+      <li>Je huur, inkomen en vermogen blijven binnen de grenzen voor 2027.</li>
+    </ul>
+
+    <h2>Verschillen tussen 2026 en 2027</h2>
+    <ul class="calc-list">
+      <li>De basishuur stijgt van € 202,52/€ 200,71 naar <strong>€ 212,70/€ 210,89</strong>.</li>
+      <li>De maximale huurgrens stijgt van € 932,93 naar <strong>€ 959,71</strong>.</li>
+      <li>De aftoppingsgrenzen stijgen naar <strong>€ 740,12</strong> (1-2 personen) en <strong>€ 793,18</strong> (3+ personen).</li>
+      <li>De vermogensgrenzen stijgen naar <strong>€ 39.480 / € 78.960</strong>.</li>
+    </ul>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je bent alleenstaand, 35 jaar, met een kale huur van <strong>{formatEuro(defaultRent, 0)}</strong>, een toetsingsinkomen van <strong>{formatEuro(defaultIncome, 0)}</strong> en geen relevant vermogen. De calculator toont dan een indicatie van <strong>{formatEuro(initialResult.monthlyAmount, 0)} per maand</strong> en <strong>{formatEuro(initialResult.annualAmount, 0)} per jaar</strong>.</p>
+
+    <h2>Veelgemaakte fouten</h2>
+    <ul class="calc-list">
+      <li><strong>Servicekosten meetellen:</strong> huurtoeslag gaat over de kale huur, niet over servicekosten of energie.</li>
+      <li><strong>Het inkomen van partner of medebewoners vergeten:</strong> dat telt mee voor de berekening.</li>
+      <li><strong>Vermogen niet meenemen:</strong> spaargeld en beleggingen kunnen je huurtoeslag beïnvloeden. Ook het vermogen van medebewoners telt mee.</li>
+      <li><strong>Deze indicatie als officiële berekening zien:</strong> doe altijd de officiële proefberekening op <a href="https://www.toeslagen.nl" target="_blank" rel="noopener">Toeslagen.nl</a>.</li>
+    </ul>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/zorgtoeslag-berekenen-2027/", title: "Zorgtoeslag 2027", description: "Bereken ook een indicatie van je zorgtoeslag.", accent: "#059669" },
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Bereken een indicatie van je nettoloon in 2027.", accent: "#2563eb" },
+      { href: "/toeslagen-calculator/", title: "Toeslagen calculator", description: "Bereken huur- en zorgtoeslag samen.", accent: "#3b82f6" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculateRentAllowance2027 } from "../lib/calculators/allowances";
+  import { formatEuro } from "../lib/format/currency";
+  import { getRecommendations } from "../lib/recommendations/engine";
+  import { updateFinancialJourney } from "../lib/recommendations/client";
+
+  const rentInput = document.getElementById("rent") as HTMLInputElement;
+  const ageInput = document.getElementById("age") as HTMLInputElement;
+  const incomeInput = document.getElementById("income") as HTMLInputElement;
+  const partnerIncomeInput = document.getElementById("partnerIncome") as HTMLInputElement;
+  const partnerIncomeGroup = document.getElementById("partnerIncomeGroup") as HTMLDivElement;
+  const medebewonerIncomeInput = document.getElementById("medebewonerIncome") as HTMLInputElement;
+  const medebewonerIncomeGroup = document.getElementById("medebewonerIncomeGroup") as HTMLDivElement;
+  const childrenCountInput = document.getElementById("childrenCount") as HTMLInputElement;
+  const childrenFields = document.getElementById("childrenFields") as HTMLDivElement;
+  const wealthInput = document.getElementById("wealth") as HTMLInputElement;
+  const wealthHint = document.getElementById("wealthHint") as HTMLElement;
+  const medebewonerWealthInput = document.getElementById("medebewonerMaxWealth") as HTMLInputElement;
+  const medebewonerWealthGroup = document.getElementById("medebewonerWealthGroup") as HTMLDivElement;
+  const partnerGroup = document.getElementById("partnerGroup") as HTMLDivElement;
+  const olderMemberGroup = document.getElementById("olderMemberGroup") as HTMLDivElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+  const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
+  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+
+  const detailRent = document.getElementById("detailRent")!;
+  const detailHousehold = document.getElementById("detailHousehold")!;
+  const detailTotalIncome = document.getElementById("detailTotalIncome")!;
+  const detailMonthly = document.getElementById("detailMonthly")!;
+  const detailAnnual = document.getElementById("detailAnnual")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let householdSize: "1" | "2" | "3" = "1";
+  let olderMember: "older" | "none_older" = "older";
+  let hasToeslagpartner: "yes" | "no" = "no";
+
+  const householdLabel = (size: string) => size === "1" ? "1 persoon" : size === "2" ? "2 personen" : "3 of meer personen";
+
+  const medebewonerCount = () => {
+    const size = householdSize === "1" ? 1 : householdSize === "2" ? 2 : 3;
+    return Math.max(0, size - 1 - (hasToeslagpartner === "yes" ? 1 : 0));
+  };
+
+  function noteForResult(result: ReturnType<typeof calculateRentAllowance2027>): string {
+    if (!result.assessable) {
+      return result.error ?? "Deze situatie kan niet worden beoordeeld.";
+    }
+    if (result.reason === "wealth_above_limit") {
+      return "Je vermogen (of dat van een medebewoner) ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "rent_below_base_rent") {
+      return "Je huur ligt onder de basishuur; dat deel betaal je altijd zelf, daarom is de indicatie € 0.";
+    }
+    if (result.reason === "income_too_high") {
+      return "Je toetsingsinkomen is te hoog voor huurtoeslag; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "below_minimum") {
+      return "De huurtoeslag valt onder de doelmatigheidsgrens van € 24 per jaar en wordt niet toegekend.";
+    }
+    return "Indicatie op basis van de officiële formule. Het maandbedrag is het jaarbedrag gedeeld door 12 en rekenkundig afgerond.";
+  }
+
+  let pendingChildIncomes: number[] = [];
+
+  function renderChildFields() {
+    const count = Math.max(0, Math.min(10, parseInt(childrenCountInput.value, 10) || 0));
+    // Lees bestaande waarden vóór het wissen, zodat toevoegen/verwijderen geen invoer verliest.
+    const existing: number[] = [];
+    childrenFields.querySelectorAll("input").forEach((el) => {
+      existing.push(parseFloat((el as HTMLInputElement).value) || 0);
+    });
+    const seed = pendingChildIncomes.length > 0 ? pendingChildIncomes : existing;
+
+    childrenFields.innerHTML = "";
+    for (let i = 0; i < count; i++) {
+      const group = document.createElement("div");
+      group.className = "form-group";
+      const label = document.createElement("label");
+      label.htmlFor = `childIncome${i}`;
+      label.textContent = `Toetsingsinkomen kind ${i + 1}`;
+      const wrap = document.createElement("div");
+      wrap.className = "input-prefix";
+      const prefix = document.createElement("span");
+      prefix.className = "prefix";
+      prefix.textContent = "€";
+      const input = document.createElement("input");
+      input.type = "number";
+      input.id = `childIncome${i}`;
+      input.min = "0";
+      input.step = "100";
+      input.value = String(seed[i] ?? 0);
+      input.addEventListener("input", calculate);
+      wrap.appendChild(prefix);
+      wrap.appendChild(input);
+      group.appendChild(label);
+      group.appendChild(wrap);
+      childrenFields.appendChild(group);
+    }
+    pendingChildIncomes = [];
+  }
+
+  function readChildIncomes(): number[] {
+    const incomes: number[] = [];
+    childrenFields.querySelectorAll("input").forEach((el) => {
+      incomes.push(parseFloat((el as HTMLInputElement).value) || 0);
+    });
+    return incomes;
+  }
+
+  function syncConditionalFields() {
+    const age = parseFloat(ageInput.value) || 0;
+    olderMemberGroup.style.display = age < 21 ? "block" : "none";
+
+    const hasPartner = hasToeslagpartner === "yes";
+    const mcCount = medebewonerCount();
+
+    partnerGroup.style.display = householdSize !== "1" ? "block" : "none";
+    partnerIncomeGroup.style.display = hasPartner ? "block" : "none";
+    medebewonerIncomeGroup.style.display = mcCount > 0 ? "block" : "none";
+    medebewonerWealthGroup.style.display = mcCount > 0 ? "block" : "none";
+    renderChildFields();
+    wealthHint.textContent = hasPartner ? "(van jou en je toeslagpartner samen)" : "(van jou)";
+  }
+
+  function getShareUrl() {
+    const params = new URLSearchParams();
+    const rent = parseFloat(rentInput.value) || 0;
+    const age = parseFloat(ageInput.value) || 0;
+    const income = parseFloat(incomeInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const medebewonerIncome = parseFloat(medebewonerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+    const medebewonerMaxWealth = parseFloat(medebewonerWealthInput.value) || 0;
+    const childIncomes = readChildIncomes();
+
+    if (rent > 0) params.set("huur", rent.toString());
+    if (age > 0) params.set("leeftijd", age.toString());
+    params.set("huishouden", householdSize);
+    if (householdSize !== "1") params.set("partner", hasToeslagpartner === "yes" ? "1" : "0");
+    if (income > 0) params.set("inkomen", income.toString());
+    if (partnerIncome > 0) params.set("partnerInkomen", partnerIncome.toString());
+    if (medebewonerIncome > 0) params.set("medebewonerInkomen", medebewonerIncome.toString());
+    if (wealth > 0) params.set("vermogen", wealth.toString());
+    if (medebewonerMaxWealth > 0) params.set("medebewonerVermogen", medebewonerMaxWealth.toString());
+    if (childIncomes.length > 0) params.set("kinderInkomen", childIncomes.join(","));
+    if (age < 21) params.set("ouderLid", olderMember === "older" ? "1" : "0");
+
+    return new URL(`${window.location.pathname}?${params.toString()}`, window.location.origin).href;
+  }
+
+  function calculate() {
+    const rent = parseFloat(rentInput.value) || 0;
+    const age = parseFloat(ageInput.value) || 0;
+    const income = parseFloat(incomeInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const medebewonerIncome = parseFloat(medebewonerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+    const medebewonerMaxWealth = parseFloat(medebewonerWealthInput.value) || 0;
+    const childIncomes = readChildIncomes();
+
+    const result = calculateRentAllowance2027({
+      rent,
+      age,
+      householdSize: (householdSize === "1" ? 1 : householdSize === "2" ? 2 : 3),
+      hasOlderHouseholdMember: age >= 21 ? true : olderMember === "older",
+      hasToeslagpartner: hasToeslagpartner === "yes",
+      income,
+      partnerIncome,
+      medebewonerIncome,
+      wealth,
+      hasMedebewoner: medebewonerCount() > 0,
+      medebewonerMaxWealth,
+      childIncomes,
+    });
+
+    errorBox.style.display = result.assessable ? "none" : "block";
+
+    if (!result.assessable) {
+      hero.textContent = "—";
+      detailMonthly.textContent = "—";
+      detailAnnual.textContent = "—";
+      detailRent.textContent = formatEuro(rent, 0);
+      detailHousehold.textContent = householdLabel(householdSize);
+      detailTotalIncome.textContent = formatEuro(income + partnerIncome + medebewonerIncome, 0);
+      detailNote.textContent = noteForResult(result);
+      return;
+    }
+
+    hero.textContent = formatEuro(result.monthlyAmount, 0);
+    detailRent.textContent = formatEuro(rent, 0);
+    detailHousehold.textContent = householdLabel(householdSize);
+    detailTotalIncome.textContent = formatEuro(result.totalIncome, 0);
+    detailMonthly.textContent = formatEuro(result.monthlyAmount, 0);
+    detailAnnual.textContent = formatEuro(result.annualAmount, 0);
+    detailNote.textContent = noteForResult(result);
+
+    if (financialJourney) {
+      const recs = getRecommendations({
+        calculator: "huurtoeslag-2027",
+        values: { totalIncome: result.totalIncome },
+        result,
+      });
+      updateFinancialJourney(financialJourney, recs);
+    }
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const rent = params.get("huur");
+    const age = params.get("leeftijd");
+    const household = params.get("huishouden");
+    const partner = params.get("partner");
+    const income = params.get("inkomen");
+    const partnerIncome = params.get("partnerInkomen");
+    const medebewonerIncome = params.get("medebewonerInkomen");
+    const wealth = params.get("vermogen");
+    const medebewonerMaxWealth = params.get("medebewonerVermogen");
+    const childrenIncomesParam = params.get("kinderInkomen");
+    const olderLid = params.get("ouderLid");
+
+    if (rent !== null) rentInput.value = rent;
+    if (age !== null) ageInput.value = age;
+    if (income !== null) incomeInput.value = income;
+    if (partnerIncome !== null) partnerIncomeInput.value = partnerIncome;
+    if (medebewonerIncome !== null) medebewonerIncomeInput.value = medebewonerIncome;
+    if (wealth !== null) wealthInput.value = wealth;
+    if (medebewonerMaxWealth !== null) medebewonerWealthInput.value = medebewonerMaxWealth;
+    if (childrenIncomesParam !== null) {
+      const parsed = childrenIncomesParam.split(",").map((v) => parseFloat(v) || 0);
+      pendingChildIncomes = parsed;
+      childrenCountInput.value = String(parsed.length);
+    }
+
+    if (household !== null && (household === "1" || household === "2" || household === "3")) {
+      householdSize = household;
+      document.querySelectorAll("#householdSize button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === householdSize;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    if (partner !== null) {
+      hasToeslagpartner = partner === "1" ? "yes" : "no";
+      document.querySelectorAll("#hasToeslagpartner button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === hasToeslagpartner;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    if (olderLid !== null) {
+      olderMember = olderLid === "1" ? "older" : "none_older";
+      document.querySelectorAll("#hasOlderHouseholdMember button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === olderMember;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+  }
+
+  function initQuickChips() {
+    document.querySelectorAll(".quick-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amount = (btn as HTMLElement).dataset.amount;
+        if (amount) {
+          rentInput.value = amount;
+          rentInput.focus();
+          calculate();
+        }
+      });
+    });
+  }
+
+  function initCopyLink() {
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getShareUrl());
+        const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
+        const originalText = textEl.textContent || "Deel deze berekening";
+        textEl.textContent = "Link gekopieerd";
+        copyLinkBtn.classList.add("copy-link-success");
+        setTimeout(() => {
+          textEl.textContent = originalText;
+          copyLinkBtn.classList.remove("copy-link-success");
+        }, 2000);
+      } catch (err) {
+        console.error("Kon link niet kopiëren", err);
+      }
+    });
+  }
+
+  function initRadios() {
+    document.getElementById("householdSize")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#householdSize button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      householdSize = btn.dataset.type as "1" | "2" | "3";
+      syncConditionalFields();
+      calculate();
+    });
+
+    document.getElementById("hasToeslagpartner")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#hasToeslagpartner button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      hasToeslagpartner = btn.dataset.type as "yes" | "no";
+      syncConditionalFields();
+      calculate();
+    });
+
+    document.getElementById("hasOlderHouseholdMember")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#hasOlderHouseholdMember button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      olderMember = btn.dataset.type as "older" | "none_older";
+      calculate();
+    });
+  }
+
+  applyUrlParams();
+  syncConditionalFields();
+  calculate();
+  initQuickChips();
+  initCopyLink();
+  initRadios();
+
+  rentInput.addEventListener("input", calculate);
+  ageInput.addEventListener("input", () => {
+    syncConditionalFields();
+    calculate();
+  });
+  incomeInput.addEventListener("input", calculate);
+  partnerIncomeInput.addEventListener("input", calculate);
+  medebewonerIncomeInput.addEventListener("input", calculate);
+  wealthInput.addEventListener("input", calculate);
+  medebewonerWealthInput.addEventListener("input", calculate);
+  childrenCountInput.addEventListener("input", () => {
+    syncConditionalFields();
+    calculate();
+  });
+  rentInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      calculate();
+      rentInput.blur();
+    }
+  });
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .field-hint {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+    line-height: 1.45;
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a {
+    text-decoration: underline;
+  }
+
+  .calc-content a:hover {
+    text-decoration: none;
+  }
+
+  .calc-content ul {
+    margin-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .calc-content li {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .result-row .label {
+    color: var(--color-text-muted);
+  }
+
+  .result-row .value {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .result-row-total .label {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .result-row-total .value {
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 0.35rem 0;
+  }
+
+  .result-note {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem 0 0.5rem;
+    line-height: 1.5;
+  }
+
+  .result-assumptions {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .result-assumptions-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: -0.25rem 0 0.75rem;
+  }
+
+  .quick-chips-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .quick-chip {
+    appearance: none;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+
+  .quick-chip:hover,
+  .quick-chip:focus-visible {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  .copy-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .copy-link-btn:hover,
+  .copy-link-btn:focus-visible {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .copy-link-success {
+    background: var(--color-success-bg, #dcfce7) !important;
+    color: var(--color-success, #166534) !important;
+    border-color: var(--color-success, #166534) !important;
+  }
+
+  .copy-link-icon {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 560px) {
+    .calc-content {
+      padding: 1rem;
+    }
+
+    .calc-content .page-title {
+      font-size: 1.5rem;
+    }
+
+    .quick-chips {
+      gap: 0.3rem;
+    }
+
+    .quick-chip {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+  }
+</style>
