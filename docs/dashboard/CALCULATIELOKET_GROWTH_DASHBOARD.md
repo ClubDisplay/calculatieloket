@@ -18,9 +18,9 @@
 | Sitemap | 44 canonieke URL's | 2027-01-01 | Inclusief nieuwe /vakantiegeld-berekenen-2027/ |
 | Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links live gevalideerd |
 | Knowledge Objects | 32 | 2027-01-01 | `docs/v2/knowledge/objects/` |
-| Laatste bekende tests | 524/524 passed | 2027-01-01 | 25 testbestanden |
+| Laatste bekende tests | 532/532 passed | 2027-01-01 | 25 testbestanden |
 | Laatste bekende build | Groen; 46 pagina's | 2027-01-01 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Lokaal | 2027-01-01 | Vakantiegeld 2027 Atlas-native; wacht op beoordeling voor deploy |
+| Huidige wijziging | Live | 2027-01-01 | PR #102; Vakantiegeld 2027 Atlas-native gedeployed (`93d0749d`) |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 

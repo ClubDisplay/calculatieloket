@@ -85,8 +85,12 @@
 
 - **Type:** Feature / Atlas / Vakantiegeld
 - **Wijziging:** Nieuwe calculator Vakantiegeld 2027 berekenen, Atlas-native via de Rule Resolver
-- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-- **Branch:** `feature/vakantiegeld-2027-atlas`
+- **Status:** ✅ Gemerged via PR #102 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/102
+- **Merge commit:** `ee4ccedd2d8c6e40931e0b4de87cb7bd69b7a62c`
+- **Deployment:** https://93d0749d.calculatieloket.pages.dev
+- **Deployment-ID:** `93d0749d-f0ab-4ba2-b327-f77b1175a1de`
+- **Branch:** `feature/vakantiegeld-2027-atlas` (verwijderd na merge)
 - **Wijziging:**
   - Nieuw Knowledge Object `nl.payroll.special-remuneration.2027` met de officiële witte tabel bijzondere beloningen 2027 (standaard tarief 35,84% / 38,02% / 49,50% en het verrekeningspercentage loonheffingskorting).
   - Nieuwe formuleberekening `calculateSpecialRemuneration2027()` in `src/lib/calculators/special-remuneration.ts`.
@@ -94,8 +98,9 @@
   - Calculator Registry, Recommendation Engine en Calculator Definition uitgebreid.
   - Mobiele overflow in het gedeelde `CalculatorShell`-component hersteld (`minmax(0, 1fr)`).
 - **Rekenmethode:** Bruto = salaris × periode × percentage. Loonheffing = bruto × (standaard tarief + verrekeningspercentage indien LHK). Jaarloon bijzondere beloningen bepaalt het tarief; bij ontbreken geschat als salaris × 12 × 108%.
-- **Validatie:** `npm run build` 46 pagina's; `audit:content` ✅; 524/524 tests in 25 bestanden; `atlas:check` volledig groen met 32 Knowledge Objects, 14 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten.
-- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (44 totaal).
+- **Validatie:** `npm run build` 46 pagina's; `audit:content` ✅; 532/532 tests in 25 bestanden; `atlas:check` volledig groen met 32 Knowledge Objects, 14 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten; regressiecheck schoon.
+- **Productiecontrole:** Alle 44 live sitemap-URL's geven `200`. De nieuwe pagina is live; financiële kernscenario's op productie gevalideerd (€ 1.160,92 / € 1.719,08 met LHK; € 1.032,19 / € 1.847,81 zonder LHK). Alle 17 calculators bereikbaar.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (44 totaal). Eén productie-deploy uitgevoerd.
 
 ---
 

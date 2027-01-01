@@ -2,25 +2,25 @@
 
 > **Datum:** 2026-12-31
 > **Laatst bijgewerkt:** 2027-01-01
-> **Laatste main commit:** `959cb23c4947b164134b046d62a0ca1be34ba604`
+> **Laatste main commit:** `ee4ccedd2d8c6e40931e0b4de87cb7bd69b7a62c`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste productiewijziging** | PR #101 — Kindgebonden budget 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Vakantiegeld 2027 calculator (Atlas-native) lokaal gebouwd; wacht op beoordeling |
+| **Laatste productiewijziging** | PR #102 — Vakantiegeld 2027 calculator (Atlas-native) |
+| **Huidige sprint** | Vakantiegeld 2027 calculator afgerond, gemerged en gevalideerd op productie |
 | **Calculators** | 17 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
 | **Knowledge Objects** | 32 |
 | **Astro-routes** | 46: 44 canonieke sitemap-URL's plus demo en 404 |
 | **Sitemap** | 44 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 524/524 tests geslaagd (25 testbestanden) |
-| **Atlas status** | ✅ Groen; 32 Knowledge Objects, 14 definities, 524 tests, 46 pagina's |
+| **Teststatus** | 532/532 tests geslaagd (25 testbestanden) |
+| **Atlas status** | ✅ Groen; 32 Knowledge Objects, 14 definities, 532 tests, 46 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
-| **Publicatie** | PR #101 gemerged (`959cb23c`); één Cloudflare-deploy geslaagd (`570b4461-cf6a-4ecf-b61f-3b670b762344`) |
+| **Publicatie** | PR #102 gemerged (`ee4ccedd`); één Cloudflare-deploy geslaagd (`93d0749d-f0ab-4ba2-b327-f77b1175a1de`) |
 
 ---
 
