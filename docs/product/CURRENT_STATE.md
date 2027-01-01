@@ -1,16 +1,16 @@
 # CURRENT_STATE — Calculatieloket.nl
 
 > **Datum:** 2026-12-31
-> **Laatst bijgewerkt:** 2026-12-31
-> **Laatste main commit:** `0e7825153e719759179f883a0e8b3ef57bdb0b8e`
+> **Laatst bijgewerkt:** 2027-01-01
+> **Laatste main commit:** `1964013f817c8b6c95c03baa3da266cc6990e62a`
 > **Productie:** https://calculatieloket.nl/
 
 ---
 
 | | |
 |---|---|
-| **Laatste productiewijziging** | PR #99 — Zorgtoeslag 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Huurtoeslag 2027 calculator (Atlas-native) lokaal gebouwd; wacht op beoordeling |
+| **Laatste productiewijziging** | PR #100 — Huurtoeslag 2027 calculator (Atlas-native) |
+| **Huidige sprint** | Huurtoeslag 2027 calculator afgerond, gemerged en gevalideerd op productie |
 | **Calculators** | 15 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
@@ -20,7 +20,7 @@
 | **Teststatus** | 463/463 tests geslaagd (23 testbestanden) |
 | **Atlas status** | ✅ Groen; 30 Knowledge Objects, 12 definities, 463 tests, 44 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
-| **Publicatie** | PR #99 gemerged (`0e78251`); één Cloudflare-deploy geslaagd (`3c7728e2-8140-4b19-810a-0711812380f4`) |
+| **Publicatie** | PR #100 gemerged (`1964013f`); één Cloudflare-deploy geslaagd (`5a61362c-f692-44c0-92ca-13360f47af1e`) |
 
 ---
 

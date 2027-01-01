@@ -83,8 +83,12 @@
 
 - **Type:** Feature / Atlas / Huurtoeslag
 - **Wijziging:** Nieuwe calculator Huurtoeslag 2027 berekenen, Atlas-native via de Rule Resolver
-- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-- **Branch:** `feature/huurtoeslag-2027-atlas`
+- **Status:** ✅ Gemerged via PR #100 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/100
+- **Merge commit:** `1964013f817c8b6c95c03baa3da266cc6990e62a`
+- **Deployment:** https://5a61362c.calculatieloket.pages.dev
+- **Deployment-ID:** `5a61362c-f692-44c0-92ca-13360f47af1e`
+- **Branch:** `feature/huurtoeslag-2027-atlas` (verwijderd na merge)
 - **Oorzaak:** Uitbreiding van het toeslagencluster met een aparte, jaar-gebonden huurtoeslagcalculator voor 2027.
 - **Wijziging:**
   - Nieuw Knowledge Object `nl.allowance.rent.2027` met de officiële 2027-parameters (maximale huurgrens € 959,71, jongerengrens € 517,14, basishuur € 212,70 / € 210,89, aftoppingsgrenzen € 740,12 / € 793,18, minimum-inkomensijkpunten € 24.150 / € 32.475, afbouw 27% / 22%, vermogensgrenzen € 39.480 / € 78.960).
@@ -97,7 +101,8 @@
 - **Rekenmethode:** Rekenhuur = min(kale huur, maximale huurgrens). 100% tot de kwaliteitskortingsgrens, 65% tot de aftoppingsgrens, 40% tot de maximale huurgrens, minus de basishuur; daarna inkomensafbouw (27% eenpersoons / 22% meerpersoons). Het jaarbedrag wordt rekenkundig afgerond; een jaarhuurtoeslag onder € 24 wordt niet toegekend (doelmatigheidsgrens).
 - **Bronverschil en oplossing:** De aftoppingsgrens voor twee personen verschilt tussen bronnen. De Regeling en het Handboek stellen € 740,12 voor 1-2 personen en € 793,18 voor 3+; een uitlegpagina van Volkshuisvesting Nederland noemt abusievelijk 'alleenstaanden' versus 'meerpersoons'. Gevolgd is de wettelijke indeling (1-2 versus 3+).
 - **Validatie:** `npm run build` 44 pagina's; `audit:content` ✅; 463/463 tests in 23 bestanden; `atlas:check` volledig groen met 30 Knowledge Objects, 12 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures (waaronder vermogenstoets toeslagpartner/medebewoner, inkomensvrijstelling kinderen en de doelmatigheidsgrens). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten; regressiecheck op andere SourceCards-pagina's zonder overflow.
-- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (42 totaal).
+- **Productiecontrole:** Alle 42 live sitemap-URL's geven `200`. De nieuwe pagina is live met correcte canonical en werkende calculator; kernscenario's (kindvrijstelling, vermogensgrenzen) op productie gevalideerd. Alle 15 calculators bereikbaar.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (42 totaal). Eén productie-deploy uitgevoerd.
 
 ---
 

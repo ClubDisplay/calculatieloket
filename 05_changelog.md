@@ -4,8 +4,12 @@
 
 **Type:** Feature / Atlas / Huurtoeslag
 **Wijziging:** Nieuwe calculator Huurtoeslag 2027 berekenen, Atlas-native via de Rule Resolver
-**Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-**Branch:** `feature/huurtoeslag-2027-atlas`
+**Status:** ✅ Gemerged via PR #100 en één keer gedeployed naar productie
+**PR:** https://github.com/ClubDisplay/calculatieloket/pull/100
+**Merge commit:** `1964013f817c8b6c95c03baa3da266cc6990e62a`
+**Deployment:** https://5a61362c.calculatieloket.pages.dev
+**Deployment-ID:** `5a61362c-f692-44c0-92ca-13360f47af1e`
+**Branch:** `feature/huurtoeslag-2027-atlas` (verwijderd na merge)
 **Oorzaak:** Uitbreiding van het toeslagencluster met een aparte, jaar-gebonden huurtoeslagcalculator voor 2027 die de officiële formule gebruikt (geen hardcoded tabel, geen 2026-fallback).
 **Wijziging:**
 - Nieuw Knowledge Object `nl.allowance.rent.2027` (`docs/v2/knowledge/objects/nl.allowance.rent.2027.yml`) met de officiële 2027-parameters: maximale huurgrens € 959,71, jongerengrens € 517,14, basishuur € 212,70 / € 210,89, kwaliteitskortingsgrens € 517,14, aftoppingsgrenzen € 740,12 / € 793,18, minimum-inkomensijkpunten € 24.150 / € 32.475, afbouw 27% / 22% en vermogensgrenzen € 39.480 / € 78.960.
@@ -19,7 +23,8 @@
 **Bronverschil en oplossing:** De aftoppingsgrens voor twee personen verschilt tussen bronnen. De Regeling huurtoeslaggrenzen 2027 en het Handboek stellen dat € 740,12 geldt voor 1 of 2 personen en € 793,18 voor 3 of meer personen; een uitlegpagina van Volkshuisvesting Nederland noemt abusievelijk 'alleenstaanden' versus 'meerpersoons'. Gevolgd is de wettelijke indeling (1-2 versus 3+).
 **Officiële bronnen:** Regeling huurtoeslaggrenzen 2027 (Stcrt 2026, 39507), Handboek Dienst Toeslagen, Staatsblad 2024, 426 (vereenvoudiging), Volkshuisvesting Nederland, Belastingdienst.
 **Validatie:** `npm run build` geslaagd met 44 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 463/463 tests in 23 bestanden; `npm run atlas:check` volledig geslaagd met 30 Knowledge Objects, 12 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures op basis van de officiële formule en parameters (waaronder vermogenstoets toeslagpartner/medebewoner, inkomensvrijstelling kinderen en de doelmatigheidsgrens). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten; regressiecheck op andere SourceCards-pagina's zonder overflow.
-**Scope:** Geen wijzigingen aan bestaande 2026- en 2027-uitkomsten. Eén nieuwe canonieke sitemap-URL (42 totaal); demo en 404 blijven uitgesloten.
+**Productiecontrole:** Alle 42 live sitemap-URL's geven `200`. De nieuwe pagina `/huurtoeslag-berekenen-2027/` is live met correcte canonical en werkende calculator (standaardresultaat € 337 per maand). Kernscenario's op productie gevalideerd: 1 kind € 12.000 → € 5.620 meetellend; 2 kinderen € 12.000+€ 12.000 → € 11.240 meetellend; vermogensgrenzen actief. Alle 15 calculators bereikbaar.
+**Scope:** Geen wijzigingen aan bestaande 2026- en 2027-uitkomsten. Eén nieuwe canonieke sitemap-URL (42 totaal); demo en 404 blijven uitgesloten. Eén productie-deploy uitgevoerd.
 
 ---
 

@@ -20,7 +20,7 @@
 | Knowledge Objects | 30 | 2026-12-31 | `docs/v2/knowledge/objects/` |
 | Laatste bekende tests | 463/463 passed | 2026-12-31 | 23 testbestanden |
 | Laatste bekende build | Groen; 44 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Lokaal | 2026-12-31 | Huurtoeslag 2027 Atlas-native; wacht op beoordeling voor deploy |
+| Huidige wijziging | Live | 2027-01-01 | PR #100; Huurtoeslag 2027 Atlas-native gedeployed (`5a61362c`) |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 
