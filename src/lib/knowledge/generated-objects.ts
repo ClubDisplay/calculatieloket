@@ -754,6 +754,107 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.allowance.childbudget.2027",
+    "type": "allowance_threshold",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Kindgebonden budget 2027 — engine parameters"
+    },
+    "description": {
+      "nl-NL": "Parameters voor de berekening van het kindgebonden budget in 2027 zoals gebruikt door de Kindgebonden budget 2027 calculator."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "Dienst Toeslagen"
+    },
+    "sources": [
+      {
+        "label": "Staatscourant 2026, 43045 — onderdeel X (bedragen Wet op het kindgebonden budget)",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Staatsblad 2024, 433 — afbouwpercentages kindgebonden budget",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2024-433.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Kamerstuk 37060, nr. 1 — uitstel tweede knikpunt naar 2028",
+        "url": "https://zoek.officielebekendmakingen.nl/kst-37060-1.html",
+        "authority_level": "official",
+        "domain": "officielebekendmakingen.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Handboek Dienst Toeslagen — Kindgebonden budget",
+        "url": "https://handboek.toeslagen.nl/htsn/23-kindgebonden-budget-kindgebonden-budget/",
+        "authority_level": "official",
+        "domain": "handboek.toeslagen.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Dienst Toeslagen — Maximaal vermogen kindgebonden budget",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/maximaal-vermogen-kindgebonden-budget",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Rijksoverheid — Wat verandert er op 1 januari 2027",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027",
+        "authority_level": "official",
+        "domain": "rijksoverheid.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.kindgebonden-budget-2027",
+        "description": "Gebruikt door de Kindgebonden budget 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.kindgebonden-budget-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "allowance",
+      "child_budget",
+      "kindgebonden_budget",
+      "2027",
+      "netherlands",
+      "engine_parameters"
+    ],
+    "notes": {
+      "nl-NL": "Formuleparameters voor het kindgebonden budget 2027 (Wet op het kindgebonden budget). Jaarbedrag = (aantal kinderen x basisbedrag) + (kinderen 12-15 x verhoging 12-15) + (kinderen 16-17 x verhoging 16-17) + (alleenstaandeouderkop als er geen toeslagpartner is). Daarna wordt het jaarbedrag verlaagd met het afbouwpercentage (8,05%) over het toetsingsinkomen boven het drempelinkomen (€ 30.910 zonder partner / € 40.560 met partner). Er is in 2027 geen tweede knikpunt (uitgesteld naar 2028). Vermogensgrenzen: € 119.122 (zonder toeslagpartner) / € 158.748 (met toeslagpartner). Het vermogen van minderjarige kinderen telt mee bij het vermogen van de ouder. Doelmatigheidsgrens (Awir artikel 14 lid 5): een jaarbedrag onder € 24 wordt niet toegekend. Het jaarbedrag wordt rekenkundig afgerond op hele euro's (Awir artikel 14 lid 4).\n"
+    },
+    "data": {
+      "allowance_type": "kindgebonden_budget",
+      "currency": "EUR",
+      "period": "year",
+      "base_amount_per_child": 2716,
+      "age_increase_12_15": 743,
+      "age_increase_16_17": 990,
+      "single_parent_supplement": 3505,
+      "income_threshold_single": 30910,
+      "income_threshold_couple": 40560,
+      "reduction_rate": 0.0805,
+      "wealth_limit_single": 119122,
+      "wealth_limit_couple": 158748,
+      "minimum_yearly_benefit": 24
+    }
+  },
+  {
     "id": "nl.allowance.health",
     "type": "allowance_threshold",
     "country": "NL",

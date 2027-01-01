@@ -1,0 +1,203 @@
+id: kindgebonden-budget-2027
+slug: /kindgebonden-budget-berekenen-2027/
+product: calculatieloket.nl
+locale: nl-NL
+country: NL
+category: toeslagen
+subcategory: kindgebonden-budget
+priority: A
+title:
+  nl-NL: Kindgebonden budget 2027 berekenen
+description:
+  nl-NL: Indicatie van het kindgebonden budget in 2027 op basis van aantal en leeftijd van kinderen, toeslagpartner, toetsingsinkomen en vermogen.
+status: live
+route:
+  path: /kindgebonden-budget-berekenen-2027/
+  trailing_slash: true
+  canonical: https://calculatieloket.nl/kindgebonden-budget-berekenen-2027/
+calculator_module: benefits
+engine_version: '0.0'
+engine_status: inline
+engine_reference: src/pages/kindgebonden-budget-berekenen-2027.astro
+inputs:
+  - label:
+      nl-NL: Toeslagpartner
+    type: radio
+    options:
+      - value: 'no'
+        label:
+          nl-NL: Nee
+      - value: 'yes'
+        label:
+          nl-NL: Ja
+    default: 'no'
+    required: true
+    group: situatie
+    name: hasToeslagpartner
+    privacy_level: non_personal
+  - label:
+      nl-NL: Toetsingsinkomen per jaar
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 28000
+    placeholder: Bijv. 28000
+    required: true
+    group: inkomen
+    name: income
+    privacy_level: financial_input
+  - label:
+      nl-NL: Toetsingsinkomen toeslagpartner
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: false
+    group: inkomen
+    name: partnerIncome
+    privacy_level: financial_input
+  - label:
+      nl-NL: Vermogen op 1 januari 2027
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: true
+    group: vermogen
+    name: wealth
+    privacy_level: financial_input
+  - label:
+      nl-NL: Aantal kinderen tot 18 jaar
+    type: number
+    min: 0
+    max: 12
+    step: 1
+    default: 1
+    placeholder: Bijv. 1
+    required: true
+    group: kinderen
+    name: childrenCount
+    privacy_level: personal_input
+outputs:
+  - label:
+      nl-NL: Kindgebonden budget per maand
+    decimals: 0
+    group: resultaat
+    highlight: true
+    name: monthlyAmount
+    type: money
+  - label:
+      nl-NL: Kindgebonden budget per jaar
+    decimals: 0
+    group: resultaat
+    name: annualAmount
+    type: money
+  - label:
+      nl-NL: Gebruikt belastingjaar
+    group: resultaat
+    static_value: 2027
+    name: taxYear
+    type: text
+  - label:
+      nl-NL: Toelichting op de uitkomst
+    group: resultaat
+    name: explanation
+    type: text
+rules:
+  - id: non_negative_income_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: income
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Toetsingsinkomen mag niet negatief zijn.
+  - id: non_negative_wealth_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: wealth
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Vermogen mag niet negatief zijn.
+  - id: childbudget_2027_parameters
+    type: allowance_threshold
+    locale: nl-NL
+    country: NL
+    version: '2027'
+    applies_to: calculator
+    source:
+      label: Staatscourant 2026, 43045 — bedragen kindgebonden budget 2027
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html
+      authority_level: official
+    status: active
+warnings:
+  - id: indication_only
+    message:
+      nl-NL: 'Dit is een indicatie. Je werkelijke kindgebonden budget wordt door Dienst Toeslagen vastgesteld. Co-ouderschap en bijzondere situaties worden niet berekend.'
+    severity: warning
+seo:
+  title:
+    nl-NL: Kindgebonden budget 2027 berekenen | Calculatieloket
+  description:
+    nl-NL: Bereken een indicatie van je kindgebonden budget in 2027 op basis van aantal en leeftijd van kinderen, toeslagpartner, toetsingsinkomen en vermogen.
+  keywords:
+    nl-NL:
+      - kindgebonden budget 2027
+      - kindgebonden budget berekenen 2027
+      - kinderbudget 2027
+  schema:
+    - WebSite
+    - FAQPage
+    - HowTo
+sources:
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Kindgebonden budget
+  - url:
+      nl-NL: https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html
+    domain: officielebekendmakingen.nl
+    label:
+      nl-NL: Staatscourant 2026, 43045 — bedragen 2027
+  - url:
+      nl-NL: https://zoek.officielebekendmakingen.nl/stb-2024-433.html
+    domain: officielebekendmakingen.nl
+    label:
+      nl-NL: Staatsblad 2024, 433 — afbouwpercentages
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/maximaal-vermogen-kindgebonden-budget
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Maximaal vermogen
+disclaimers:
+  nl-NL: Deze berekening is een indicatie. Je werkelijke kindgebonden budget kan afwijken. Doe altijd de officiële proefberekening op Toeslagen.nl. Aan deze indicatie kunnen geen rechten worden ontleend.
+privacy:
+  no_storage: true
+  client_side_only: true
+  no_tracking: true
+  no_personal_data: true
+maintenance:
+  last_review: '2027-01-01'
+  owner: Barry
+  update_frequency: yearly
+  review_on:
+    - tax_year_change
+    - legislation_change
+  source_review_required: true

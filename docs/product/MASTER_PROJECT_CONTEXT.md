@@ -10,12 +10,12 @@
 
 ## 0. Actuele baseline — 31 december 2026
 
-- **15 actieve calculators** in de Atlas-registry.
-- **44 Astro-routes:** 42 canonieke sitemap-URL's plus de demo- en 404-pagina.
-- **42 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
+- **16 actieve calculators** in de Atlas-registry.
+- **45 Astro-routes:** 43 canonieke sitemap-URL's plus de demo- en 404-pagina.
+- **43 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
-- **30 Knowledge Objects** in `docs/v2/knowledge/objects/`.
-- Laatste productie-PR is #100 (Huurtoeslag 2027 calculator, Atlas-native). Gemerged (`1964013f`) en één keer gedeployed (`5a61362c`).
+- **31 Knowledge Objects** in `docs/v2/knowledge/objects/`.
+- Laatste productie-PR is #100 (Huurtoeslag 2027 calculator, Atlas-native). De Kindgebonden budget 2027 calculator is lokaal gebouwd en wacht op beoordeling.
 - PR #99 voegt de veertiende calculator `/zorgtoeslag-berekenen-2027/` toe via het Knowledge Object `nl.allowance.health.2027` en de Rule Resolver. Gemerged (`0e78251`) en één keer gedeployed (`3c7728e2`).
 - PR #97 bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels.
 

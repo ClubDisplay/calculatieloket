@@ -26,6 +26,10 @@ describe("search aliases", () => {
     expectCalculator("huurtoeslag 2027", ["Huurtoeslag 2027 berekenen"]);
   });
 
+  it('"kindgebonden budget 2027" toont de Kindgebonden budget 2027 calculator', () => {
+    expectCalculator("kindgebonden budget 2027", ["Kindgebonden budget 2027 berekenen"]);
+  });
+
   it('"huur" toont minimaal de Toeslagen calculator', () => {
     expectCalculator("huur", ["Toeslagen calculator", "Huurtoeslag berekenen"]);
   });

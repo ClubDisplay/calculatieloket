@@ -1,0 +1,840 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import FinancialJourney from "../components/calculator/FinancialJourney.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculateChildBudget2027 } from "../lib/calculators/child-budget";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "Kindgebonden budget 2027 berekenen | Calculatieloket";
+const description =
+  "Bereken een indicatie van je kindgebonden budget in 2027 op basis van het aantal en de leeftijd van je kinderen, toeslagpartner, toetsingsinkomen en vermogen.";
+
+const defaultHasToeslagpartner = false;
+const defaultIncome = 28000;
+const defaultPartnerIncome = 0;
+const defaultWealth = 0;
+const defaultChildren = [{ birthMonth: 1, birthYear: 2017 }];
+
+const initialResult = calculateChildBudget2027({
+  hasToeslagpartner: defaultHasToeslagpartner,
+  income: defaultIncome,
+  wealth: defaultWealth,
+  children: defaultChildren,
+});
+
+const initialRecommendations = getRecommendations({
+  calculator: "kindgebonden-budget-2027",
+  values: { totalIncome: initialResult.totalIncome },
+  result: initialResult,
+});
+
+const lastUpdated = "1 januari 2027";
+
+const useCases = [
+  {
+    id: "toeslagen",
+    title: "Toeslagen calculator",
+    description: "Bereken ook een indicatie van huurtoeslag en zorgtoeslag.",
+    href: "/toeslagen-calculator/",
+    accent: "#059669",
+  },
+  {
+    id: "zorgtoeslag-2027",
+    title: "Zorgtoeslag 2027",
+    description: "Bereken een indicatie van je zorgtoeslag in 2027.",
+    href: "/zorgtoeslag-berekenen-2027/",
+    accent: "#2563eb",
+  },
+  {
+    id: "huurtoeslag-2027",
+    title: "Huurtoeslag 2027",
+    description: "Bereken een indicatie van je huurtoeslag in 2027.",
+    href: "/huurtoeslag-berekenen-2027/",
+    accent: "#7c3aed",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Kindgebonden budget",
+    description: "Voorwaarden en informatie over kindgebonden budget.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen",
+  },
+  {
+    label: "Officiële bron",
+    title: "Staatscourant 2026, 43045 — bedragen 2027",
+    description: "Wettelijk vastgestelde bedragen voor het kindgebonden budget 2027.",
+    href: "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
+  },
+  {
+    label: "Officiële bron",
+    title: "Staatsblad 2024, 433 — afbouwpercentages",
+    description: "Wettelijk vastgestelde afbouwpercentages (2027: 8,05%).",
+    href: "https://zoek.officielebekendmakingen.nl/stb-2024-433.html",
+  },
+  {
+    label: "Officiële bron",
+    title: "Dienst Toeslagen — Maximaal vermogen",
+    description: "Vermogensgrenzen voor kindgebonden budget 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/maximaal-vermogen-kindgebonden-budget",
+  },
+];
+
+const faq = [
+  {
+    question: "Wat is het verschil tussen kinderbijslag en kindgebonden budget?",
+    answer: "Kinderbijslag is een vaste bijdrage van de Sociale Verzekeringsbank voor elk kind, ongeacht je inkomen. Kindgebonden budget is een inkomensafhankelijke toeslag van Dienst Toeslagen, bedoeld als extra bijdrage in de kosten voor kinderen tot 18 jaar.",
+  },
+  {
+    question: "Tot welke leeftijd krijg je kindgebonden budget?",
+    answer: "Kindgebonden budget geldt voor kinderen tot 18 jaar. Wordt een kind 18, dan stopt het budget voor dat kind vanaf de volgende maand.",
+  },
+  {
+    question: "Telt het vermogen van mijn kinderen mee?",
+    answer: "Ja. Het vermogen van kinderen jonger dan 18 jaar telt mee bij jouw vermogen. Het vermogen van kinderen van 18 jaar of ouder telt niet mee. De peildatum is 1 januari.",
+  },
+  {
+    question: "Wat is de alleenstaandeouderkop?",
+    answer: "Heb je geen toeslagpartner, dan krijg je een extra bedrag bovenop het kindgebonden budget. Dit heet de alleenstaandeouderkop. In 2027 is dat € 3.505 per jaar.",
+  },
+  {
+    question: "Wordt er in 2027 een tweede inkomensgrens toegepast?",
+    answer: "Nee. De invoering van het tweede knikpunt (een tweede inkomensgrens met een hoger afbouwpercentage) is uitgesteld naar 2028. In 2027 geldt één afbouwpercentage van 8,05%.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Toeslagen", "item": "https://calculatieloket.nl/toeslagen-calculator/" },
+    { "@type": "ListItem", "position": 3, "name": "Kindgebonden budget 2027", "item": "https://calculatieloket.nl/kindgebonden-budget-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="Kindgebonden budget 2027 berekenen"
+    description="Stappen om een indicatie van je kindgebonden budget in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Geef je toeslagpartner aan", text: "Geef aan of je een toeslagpartner hebt." },
+      { name: "Vul je toetsingsinkomen in", text: "Voer je geschatte toetsingsinkomen over 2027 in." },
+      { name: "Voeg je kinderen toe", text: "Vul voor elk kind het geboortejaar en de geboortemaand in." },
+      { name: "Vul je vermogen in", text: "Voer je relevante vermogen op 1 januari 2027 in." },
+      { name: "Bekijk je indicatie", text: "De calculator toont een indicatie van je kindgebonden budget per maand en per jaar." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Toeslagen", href: "/toeslagen-calculator/" },
+    { label: "Kindgebonden budget 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële formule en parameters voor 2027. Het tweede knikpunt geldt in 2027 nog niet; dat is uitgesteld naar 2028."
+    href="/kindgebonden-budget-berekenen/"
+    linkLabel="Naar 2026"
+    assumptions="De uitkomst is een indicatie. Je werkelijke kindgebonden budget wordt door Dienst Toeslagen vastgesteld. Co-ouderschap en bijzondere situaties worden niet berekend."
+  />
+
+  <CalculatorShell title="Kindgebonden budget 2027 berekenen" subtitle="Bereken een indicatie van je kindgebonden budget in 2027 op basis van het aantal en de leeftijd van je kinderen, toeslagpartner, inkomen en vermogen.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">Het kindgebonden budget is een bijdrage in de kosten voor kinderen tot 18 jaar, naast de kinderbijslag. Deze calculator neemt een vaste gezinssituatie voor heel 2027 aan; co-ouderschap en bijzondere situaties worden niet berekend.</p>
+
+      <div class="form-group">
+        <label>Heb je een toeslagpartner?</label>
+        <div class="radio-group" id="hasToeslagpartner" role="group" aria-label="Toeslagpartner">
+          <button type="button" data-type="no" class="active" aria-pressed="true">Nee</button>
+          <button type="button" data-type="yes" aria-pressed="false">Ja</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="income">Toetsingsinkomen per jaar <span class="hint">(van jou)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="income" value={defaultIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group" id="partnerIncomeGroup" style="display:none;">
+        <label for="partnerIncome">Toetsingsinkomen toeslagpartner</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="partnerIncome" value={defaultPartnerIncome} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="wealth">Vermogen op 1 januari 2027 <span class="hint">(inclusief vermogen van kinderen tot 18 jaar)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="wealth" value={defaultWealth} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="childrenCount">Aantal kinderen tot 18 jaar</label>
+        <input type="number" id="childrenCount" value={defaultChildren.length} min="0" max="12" step="1" />
+      </div>
+
+      <div id="childrenFields"></div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Vul geldige, positieve bedragen in en voor elk kind een geldig geboortejaar en een geboortemaand.</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Kindgebonden budget indicatie"
+      heroLabel="Kindgebonden budget per maand"
+      heroValue={initialResult.assessable ? formatEuro(initialResult.monthlyAmount, 0) : "—"}
+      heroSubtext="Gemiddeld per maand over 2027"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Bron: Dienst Toeslagen</span>
+      </div>
+
+      <div class="result-row"><span class="label">Toetsingsinkomen (totaal)</span><span class="value" id="detailTotalIncome">{formatEuro(initialResult.totalIncome, 0)}</span></div>
+      <div class="result-row"><span class="label">Toeslagpartner</span><span class="value" id="detailPartner">{defaultHasToeslagpartner ? "Ja" : "Nee"}</span></div>
+      <div class="result-row"><span class="label">Kinderen</span><span class="value" id="detailChildren">{defaultChildren.length}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Basisbedrag kinderen</span><span class="value" id="detailBase">{formatEuro(initialResult.baseAmount, 0)}</span></div>
+      <div class="result-row"><span class="label">Leeftijdsverhogingen</span><span class="value" id="detailIncrease">{formatEuro(initialResult.ageIncreaseAmount, 0)}</span></div>
+      <div class="result-row"><span class="label">Alleenstaandeouderkop</span><span class="value" id="detailAlo">{formatEuro(initialResult.singleParentSupplement, 0)}</span></div>
+      <div class="result-row"><span class="label">Inkomensafbouw (−)</span><span class="value" id="detailReduction">− {formatEuro(initialResult.reductionAmount, 0)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Kindgebonden budget per maand</span><span class="value" id="detailMonthly">{formatEuro(initialResult.monthlyAmount, 0)}</span></div>
+      <div class="result-row result-row-total"><span class="label">Kindgebonden budget per jaar</span><span class="value" id="detailAnnual">{formatEuro(initialResult.annualAmount, 0)}</span></div>
+
+      <p class="result-note" id="detailNote">{
+        initialResult.assessable
+          ? initialResult.reason === "no_children"
+            ? "Je hebt geen kinderen onder de 18 jaar; daarom is de indicatie € 0."
+            : initialResult.reason === "wealth_above_limit"
+            ? "Je vermogen ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0."
+            : initialResult.reason === "income_too_high"
+            ? "Je toetsingsinkomen is te hoog voor kindgebonden budget; daarom is de indicatie € 0."
+            : initialResult.reason === "below_minimum"
+            ? "Het kindgebonden budget valt onder de doelmatigheidsgrens van € 24 per jaar en wordt niet toegekend."
+            : "Indicatie op basis van de officiële formule. Het maandbedrag is het gemiddelde over het jaar (jaarbedrag gedeeld door 12, rekenkundig afgerond). Bij een kind dat halverwege het jaar wordt geboren of 18 wordt, verschilt de daadwerkelijke maandelijkse uitbetaling."
+          : initialResult.error
+      }</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Basisbedrag per kind</span><span class="value">€ 2.716</span></div>
+        <div class="result-row"><span class="label">Verhoging 12-15 / 16-17</span><span class="value">€ 743 / € 990</span></div>
+        <div class="result-row"><span class="label">Alleenstaandeouderkop</span><span class="value">€ 3.505</span></div>
+        <div class="result-row"><span class="label">Afbouwpercentage</span><span class="value">8,05%</span></div>
+      </div>
+
+      <FinancialJourney recommendations={initialRecommendations} />
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde gegevens" aria-label="Deel deze berekening inclusief de ingevulde gegevens">
+        <span class="copy-link-icon" aria-hidden="true">🔗</span>
+        <span class="copy-link-text">Deel deze berekening</span>
+      </button>
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/toeslagen-calculator/" categoryLabel="Toeslagen"
+      slot="footer"
+      disclaimer="Deze indicatie gebruikt de officiële formule en parameters voor 2027. Je werkelijke kindgebonden budget wordt door Dienst Toeslagen vastgesteld. Co-ouderschap en bijzondere situaties worden niet berekend. Aan deze indicatie kunnen geen rechten worden ontleend."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">Kindgebonden budget 2027 berekenen</h1>
+    <KennisbankLink href="/kennisbank/kindgebonden-budget-uitleg/" label="Kindgebonden budget: complete uitleg" description="Bekijk de officiële bedragen, voorwaarden en een uitgewerkt voorbeeld." />
+
+    <p>Bereken een indicatie van je kindgebonden budget voor 2027. Het kindgebonden budget is een inkomensafhankelijke bijdrage in de kosten voor kinderen tot 18 jaar, die je ontvangt naast de kinderbijslag van de Sociale Verzekeringsbank.</p>
+    <p>Bekijk ook je <a href="/toeslagen-calculator/">indicatie huur- en zorgtoeslag</a> of je <a href="/bruto-netto-2027/">nettoloon in 2027</a>.</p>
+
+    <h2>Hoe werkt deze berekening?</h2>
+    <p>Het kindgebonden budget is een optelsom van jaarbedragen:</p>
+    <ul class="calc-list">
+      <li><strong>Basisbedrag</strong> van € 2.716 per kind per jaar.</li>
+      <li><strong>Verhoging</strong> van € 743 per jaar voor elk kind van 12 tot en met 15 jaar.</li>
+      <li><strong>Verhoging</strong> van € 990 per jaar voor elk kind van 16 of 17 jaar.</li>
+      <li><strong>Alleenstaandeouderkop</strong> van € 3.505 per jaar als je geen toeslagpartner hebt.</li>
+    </ul>
+    <p>Daarna wordt het totaal verlaagd als je (gezamenlijke) toetsingsinkomen boven het drempelinkomen uitkomt: € 30.910 zonder toeslagpartner of € 40.560 met toeslagpartner. Boven dat bedrag gaat er <strong>8,05%</strong> van je extra inkomen af. In 2027 geldt nog geen tweede knikpunt; dat is uitgesteld naar 2028.</p>
+
+    <h2>Leeftijdsovergangen gedurende 2027</h2>
+    <p>Wordt een kind 12, 16 of 18 jaar, dan verandert het bedrag vanaf de maand ná de verjaardag. Wordt een kind geboren, dan telt het mee vanaf de maand ná de geboorte. De calculator rekent dit per kind en per maand door op basis van het geboortejaar en de geboortemaand.</p>
+
+    <h2>Vermogen en inkomen</h2>
+    <p>De vermogensgrens op 1 januari 2027 is € 119.122 zonder toeslagpartner en € 158.748 met toeslagpartner. Het vermogen van kinderen jonger dan 18 jaar telt mee bij jouw vermogen; het vermogen van kinderen van 18 jaar of ouder telt niet mee.</p>
+
+    <h2>Verschil tussen kinderbijslag en kindgebonden budget</h2>
+    <p>Kinderbijslag is een vaste bijdrage die je voor elk kind ontvangt, ongeacht je inkomen. Kindgebonden budget is een inkomensafhankelijke toeslag. Beide kunnen naast elkaar bestaan. De kinderbijslag wordt door de Sociale Verzekeringsbank uitbetaald, het kindgebonden budget door Dienst Toeslagen.</p>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je bent alleenstaand ouder met één kind van 10 jaar en een toetsingsinkomen van <strong>{formatEuro(defaultIncome, 0)}</strong>. De calculator toont dan een indicatie van <strong>{formatEuro(initialResult.monthlyAmount, 0)} per maand</strong> en <strong>{formatEuro(initialResult.annualAmount, 0)} per jaar</strong>.</p>
+
+    <h2>Veelgemaakte fouten</h2>
+    <ul class="calc-list">
+      <li><strong>Kinderbijslag en kindgebonden budget door elkaar halen:</strong> dit zijn twee verschillende regelingen.</li>
+      <li><strong>Het vermogen van kinderen vergeten:</strong> het vermogen van kinderen tot 18 jaar telt mee.</li>
+      <li><strong>De toeslagpartner niet opgeven:</strong> je toeslagpartner beïnvloedt het drempelinkomen en de vermogensgrens.</li>
+      <li><strong>Co-ouderschap:</strong> bij co-ouderschap wordt het budget anders verdeeld; deze calculator rekent dat niet uit. Doe de officiële proefberekening op <a href="https://www.toeslagen.nl" target="_blank" rel="noopener">Toeslagen.nl</a>.</li>
+    </ul>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/toeslagen-calculator/", title: "Toeslagen calculator", description: "Bereken huur- en zorgtoeslag.", accent: "#059669" },
+      { href: "/zorgtoeslag-berekenen-2027/", title: "Zorgtoeslag 2027", description: "Bereken een indicatie van je zorgtoeslag.", accent: "#2563eb" },
+      { href: "/huurtoeslag-berekenen-2027/", title: "Huurtoeslag 2027", description: "Bereken een indicatie van je huurtoeslag.", accent: "#7c3aed" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculateChildBudget2027 } from "../lib/calculators/child-budget";
+  import { formatEuro } from "../lib/format/currency";
+  import { getRecommendations } from "../lib/recommendations/engine";
+  import { updateFinancialJourney } from "../lib/recommendations/client";
+
+  const incomeInput = document.getElementById("income") as HTMLInputElement;
+  const partnerIncomeInput = document.getElementById("partnerIncome") as HTMLInputElement;
+  const partnerIncomeGroup = document.getElementById("partnerIncomeGroup") as HTMLDivElement;
+  const wealthInput = document.getElementById("wealth") as HTMLInputElement;
+  const childrenCountInput = document.getElementById("childrenCount") as HTMLInputElement;
+  const childrenFields = document.getElementById("childrenFields") as HTMLDivElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+  const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
+  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+
+  const detailTotalIncome = document.getElementById("detailTotalIncome")!;
+  const detailPartner = document.getElementById("detailPartner")!;
+  const detailChildren = document.getElementById("detailChildren")!;
+  const detailBase = document.getElementById("detailBase")!;
+  const detailIncrease = document.getElementById("detailIncrease")!;
+  const detailAlo = document.getElementById("detailAlo")!;
+  const detailReduction = document.getElementById("detailReduction")!;
+  const detailMonthly = document.getElementById("detailMonthly")!;
+  const detailAnnual = document.getElementById("detailAnnual")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let hasToeslagpartner: "yes" | "no" = "no";
+  let pendingChildren: Array<{ birthMonth: number; birthYear: number }> = [];
+
+  function noteForResult(result: ReturnType<typeof calculateChildBudget2027>): string {
+    if (!result.assessable) {
+      return result.error ?? "Deze situatie kan niet worden beoordeeld.";
+    }
+    if (result.reason === "no_children") {
+      return "Je hebt geen kinderen onder de 18 jaar; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "wealth_above_limit") {
+      return "Je vermogen ligt boven de vermogensgrens voor 2027; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "income_too_high") {
+      return "Je toetsingsinkomen is te hoog voor kindgebonden budget; daarom is de indicatie € 0.";
+    }
+    if (result.reason === "below_minimum") {
+      return "Het kindgebonden budget valt onder de doelmatigheidsgrens van € 24 per jaar en wordt niet toegekend.";
+    }
+    return "Indicatie op basis van de officiële formule. Het maandbedrag is het gemiddelde over het jaar (jaarbedrag gedeeld door 12, rekenkundig afgerond). Bij een kind dat halverwege het jaar wordt geboren of 18 wordt, verschilt de daadwerkelijke maandelijkse uitbetaling.";
+  }
+
+  function renderChildFields() {
+    const count = Math.max(0, Math.min(12, parseInt(childrenCountInput.value, 10) || 0));
+    const existing = readChildren();
+    const seed = pendingChildren.length > 0 ? pendingChildren : existing;
+
+    childrenFields.innerHTML = "";
+    for (let i = 0; i < count; i++) {
+      const group = document.createElement("div");
+      group.className = "form-group child-row";
+
+      const label = document.createElement("label");
+      label.textContent = `Kind ${i + 1}`;
+      group.appendChild(label);
+
+      const row = document.createElement("div");
+      row.className = "child-inputs";
+
+      const month = document.createElement("select");
+      month.id = `childMonth${i}`;
+      month.setAttribute("aria-label", `Geboortemaand kind ${i + 1}`);
+      const monthNames = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+      monthNames.forEach((name, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx + 1);
+        opt.textContent = name;
+        month.appendChild(opt);
+      });
+      month.value = String(seed[i]?.birthMonth ?? 1);
+      month.addEventListener("change", calculate);
+
+      const year = document.createElement("input");
+      year.type = "number";
+      year.id = `childYear${i}`;
+      year.min = "2005";
+      year.max = "2027";
+      year.step = "1";
+      year.value = String(seed[i]?.birthYear ?? 2017);
+      year.setAttribute("aria-label", `Geboortejaar kind ${i + 1}`);
+      year.addEventListener("input", calculate);
+
+      row.appendChild(month);
+      row.appendChild(year);
+      group.appendChild(row);
+      childrenFields.appendChild(group);
+    }
+    pendingChildren = [];
+  }
+
+  function readChildren(): Array<{ birthMonth: number; birthYear: number }> {
+    const result: Array<{ birthMonth: number; birthYear: number }> = [];
+    childrenFields.querySelectorAll(".child-inputs").forEach((row) => {
+      const month = row.querySelector("select");
+      const year = row.querySelector("input");
+      result.push({
+        birthMonth: month ? parseInt(month.value, 10) || 1 : 1,
+        birthYear: year ? parseInt(year.value, 10) || 2017 : 2017,
+      });
+    });
+    return result;
+  }
+
+  function getShareUrl() {
+    const params = new URLSearchParams();
+    const income = parseFloat(incomeInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+    const children = readChildren();
+
+    params.set("partner", hasToeslagpartner === "yes" ? "1" : "0");
+    if (income > 0) params.set("inkomen", income.toString());
+    if (partnerIncome > 0) params.set("partnerInkomen", partnerIncome.toString());
+    if (wealth > 0) params.set("vermogen", wealth.toString());
+    if (children.length > 0) {
+      params.set("kinderen", children.map((c) => `${c.birthMonth}-${c.birthYear}`).join(","));
+    }
+    return new URL(`${window.location.pathname}?${params.toString()}`, window.location.origin).href;
+  }
+
+  function calculate() {
+    const income = parseFloat(incomeInput.value) || 0;
+    const partnerIncome = parseFloat(partnerIncomeInput.value) || 0;
+    const wealth = parseFloat(wealthInput.value) || 0;
+    const children = readChildren();
+
+    const result = calculateChildBudget2027({
+      hasToeslagpartner: hasToeslagpartner === "yes",
+      income,
+      partnerIncome,
+      wealth,
+      children,
+    });
+
+    errorBox.style.display = result.assessable ? "none" : "block";
+
+    if (!result.assessable) {
+      hero.textContent = "—";
+      detailTotalIncome.textContent = formatEuro(income + partnerIncome, 0);
+      detailPartner.textContent = hasToeslagpartner === "yes" ? "Ja" : "Nee";
+      detailChildren.textContent = String(children.length);
+      detailBase.textContent = "—";
+      detailIncrease.textContent = "—";
+      detailAlo.textContent = "—";
+      detailReduction.textContent = "—";
+      detailMonthly.textContent = "—";
+      detailAnnual.textContent = "—";
+      detailNote.textContent = noteForResult(result);
+      return;
+    }
+
+    hero.textContent = formatEuro(result.monthlyAmount, 0);
+    detailTotalIncome.textContent = formatEuro(result.totalIncome, 0);
+    detailPartner.textContent = result.hasToeslagpartner ? "Ja" : "Nee";
+    detailChildren.textContent = String(result.childCount);
+    detailBase.textContent = formatEuro(result.baseAmount, 0);
+    detailIncrease.textContent = formatEuro(result.ageIncreaseAmount, 0);
+    detailAlo.textContent = formatEuro(result.singleParentSupplement, 0);
+    detailReduction.textContent = "− " + formatEuro(result.reductionAmount, 0);
+    detailMonthly.textContent = formatEuro(result.monthlyAmount, 0);
+    detailAnnual.textContent = formatEuro(result.annualAmount, 0);
+    detailNote.textContent = noteForResult(result);
+
+    if (financialJourney) {
+      const recs = getRecommendations({
+        calculator: "kindgebonden-budget-2027",
+        values: { totalIncome: result.totalIncome },
+        result,
+      });
+      updateFinancialJourney(financialJourney, recs);
+    }
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const partner = params.get("partner");
+    const income = params.get("inkomen");
+    const partnerIncome = params.get("partnerInkomen");
+    const wealth = params.get("vermogen");
+    const childrenParam = params.get("kinderen");
+
+    if (income !== null) incomeInput.value = income;
+    if (partnerIncome !== null) partnerIncomeInput.value = partnerIncome;
+    if (wealth !== null) wealthInput.value = wealth;
+
+    if (partner !== null) {
+      hasToeslagpartner = partner === "1" ? "yes" : "no";
+      document.querySelectorAll("#hasToeslagpartner button").forEach((btn) => {
+        const button = btn as HTMLButtonElement;
+        const isActive = button.dataset.type === hasToeslagpartner;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    if (childrenParam !== null) {
+      const parsed = childrenParam.split(",").map((part) => {
+        const [m, y] = part.split("-");
+        return { birthMonth: parseInt(m, 10) || 1, birthYear: parseInt(y, 10) || 2017 };
+      });
+      pendingChildren = parsed;
+      childrenCountInput.value = String(parsed.length);
+    }
+  }
+
+  function syncPartnerField() {
+    partnerIncomeGroup.style.display = hasToeslagpartner === "yes" ? "block" : "none";
+  }
+
+  function initRadios() {
+    document.getElementById("hasToeslagpartner")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#hasToeslagpartner button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      hasToeslagpartner = btn.dataset.type as "yes" | "no";
+      syncPartnerField();
+      calculate();
+    });
+  }
+
+  function initCopyLink() {
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getShareUrl());
+        const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
+        const originalText = textEl.textContent || "Deel deze berekening";
+        textEl.textContent = "Link gekopieerd";
+        copyLinkBtn.classList.add("copy-link-success");
+        setTimeout(() => {
+          textEl.textContent = originalText;
+          copyLinkBtn.classList.remove("copy-link-success");
+        }, 2000);
+      } catch (err) {
+        console.error("Kon link niet kopiëren", err);
+      }
+    });
+  }
+
+  applyUrlParams();
+  syncPartnerField();
+  renderChildFields();
+  calculate();
+  initRadios();
+  initCopyLink();
+
+  incomeInput.addEventListener("input", calculate);
+  partnerIncomeInput.addEventListener("input", calculate);
+  wealthInput.addEventListener("input", calculate);
+  childrenCountInput.addEventListener("input", () => {
+    renderChildFields();
+    calculate();
+  });
+  incomeInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      calculate();
+      incomeInput.blur();
+    }
+  });
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .child-row label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.4rem;
+  }
+
+  .child-inputs {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .child-inputs select,
+  .child-inputs input {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    font-size: 1rem;
+    font-family: var(--font);
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .child-inputs select:focus,
+  .child-inputs input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a {
+    text-decoration: underline;
+  }
+
+  .calc-content a:hover {
+    text-decoration: none;
+  }
+
+  .calc-content ul {
+    margin-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .calc-content li {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .result-row .label {
+    color: var(--color-text-muted);
+  }
+
+  .result-row .value {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .result-row-total .label {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .result-row-total .value {
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 0.35rem 0;
+  }
+
+  .result-note {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem 0 0.5rem;
+    line-height: 1.5;
+  }
+
+  .result-assumptions {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .result-assumptions-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .copy-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .copy-link-btn:hover,
+  .copy-link-btn:focus-visible {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .copy-link-success {
+    background: var(--color-success-bg, #dcfce7) !important;
+    color: var(--color-success, #166534) !important;
+    border-color: var(--color-success, #166534) !important;
+  }
+
+  .copy-link-icon {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 560px) {
+    .calc-content {
+      padding: 1rem;
+    }
+
+    .calc-content .page-title {
+      font-size: 1.5rem;
+    }
+
+    .child-inputs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

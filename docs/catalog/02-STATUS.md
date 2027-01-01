@@ -28,7 +28,7 @@
 
 ## Huidige status per calculator
 
-De Atlas-registry bevat **15 actieve calculators**.
+De Atlas-registry bevat **16 actieve calculators**.
 
 | Calculator | Status |
 |-----------|--------|
@@ -46,6 +46,7 @@ De Atlas-registry bevat **15 actieve calculators**.
 | Toeslagen Calculator | `live` |
 | Zorgtoeslag 2027 Berekenen | `live` |
 | Huurtoeslag 2027 Berekenen | `live` |
+| Kindgebonden Budget 2027 Berekenen | `live` |
 | Auto Importkosten Berekenen | `live` |
 
 ## Statusovergangen
