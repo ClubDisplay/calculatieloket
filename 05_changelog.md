@@ -4,8 +4,12 @@
 
 **Type:** Feature / Atlas / Kindgebonden budget
 **Wijziging:** Nieuwe calculator Kindgebonden budget 2027 berekenen, Atlas-native via de Rule Resolver
-**Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-**Branch:** `feature/kindgebonden-budget-2027-atlas`
+**Status:** ✅ Gemerged via PR #101 en één keer gedeployed naar productie
+**PR:** https://github.com/ClubDisplay/calculatieloket/pull/101
+**Merge commit:** `959cb23c4947b164134b046d62a0ca1be34ba604`
+**Deployment:** https://570b4461.calculatieloket.pages.dev
+**Deployment-ID:** `570b4461-cf6a-4ecf-b61f-3b670b762344`
+**Branch:** `feature/kindgebonden-budget-2027-atlas` (verwijderd na merge)
 **Oorzaak:** Uitbreiding van het toeslagencluster met een aparte, jaar-gebonden calculator voor het kindgebonden budget 2027.
 **Wijziging:**
 - Nieuw Knowledge Object `nl.allowance.childbudget.2027` (`docs/v2/knowledge/objects/nl.allowance.childbudget.2027.yml`) met de officiële 2027-parameters: basisbedrag € 2.716 per kind, verhoging 12-15 € 743, verhoging 16-17 € 990, alleenstaandeouderkop € 3.505, drempelinkomens € 30.910 / € 40.560, afbouwpercentage 8,05% en vermogensgrenzen € 119.122 / € 158.748.
@@ -15,8 +19,9 @@
 **Rekenmethode:** Jaarbedrag = (kinderen × € 2.716) + (kinderen 12-15 × € 743) + (kinderen 16-17 × € 990) + (€ 3.505 alleenstaandeouderkop indien geen toeslagpartner, naar rato van de maanden met een in aanmerking komend kind). Vermindering = 8,05% × max(0, toetsingsinkomen − drempelinkomen), per kalendermaand toegepast (1/12 per maand) en per maand op nul begrensd zodat maanden zonder aanspraak niet worden verrekend. Jaarbedrag rekenkundig afgerond op hele euro's; doelmatigheidsgrens € 24 per jaar. Leeftijdsovergangen (geboorte vanaf de volgende kalendermaand, 12e en 16e verjaardag vanaf de volgende maand, 18e verjaardag: verjaardagsmaand is de laatste maand) worden per kind en per maand toegepast.
 **Afbouwpercentage:** 8,05% voor 2027 is wettelijk vastgelegd in Staatsblad 2024, 433 (art. I, onderdeel B, onder 3). Het tweede knikpunt is uitgesteld naar 2028 (Kamerstuk 37060, nr. 1); in 2027 geldt één afbouwpercentage zonder tweede inkomensgrens.
 **Officiële bronnen:** Staatscourant 2026, 43045 (bedragen), Staatsblad 2024, 433 (afbouwpercentage), Kamerstuk 37060-1 (uitstel tweede knikpunt), Handboek Dienst Toeslagen, Belastingdienst, Rijksoverheid.
-**Validatie:** `npm run build` geslaagd met 45 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 503/503 tests in 24 bestanden; `npm run atlas:check` volledig geslaagd met 31 Knowledge Objects, 13 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures (waaronder leeftijdsovergangen, inkomensafbouw, vermogensgrenzen en doelmatigheidsgrens). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten.
-**Scope:** Geen wijzigingen aan bestaande 2026/2027-uitkomsten. Eén nieuwe canonieke sitemap-URL (43 totaal); demo en 404 blijven uitgesloten.
+**Validatie:** `npm run build` geslaagd met 45 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 503/503 tests in 24 bestanden; `npm run atlas:check` volledig geslaagd met 31 Knowledge Objects, 13 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures (waaronder leeftijdsovergangen, inkomensafbouw per maand, vermogensgrenzen en doelmatigheidsgrens). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten.
+**Productiecontrole:** Alle 43 live sitemap-URL's geven `200`. De nieuwe pagina `/kindgebonden-budget-berekenen-2027/` is live met correcte canonical en werkende calculator. Financiële kernscenario's op productie gevalideerd: Test A € 978, Test B € 1.129 en Test C € 2.837 per jaar. Alle 16 calculators bereikbaar.
+**Scope:** Geen wijzigingen aan bestaande 2026/2027-uitkomsten. Eén nieuwe canonieke sitemap-URL (43 totaal); demo en 404 blijven uitgesloten. Eén productie-deploy uitgevoerd.
 
 ---
 

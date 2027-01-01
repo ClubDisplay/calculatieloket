@@ -84,8 +84,12 @@
 
 - **Type:** Feature / Atlas / Kindgebonden budget
 - **Wijziging:** Nieuwe calculator Kindgebonden budget 2027 berekenen, Atlas-native via de Rule Resolver
-- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-- **Branch:** `feature/kindgebonden-budget-2027-atlas`
+- **Status:** ✅ Gemerged via PR #101 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/101
+- **Merge commit:** `959cb23c4947b164134b046d62a0ca1be34ba604`
+- **Deployment:** https://570b4461.calculatieloket.pages.dev
+- **Deployment-ID:** `570b4461-cf6a-4ecf-b61f-3b670b762344`
+- **Branch:** `feature/kindgebonden-budget-2027-atlas` (verwijderd na merge)
 - **Wijziging:**
   - Nieuw Knowledge Object `nl.allowance.childbudget.2027` (basisbedrag € 2.716, verhoging 12-15 € 743, verhoging 16-17 € 990, alleenstaandeouderkop € 3.505, drempelinkomens € 30.910 / € 40.560, afbouwpercentage 8,05%, vermogensgrenzen € 119.122 / € 158.748).
   - Nieuwe formuleberekening `calculateChildBudget2027()` in `src/lib/calculators/child-budget.ts`.
@@ -94,7 +98,8 @@
 - **Rekenmethode:** Jaarbedrag = (kinderen × basisbedrag) + (leeftijdsverhogingen) + (alleenstaandeouderkop naar rato van de maanden met een in aanmerking komend kind). Vermindering = 8,05% × max(0, toetsingsinkomen − drempelinkomen), per kalendermaand toegepast (1/12 per maand) en per maand op nul begrensd. Rekenkundige afronding en doelmatigheidsgrens € 24 per jaar. Leeftijdsovergangen per kind en per maand (geboorte vanaf volgende maand, 12e/16e verjaardag vanaf volgende maand, 18e verjaardag: verjaardagsmaand is de laatste maand).
 - **Afbouwpercentage:** 8,05% wettelijk vastgelegd in Staatsblad 2024, 433. Tweede knikpunt uitgesteld naar 2028 (Kamerstuk 37060-1); geen tweede inkomensgrens in 2027.
 - **Validatie:** `npm run build` 45 pagina's; `audit:content` ✅; 503/503 tests in 24 bestanden; `atlas:check` volledig groen met 31 Knowledge Objects, 13 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten.
-- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (43 totaal).
+- **Productiecontrole:** Alle 43 live sitemap-URL's geven `200`. De nieuwe pagina is live met correcte canonical en werkende calculator; financiële kernscenario's (Test A € 978, B € 1.129, C € 2.837 per jaar) op productie gevalideerd. Alle 16 calculators bereikbaar.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (43 totaal). Eén productie-deploy uitgevoerd.
 
 ---
 

@@ -20,7 +20,7 @@
 | Knowledge Objects | 31 | 2027-01-01 | `docs/v2/knowledge/objects/` |
 | Laatste bekende tests | 503/503 passed | 2027-01-01 | 24 testbestanden |
 | Laatste bekende build | Groen; 45 pagina's | 2027-01-01 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Lokaal | 2027-01-01 | Kindgebonden budget 2027 Atlas-native; wacht op beoordeling voor deploy |
+| Huidige wijziging | Live | 2027-01-01 | PR #101; Kindgebonden budget 2027 Atlas-native gedeployed (`570b4461`) |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 
