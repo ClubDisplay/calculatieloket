@@ -10,15 +10,15 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #100 — Huurtoeslag 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Huurtoeslag 2027 calculator afgerond, gemerged en gevalideerd op productie |
-| **Calculators** | 15 actief in de Atlas-registry |
+| **Huidige sprint** | Kindgebonden budget 2027 calculator (Atlas-native) lokaal gebouwd; wacht op beoordeling |
+| **Calculators** | 16 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
-| **Knowledge Objects** | 30 |
-| **Astro-routes** | 44: 42 canonieke sitemap-URL's plus demo en 404 |
-| **Sitemap** | 42 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 463/463 tests geslaagd (23 testbestanden) |
-| **Atlas status** | ✅ Groen; 30 Knowledge Objects, 12 definities, 463 tests, 44 pagina's |
+| **Knowledge Objects** | 31 |
+| **Astro-routes** | 45: 43 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 43 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 503/503 tests geslaagd (24 testbestanden) |
+| **Atlas status** | ✅ Groen; 31 Knowledge Objects, 13 definities, 503 tests, 45 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
 | **Publicatie** | PR #100 gemerged (`1964013f`); één Cloudflare-deploy geslaagd (`5a61362c-f692-44c0-92ca-13360f47af1e`) |
 
