@@ -1,0 +1,546 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import FinancialJourney from "../components/calculator/FinancialJourney.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculateSpecialRemuneration2027 } from "../lib/calculators/special-remuneration";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "Vakantiegeld 2027 berekenen – bruto en netto | Calculatieloket";
+const description =
+  "Bereken je bruto vakantiegeld en een netto-indicatie voor 2027. Gebaseerd op de officiële witte tabel bijzondere beloningen 2027 van de Belastingdienst.";
+
+const defaultGrossMonthlySalary = 3000;
+const defaultAccrualMonths = 12;
+const defaultPercentage = 8;
+const defaultApplyLhk = true;
+
+const initialResult = calculateSpecialRemuneration2027({
+  grossMonthlySalary: defaultGrossMonthlySalary,
+  accrualMonths: defaultAccrualMonths,
+  vacationPayPercentage: defaultPercentage,
+  applyLoonheffingskorting: defaultApplyLhk,
+});
+
+const initialRecommendations = getRecommendations({
+  calculator: "vakantiegeld-2027",
+  values: { grossMonthly: defaultGrossMonthlySalary },
+  result: initialResult,
+});
+
+const lastUpdated = "1 januari 2027";
+
+const useCases = [
+  {
+    id: "bruto-netto-2027",
+    title: "Bruto netto 2027",
+    description: "Bereken een indicatie van je nettoloon in 2027.",
+    href: "/bruto-netto-2027/",
+    accent: "#2563eb",
+  },
+  {
+    id: "salaris",
+    title: "Salaris calculator",
+    description: "Vergelijk bruto bedragen en zie het netto effect.",
+    href: "/salaris-calculator/",
+    accent: "#3b82f6",
+  },
+  {
+    id: "loonheffing",
+    title: "Loonheffing berekenen",
+    description: "Bekijk hoe loonheffing wordt berekend.",
+    href: "/loonheffing-berekenen-2026/",
+    accent: "#7c3aed",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Witte tabel bijzondere beloningen 2027",
+    description: "Officiële tabel voor de loonheffing over bijzondere beloningen.",
+    href: "https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_bb_nl_std_20270101.pdf",
+  },
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Loonheffingen 2027",
+    description: "Tarieven en percentages voor de loonheffingen in 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/tarieven-bedragen-percentages-loonheffingen-2027",
+  },
+  {
+    label: "Officiële bron",
+    title: "Rijksoverheid — Vakantiegeld",
+    description: "Uitleg over de hoogte van het vakantiegeld.",
+    href: "https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
+  },
+];
+
+const faq = [
+  {
+    question: "Hoe wordt vakantiegeld belast?",
+    answer: "Vakantiegeld is een bijzondere beloning. De loonheffing wordt berekend met het bijzonder tarief uit de witte tabel, op basis van je jaarloon bijzondere beloningen. Bij de definitieve aangifte inkomstenbelasting wordt dit verrekend.",
+  },
+  {
+    question: "Waarom kan het tarief met loonheffingskorting hoger zijn?",
+    answer: "Het verrekeningspercentage loonheffingskorting kan positief zijn. Dat gebeurt als de loonheffingskorting al volledig is verrekend in je reguliere loon; de bijzondere beloning wordt dan tegen een hoger tarief belast om dit te corrigeren.",
+  },
+  {
+    question: "Wat is het jaarloon bijzondere beloningen?",
+    answer: "Dat is het loon dat je op jaarbasis zou verdienen, inclusief regulier vakantiegeld maar exclusief de bijzondere beloning zelf. Je vindt dit op je loonstrook. Dit fiscale jaarloon wordt doorgaans gebaseerd op het fiscale loon uit het voorafgaande kalenderjaar. Ben je nieuw in dienst of werkte je maar een deel van het vorige jaar, dan wordt het geschat op basis van je verwachte jaarloon. Het kan daardoor afwijken van je huidige brutojaarsalaris. Vul je het niet in, dan schat de calculator het op basis van je maandsalaris en je vakantiegeldpercentage.",
+  },
+  {
+    question: "Geldt dit ook voor de AOW-leeftijd of een bonus?",
+    answer: "Deze calculator gaat uit van werknemers jonger dan de AOW-leeftijd. Voor AOW-gerechtigden en voor bijzondere situaties (bijvoorbeeld meerdere werkgevers of afwijkende pensioenpremies) wijkt de berekening af. Raadpleeg dan de officiële tabel of je werkgever.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Inkomen", "item": "https://calculatieloket.nl/categorie/inkomen/" },
+    { "@type": "ListItem", "position": 3, "name": "Vakantiegeld 2027", "item": "https://calculatieloket.nl/vakantiegeld-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="Vakantiegeld 2027 berekenen"
+    description="Stappen om een indicatie van je bruto en netto vakantiegeld in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Vul je bruto maandsalaris in", text: "Voer je bruto maandsalaris exclusief vakantiegeld in." },
+      { name: "Geef de opbouwperiode aan", text: "Geef aan over hoeveel maanden je vakantiegeld opbouwt." },
+      { name: "Controleer het percentage", text: "Het standaardpercentage is 8%. Pas dit aan als jouw cao afwijkt." },
+      { name: "Geef eventueel het jaarloon bijzondere beloningen op", text: "Vul het jaarloon van je loonstrook in voor een nauwkeuriger tarief." },
+      { name: "Bekijk de indicatie", text: "De calculator toont bruto vakantiegeld, loonheffing en een netto-indicatie." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Inkomen", href: "/categorie/inkomen/" },
+    { label: "Vakantiegeld 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële witte tabel bijzondere beloningen 2027 voor werknemers jonger dan de AOW-leeftijd."
+    href="/vakantiegeld-calculator/"
+    linkLabel="Naar 2026"
+    assumptions="De loonheffing over vakantiegeld is een voorlopige inhouding. Bij je aangifte inkomstenbelasting wordt het definitief verrekend."
+  />
+
+  <CalculatorShell title="Vakantiegeld 2027 berekenen" subtitle="Bereken een indicatie van je bruto vakantiegeld en de geschatte loonheffing over 2027.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">De calculator gaat uit van een reguliere werknemer onder de AOW-leeftijd. Overwerk, afwijkende pensioeninhoudingen, meerdere werkgevers en maandelijkse uitbetaling van vakantiegeld worden niet ondersteund.</p>
+
+      <div class="form-group">
+        <label>Hoe wil je rekenen?</label>
+        <div class="radio-group" id="calcMode" role="group" aria-label="Rekenmethode">
+          <button type="button" data-type="salary" class="active" aria-pressed="true">Vanuit maandsalaris</button>
+          <button type="button" data-type="direct" aria-pressed="false">Vanuit bruto bedrag</button>
+        </div>
+      </div>
+
+      <div id="salaryFields">
+      <div class="form-group">
+        <label for="grossMonthlySalary">Bruto maandsalaris <span class="hint">(exclusief vakantiegeld)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="grossMonthlySalary" value={defaultGrossMonthlySalary} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="accrualMonths">Opbouwperiode (maanden)</label>
+        <input type="number" id="accrualMonths" value={defaultAccrualMonths} min="1" max="12" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="vacationPayPercentage">Vakantiegeldpercentage</label>
+        <div class="input-suffix">
+          <input type="number" id="vacationPayPercentage" value={defaultPercentage} min="0" max="100" step="0.1" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+      </div>
+
+      <div id="directFields" style="display:none;">
+        <div class="form-group">
+          <label for="directGrossAmount">Bruto vakantiegeldbedrag</label>
+          <div class="input-prefix">
+            <span class="prefix">&euro;</span>
+            <input type="number" id="directGrossAmount" value="" min="0" step="1" placeholder="Bijv. 2880" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Loonheffingskorting toepassen</label>
+        <div class="radio-group" id="applyLoonheffingskorting" role="group" aria-label="Loonheffingskorting">
+          <button type="button" data-type="yes" class={defaultApplyLhk ? "active" : ""} aria-pressed={defaultApplyLhk ? "true" : "false"}>Ja</button>
+          <button type="button" data-type="no" class={!defaultApplyLhk ? "active" : ""} aria-pressed={!defaultApplyLhk ? "true" : "false"}>Nee</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="annualWage">Jaarloon bijzondere beloningen <span class="hint">(van de loonstrook, optioneel)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="annualWage" value="" min="0" step="100" placeholder="Laat leeg om te schatten" />
+        </div>
+      </div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Vul een geldig bruto maandsalaris, een opbouwperiode van 1 tot 12 maanden en een percentage tussen 0 en 100 in.</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Vakantiegeld indicatie"
+      heroLabel="Netto vakantiegeld indicatie"
+      heroValue={initialResult.assessable ? formatEuro(initialResult.netVacationPay, 2) : "—"}
+      heroSubtext="Geschatte netto uitbetaling (2027)"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Witte tabel bijzondere beloningen</span>
+      </div>
+
+      <div class="result-row"><span class="label">Bruto vakantiegeld</span><span class="value" id="detailGross">{formatEuro(initialResult.grossVacationPay, 2)}</span></div>
+      <div class="result-row"><span class="label">Toegepast tarief</span><span class="value" id="detailRate">{(initialResult.appliedRate * 100).toLocaleString("nl-NL", { maximumFractionDigits: 2 })}%</span></div>
+      <div class="result-row"><span class="label">Geschatte loonheffing (−)</span><span class="value" id="detailTax">− {formatEuro(initialResult.estimatedLoonheffing, 2)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row result-row-total"><span class="label">Netto vakantiegeld indicatie</span><span class="value" id="detailNet">{formatEuro(initialResult.netVacationPay, 2)}</span></div>
+
+      <p class="result-note" id="detailNote">{
+        initialResult.annualWageEstimated
+          ? "Het jaarloon bijzondere beloningen is geschat (aanname). Dit fiscale jaarloon is doorgaans gebaseerd op het loon uit het voorafgaande kalenderjaar; bij nieuwe werknemers of een gedeeltelijk dienstjaar wordt het geschat en kan het afwijken. Vul voor een nauwkeuriger tarief het jaarloon van je loonstrook in."
+          : "Berekend met het opgegeven jaarloon bijzondere beloningen."
+      }</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Standaard tarief</span><span class="value">{(initialResult.standardRate * 100).toLocaleString("nl-NL", { maximumFractionDigits: 2 })}%</span></div>
+        <div class="result-row"><span class="label">Verrekeningspercentage LHK</span><span class="value">{(initialResult.settlementRate * 100).toLocaleString("nl-NL", { maximumFractionDigits: 2, signDisplay: "always" })}%</span></div>
+        <div class="result-row"><span class="label">Jaarloon bijzondere beloningen</span><span class="value" id="detailAnnualWage">{formatEuro(initialResult.usedAnnualWage, 0)}</span></div>
+      </div>
+
+      <FinancialJourney recommendations={initialRecommendations} />
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+
+      <button class="copy-link-btn" id="copyLinkBtn" type="button" slot="actions" data-analytics="copy-link" data-analytics-category="calculator-page" data-analytics-action="click" data-analytics-label="copy-link" title="De link bevat de ingevulde bedragen" aria-label="Deel deze berekening inclusief de ingevulde bedragen">
+        <span class="copy-link-icon" aria-hidden="true">🔗</span>
+        <span class="copy-link-text">Deel deze berekening</span>
+      </button>
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/categorie/inkomen/" categoryLabel="Inkomen"
+      slot="footer"
+      disclaimer="Deze berekening is een indicatie van de loonheffing op basis van de witte tabel bijzondere beloningen 2027. Je werkgever past de definitieve loonheffing toe; bij je aangifte inkomstenbelasting wordt dit verrekend. Aan deze indicatie kunnen geen rechten worden ontleend."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">Vakantiegeld 2027 berekenen</h1>
+    <KennisbankLink href="/kennisbank/vakantiegeld-uitleg/" label="Vakantiegeld: complete uitleg" description="Lees hoe vakantiegeld wordt opgebouwd en belast." />
+
+    <p>Bereken een indicatie van je vakantiegeld voor 2027. De calculator rekent het bruto vakantiegeld uit (standaard 8% van je salaris over de opbouwperiode) en schat de loonheffing op basis van de officiële witte tabel bijzondere beloningen 2027.</p>
+    <p>Bekijk ook je <a href="/bruto-netto-2027/">nettoloon in 2027</a> of <a href="/salaris-calculator/">vergelijk bruto en netto</a>.</p>
+
+    <h2>Hoe wordt vakantiegeld belast?</h2>
+    <p>Vakantiegeld is een <strong>bijzondere beloning</strong>. De loonheffing wordt berekend met het bijzonder tarief uit de witte tabel, op basis van het <strong>jaarloon bijzondere beloningen</strong>. Dat is je loon op jaarbasis inclusief regulier vakantiegeld, exclusief de bijzondere beloning zelf.</p>
+    <p>Pas je de loonheffingskorting toe, dan wordt het <strong>verrekeningspercentage loonheffingskorting</strong> bij het standaard tarief opgeteld. Dat percentage is negatief bij lage inkomens (de korting verlaagt het tarief) en positief in het afbouwtraject (de korting wordt gecorrigeerd).</p>
+
+    <h2>Verschil tussen bruto en netto</h2>
+    <p>Het <strong>bruto vakantiegeld</strong> is het opgebouwde bedrag vóór inhoudingen. De <strong>geschatte loonheffing</strong> is de voorlopige inhouding. De <strong>netto-indicatie</strong> is bruto minus de geschatte loonheffing. Bij je definitieve aangifte inkomstenbelasting wordt het precieze bedrag verrekend.</p>
+
+    <h2>Verschillen en uitzonderingen</h2>
+    <ul class="calc-list">
+      <li>Het wettelijk minimum is 8% vakantiegeld, maar je cao kan een hoger percentage afspreken.</li>
+      <li>Overuren tellen soms mee voor de vakantiegeldberekening, afhankelijk van je cao.</li>
+      <li>Werk je niet het hele jaar, dan bouw je vakantiegeld op over de gewerkte maanden.</li>
+      <li>Deze calculator gaat uit van werknemers onder de AOW-leeftijd; voor AOW-gerechtigden gelden andere tarieven.</li>
+    </ul>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je verdient <strong>{formatEuro(defaultGrossMonthlySalary, 0)}</strong> bruto per maand, bouwt <strong>{defaultAccrualMonths} maanden</strong> vakantiegeld op tegen <strong>{defaultPercentage}%</strong> en past de loonheffingskorting toe. De calculator toont dan <strong>{formatEuro(initialResult.grossVacationPay, 2)} bruto</strong> en een netto-indicatie van <strong>{formatEuro(initialResult.netVacationPay, 2)}</strong>.</p>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Bereken een indicatie van je nettoloon.", accent: "#2563eb" },
+      { href: "/salaris-calculator/", title: "Salaris calculator", description: "Vergelijk bruto en netto.", accent: "#3b82f6" },
+      { href: "/loonheffing-berekenen-2026/", title: "Loonheffing berekenen", description: "Bekijk hoe loonheffing werkt.", accent: "#7c3aed" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculateSpecialRemuneration2027 } from "../lib/calculators/special-remuneration";
+  import { formatEuro } from "../lib/format/currency";
+  import { getRecommendations } from "../lib/recommendations/engine";
+  import { updateFinancialJourney } from "../lib/recommendations/client";
+
+  const grossInput = document.getElementById("grossMonthlySalary") as HTMLInputElement;
+  const accrualInput = document.getElementById("accrualMonths") as HTMLInputElement;
+  const percentageInput = document.getElementById("vacationPayPercentage") as HTMLInputElement;
+  const directGrossInput = document.getElementById("directGrossAmount") as HTMLInputElement;
+  const salaryFields = document.getElementById("salaryFields") as HTMLDivElement;
+  const directFields = document.getElementById("directFields") as HTMLDivElement;
+  const annualWageInput = document.getElementById("annualWage") as HTMLInputElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+  const copyLinkBtn = document.getElementById("copyLinkBtn") as HTMLButtonElement;
+  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+
+  const detailGross = document.getElementById("detailGross")!;
+  const detailRate = document.getElementById("detailRate")!;
+  const detailTax = document.getElementById("detailTax")!;
+  const detailNet = document.getElementById("detailNet")!;
+  const detailAnnualWage = document.getElementById("detailAnnualWage")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let applyLhk = true;
+  let calcMode: "salary" | "direct" = "salary";
+
+  const pct = (n: number) => (n * 100).toLocaleString("nl-NL", { maximumFractionDigits: 2 });
+
+  function calculate() {
+    const gross = parseFloat(grossInput.value) || 0;
+    const accrual = parseFloat(accrualInput.value) || 0;
+    const percentage = parseFloat(percentageInput.value);
+    const directGrossRaw = directGrossInput.value.trim();
+    const directGross = directGrossRaw === "" ? undefined : parseFloat(directGrossRaw);
+    const annualWageRaw = annualWageInput.value.trim();
+    const annualWage = annualWageRaw === "" ? undefined : parseFloat(annualWageRaw);
+
+    const result = calculateSpecialRemuneration2027({
+      grossMonthlySalary: calcMode === "salary" ? gross : undefined,
+      accrualMonths: accrual,
+      vacationPayPercentage: Number.isFinite(percentage) ? percentage : undefined,
+      directGrossAmount: calcMode === "direct" && Number.isFinite(directGross) ? directGross : undefined,
+      annualWage,
+      applyLoonheffingskorting: applyLhk,
+    });
+
+    errorBox.style.display = result.assessable ? "none" : "block";
+
+    if (!result.assessable) {
+      hero.textContent = "—";
+      detailGross.textContent = "—";
+      detailRate.textContent = "—";
+      detailTax.textContent = "—";
+      detailNet.textContent = "—";
+      detailAnnualWage.textContent = "—";
+      detailNote.textContent = result.error ?? "Deze situatie kan niet worden beoordeeld.";
+      return;
+    }
+
+    hero.textContent = formatEuro(result.netVacationPay, 2);
+    detailGross.textContent = formatEuro(result.grossVacationPay, 2);
+    detailRate.textContent = pct(result.appliedRate) + "%";
+    detailTax.textContent = "− " + formatEuro(result.estimatedLoonheffing, 2);
+    detailNet.textContent = formatEuro(result.netVacationPay, 2);
+    detailAnnualWage.textContent = formatEuro(result.usedAnnualWage, 0);
+    detailNote.textContent = result.annualWageEstimated
+      ? "Het jaarloon bijzondere beloningen is geschat (aanname). Dit fiscale jaarloon is doorgaans gebaseerd op het loon uit het voorafgaande kalenderjaar; bij nieuwe werknemers of een gedeeltelijk dienstjaar wordt het geschat en kan het afwijken. Vul voor een nauwkeuriger tarief het jaarloon van je loonstrook in."
+      : "Berekend met het opgegeven jaarloon bijzondere beloningen.";
+
+    if (financialJourney) {
+      const recs = getRecommendations({
+        calculator: "vakantiegeld-2027",
+        values: { grossMonthly: gross },
+        result,
+      });
+      updateFinancialJourney(financialJourney, recs);
+    }
+  }
+
+  function initRadios() {
+    document.getElementById("applyLoonheffingskorting")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#applyLoonheffingskorting button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      applyLhk = btn.dataset.type === "yes";
+      calculate();
+    });
+
+    document.getElementById("calcMode")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#calcMode button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      calcMode = btn.dataset.type as "salary" | "direct";
+      salaryFields.style.display = calcMode === "salary" ? "block" : "none";
+      directFields.style.display = calcMode === "direct" ? "block" : "none";
+      calculate();
+    });
+  }
+
+  function initCopyLink() {
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const textEl = copyLinkBtn.querySelector(".copy-link-text") as HTMLElement;
+        textEl.textContent = "Link gekopieerd";
+        copyLinkBtn.classList.add("copy-link-success");
+        setTimeout(() => {
+          textEl.textContent = "Deel deze berekening";
+          copyLinkBtn.classList.remove("copy-link-success");
+        }, 2000);
+      } catch (err) {
+        console.error("Kon link niet kopiëren", err);
+      }
+    });
+  }
+
+  calculate();
+  initRadios();
+  initCopyLink();
+
+  grossInput.addEventListener("input", calculate);
+  accrualInput.addEventListener("input", calculate);
+  percentageInput.addEventListener("input", calculate);
+  directGrossInput.addEventListener("input", calculate);
+  annualWageInput.addEventListener("input", calculate);
+  grossInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      calculate();
+      grossInput.blur();
+    }
+  });
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a { text-decoration: underline; }
+  .calc-content a:hover { text-decoration: none; }
+  .calc-content ul { margin-left: 1.25rem; margin-bottom: 1rem; }
+  .calc-content li { font-size: 1rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  .calc-error { color: #b91c1c; font-size: 0.9rem; margin-top: 0.25rem; }
+
+  .result-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .meta-badge {
+    display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted);
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 0.2rem 0.5rem;
+  }
+
+  .result-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .result-row .label { color: var(--color-text-muted); }
+  .result-row .value { font-weight: 600; color: var(--color-text); }
+  .result-row-total .label { font-weight: 700; color: var(--color-text); }
+  .result-row-total .value { font-weight: 800; color: var(--color-primary); }
+  .result-divider { height: 1px; background: var(--color-border); margin: 0.35rem 0; }
+
+  .result-note {
+    font-size: 0.82rem; color: var(--color-text-muted); background: #fff8e1;
+    border: 1px solid #f9a825; border-radius: var(--radius); padding: 0.5rem 0.75rem; margin: 0.5rem 0; line-height: 1.5;
+  }
+
+  .result-assumptions { margin-top: 0.75rem; padding: 0.75rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .result-assumptions-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  .copy-link-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600;
+    color: var(--color-primary); background: var(--color-surface); border: 1.5px solid var(--color-primary);
+    border-radius: 999px; padding: 0.45rem 0.85rem; cursor: pointer;
+  }
+  .copy-link-btn:hover, .copy-link-btn:focus-visible { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+  .copy-link-success { background: var(--color-success-bg, #dcfce7) !important; color: var(--color-success, #166534) !important; border-color: var(--color-success, #166534) !important; }
+  .copy-link-icon { font-size: 0.95rem; }
+
+  @media (max-width: 560px) {
+    .calc-content { padding: 1rem; }
+    .calc-content .page-title { font-size: 1.5rem; }
+  }
+</style>

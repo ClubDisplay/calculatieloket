@@ -2,6 +2,26 @@
 
 ## 2027-01-01
 
+**Type:** Feature / Atlas / Vakantiegeld
+**Wijziging:** Nieuwe calculator Vakantiegeld 2027 berekenen, Atlas-native via de Rule Resolver
+**Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
+**Branch:** `feature/vakantiegeld-2027-atlas`
+**Oorzaak:** Uitbreiding van het inkomencluster met een aparte, jaar-gebonden calculator voor bruto en netto vakantiegeld 2027.
+**Wijziging:**
+- Nieuw Knowledge Object `nl.payroll.special-remuneration.2027` (`docs/v2/knowledge/objects/nl.payroll.special-remuneration.2027.yml`) met de officiële witte tabel bijzondere beloningen 2027 (Nederland, Standaard, jonger dan AOW): standaard tarief 35,84% / 38,02% / 49,50% en het verrekeningspercentage loonheffingskorting.
+- Nieuwe formuleberekening `calculateSpecialRemuneration2027()` in `src/lib/calculators/special-remuneration.ts` (parameters via `resolveRule()`, geen hardcoded tabel).
+- Nieuwe pagina `/vakantiegeld-berekenen-2027/` (`src/pages/vakantiegeld-berekenen-2027.astro`) met invoer voor bruto maandsalaris, opbouwperiode, percentage, loonheffingskorting en jaarloon bijzondere beloningen.
+- Calculator Registry, Recommendation Engine en Calculator Definition (`docs/v2/definitions/vakantiegeld-berekenen-2027.yml`) uitgebreid.
+- Mobiele overflow in het gedeelde `CalculatorShell`-component hersteld (gridtrack `minmax(0, 1fr)`).
+**Rekenmethode:** Bruto vakantiegeld = maandsalaris × opbouwperiode × percentage. Loonheffing = bruto × tarief, waarbij het tarief (zonder LHK) het standaard tarief is en (met LHK) het standaard tarief plus het verrekeningspercentage. Het jaarloon bijzondere beloningen bepaalt het tarief; indien niet opgegeven wordt geschat als maandsalaris × 12 × 108% (duidelijk als aanname gepresenteerd).
+**Officiële bronnen:** Witte tabel bijzondere beloningen 2027 (pdf), Belastingdienst Loonheffingen 2027, Rijksoverheid Vakantiegeld.
+**Validatie:** `npm run build` geslaagd met 46 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 524/524 tests in 25 bestanden; `npm run atlas:check` volledig geslaagd met 32 Knowledge Objects, 14 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures (bruto-opbouw, tabelgrenzen, LHK aan/uit, negatieve/positieve verrekeningspercentages). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten.
+**Scope:** Geen wijzigingen aan bestaande 2026/2027-uitkomsten. Eén nieuwe canonieke sitemap-URL (44 totaal); demo en 404 blijven uitgesloten.
+
+---
+
+## 2027-01-01
+
 **Type:** Feature / Atlas / Kindgebonden budget
 **Wijziging:** Nieuwe calculator Kindgebonden budget 2027 berekenen, Atlas-native via de Rule Resolver
 **Status:** ✅ Gemerged via PR #101 en één keer gedeployed naar productie

@@ -7,7 +7,8 @@
 
 ## Inhoudsopgave
 
-1. [2027-01-01 — Kindgebonden budget 2027 Atlas-native](#2027-01-01--kindgebonden-budget-2027-atlas-native)
+1. [2027-01-01 — Vakantiegeld 2027 Atlas-native](#2027-01-01--vakantiegeld-2027-atlas-native)
+2. [2027-01-01 — Kindgebonden budget 2027 Atlas-native](#2027-01-01--kindgebonden-budget-2027-atlas-native)
 2. [2026-12-31 — Huurtoeslag 2027 Atlas-native](#2026-12-31--huurtoeslag-2027-atlas-native)
 2. [2026-12-31 — Zorgtoeslag 2027 Atlas-native](#2026-12-31--zorgtoeslag-2027-atlas-native)
 2. [2026-12-31 — Atlas Year Validity and Country Integrity](#2026-12-31--atlas-year-validity-and-country-integrity)
@@ -77,6 +78,24 @@
 50. [2026-06-30](#2026-06-30)
 51. [2026-06-30](#2026-06-30)
 52. [2026-06-30](#2026-06-30)
+
+---
+
+## 2027-01-01 — Vakantiegeld 2027 Atlas-native
+
+- **Type:** Feature / Atlas / Vakantiegeld
+- **Wijziging:** Nieuwe calculator Vakantiegeld 2027 berekenen, Atlas-native via de Rule Resolver
+- **Status:** ⏳ Lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
+- **Branch:** `feature/vakantiegeld-2027-atlas`
+- **Wijziging:**
+  - Nieuw Knowledge Object `nl.payroll.special-remuneration.2027` met de officiële witte tabel bijzondere beloningen 2027 (standaard tarief 35,84% / 38,02% / 49,50% en het verrekeningspercentage loonheffingskorting).
+  - Nieuwe formuleberekening `calculateSpecialRemuneration2027()` in `src/lib/calculators/special-remuneration.ts`.
+  - Nieuwe pagina `/vakantiegeld-berekenen-2027/` met invoer voor salaris, opbouwperiode, percentage, LHK en jaarloon bijzondere beloningen.
+  - Calculator Registry, Recommendation Engine en Calculator Definition uitgebreid.
+  - Mobiele overflow in het gedeelde `CalculatorShell`-component hersteld (`minmax(0, 1fr)`).
+- **Rekenmethode:** Bruto = salaris × periode × percentage. Loonheffing = bruto × (standaard tarief + verrekeningspercentage indien LHK). Jaarloon bijzondere beloningen bepaalt het tarief; bij ontbreken geschat als salaris × 12 × 108%.
+- **Validatie:** `npm run build` 46 pagina's; `audit:content` ✅; 524/524 tests in 25 bestanden; `atlas:check` volledig groen met 32 Knowledge Objects, 14 definities en 17 Rule Resolver-lookups. Onafhankelijke handmatige fixtures. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (44 totaal).
 
 ---
 

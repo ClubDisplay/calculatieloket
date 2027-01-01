@@ -1,0 +1,110 @@
+id: nl.payroll.special-remuneration.2027
+
+type: special_remuneration
+
+country: NL
+
+locale: nl-NL
+
+title:
+  nl-NL: Bijzondere beloningen 2027 — witte tabel
+
+description:
+  nl-NL: Witte tabel bijzondere beloningen 2027 (Nederland, Standaard) voor werknemers jonger dan de AOW-leeftijd.
+
+status: active
+
+effective_from: '2027-01-01'
+
+effective_until: null
+
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: Belastingdienst
+
+sources:
+  - label: Witte tabel bijzondere beloning 2027 (pdf)
+    url: https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_bb_nl_std_20270101.pdf
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+  - label: Belastingdienst — Loonheffingen 2027
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/tarieven-bedragen-percentages-loonheffingen-2027
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+  - label: Rijksoverheid — Vakantiegeld
+    url: https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld
+    authority_level: official
+    domain: rijksoverheid.nl
+    last_verified: '2027-01-01'
+
+relationships:
+  - relation: used_by
+    target: calculator.vakantiegeld-2027
+    description: Gebruikt door de Vakantiegeld 2027 calculator.
+
+used_by:
+  - calculator.vakantiegeld-2027
+
+version: '2027-01-01'
+
+tags:
+  - payroll
+  - special_remuneration
+  - bijzondere_beloning
+  - vakantiegeld
+  - '2027'
+  - netherlands
+  - engine_parameters
+
+notes:
+  nl-NL: >
+    Witte tabel bijzondere beloningen 2027 (Nederland, Standaard), kolom 'Jonger dan
+    de AOW-leeftijd'. De loonheffing over een bijzondere beloning wordt berekend als
+    bijzondere beloning x tarief. Zonder loonheffingskorting geldt het standaardtarief.
+    Met loonheffingskorting telt u het verrekeningspercentage op bij het standaardtarief.
+    Het verrekeningspercentage is negatief bij lage jaarlonen (de loonheffingskorting
+    verlaagt het tarief) en positief in het afbouwtraject van de loonheffingskorting.
+    Het jaarloon bijzondere beloningen is het loon op jaarbasis inclusief regulier
+    vakantiegeld, exclusief de bijzondere beloning zelf. AOW-situaties en de
+    alleenstaandeouderenkorting zijn bewust niet opgenomen.
+
+data:
+  currency: EUR
+  period: year
+  default_vacation_pay_percentage: 8
+  standard_rate:
+    - up_to: 39338
+      rate: 0.3584
+    - up_to: 80820
+      rate: 0.3802
+    - up_to: null
+      rate: 0.495
+  standard_rate_with_lhk:
+    - up_to: 11478
+      rate: 0.0
+    - up_to: 39338
+      rate: 0.3584
+    - up_to: 80820
+      rate: 0.3802
+    - up_to: null
+      rate: 0.495
+  settlement_rate_loonheffingskorting:
+    - up_to: 11478
+      rate: 0.0
+    - up_to: 13434
+      rate: -0.0827
+    - up_to: 24876
+      rate: -0.303
+    - up_to: 30911
+      rate: -0.0187
+    - up_to: 47785
+      rate: 0.0447
+    - up_to: 80820
+      rate: 0.1285
+    - up_to: 147680
+      rate: 0.0651
+    - up_to: null
+      rate: 0.0
