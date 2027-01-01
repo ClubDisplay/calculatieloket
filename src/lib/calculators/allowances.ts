@@ -546,3 +546,305 @@ export function calculateHealthcareAllowance2027(
     wealthLimit,
   };
 }
+
+// ============================================================================
+// Huurtoeslag 2027 — formula-based (Atlas Rule Resolver)
+// ============================================================================
+
+/** Household size for the 2027 rent allowance calculation. `3` means 3 or more. */
+export type RentAllowanceHouseholdSize = 1 | 2 | 3;
+
+/** Input for the 2027 rent allowance (huurtoeslag) indication. */
+export interface RentAllowance2027Input {
+  /** Kale (net) monthly rent in EUR, excluding service costs. */
+  rent: number;
+  /** Age of the applicant (18 or older). */
+  age: number;
+  /** Number of people in the household (3 = three or more). */
+  householdSize: RentAllowanceHouseholdSize;
+  /** Whether someone in the household is 21 or older (relevant when the applicant is younger than 21). */
+  hasOlderHouseholdMember?: boolean;
+  /** Whether the applicant has a toeslagpartner (affects the wealth limit). */
+  hasToeslagpartner: boolean;
+  /** Annual assessment income (toetsingsinkomen) of the applicant. */
+  income: number;
+  /** Annual assessment income of the toeslagpartner (only when `hasToeslagpartner`). */
+  partnerIncome?: number;
+  /** Annual assessment income of other co-residents (medebewoners). */
+  medebewonerIncome?: number;
+  /** Combined wealth of applicant and toeslagpartner (rendementsgrondslag box 3) on 1 January 2027. */
+  wealth: number;
+  /** Whether there are co-residents (medebewoners) in addition to the partner. */
+  hasMedebewoner?: boolean;
+  /** Wealth of the co-resident with the highest wealth (each medebewoner is checked individually). */
+  medebewonerMaxWealth?: number;
+  /** Individual assessment incomes of co-resident children under 23 (or turning 23 in 2027). */
+  childIncomes?: number[];
+}
+
+/** Detailed result of the 2027 rent allowance calculation. */
+export interface RentAllowance2027Result {
+  assessable: boolean;
+  status: "ok" | "invalid_input" | "under_18";
+  /** Why a valid calculation produced zero, if applicable. */
+  reason?: "wealth_above_limit" | "rent_below_base_rent" | "income_too_high" | "below_minimum";
+  error?: string;
+  year: number;
+  householdSize: number;
+  totalIncome: number;
+  age: number;
+  wealth: number;
+  rekenhuur: number;
+  baseRent: number;
+  qualityDiscountLimit: number;
+  capLimit: number;
+  maxRent: number;
+  maxMonthlyAllowance: number;
+  monthlyAmount: number;
+  annualAmount: number;
+  wealthLimit: number;
+  childExemption: number;
+}
+
+/** Data shape for the 2027 rent allowance Knowledge Object. */
+interface RentAllowance2027Data {
+  allowance_type: string;
+  currency: string;
+  period: string;
+  max_rent: number;
+  youth_max_rent: number;
+  base_rent_single: number;
+  base_rent_multi: number;
+  quality_discount_limit: number;
+  cap_limit_one_or_two: number;
+  cap_limit_three_or_more: number;
+  income_threshold_single: number;
+  income_threshold_multi: number;
+  reduction_rate_single: number;
+  reduction_rate_multi: number;
+  wealth_limit_single: number;
+  wealth_limit_multi: number;
+  rate_100: number;
+  rate_65: number;
+  rate_40: number;
+  minimum_yearly_benefit: number;
+  wealth_limit_medebewoner: number;
+  child_income_exemption: number;
+}
+
+const REQUIRED_RENT_2027_KEYS = [
+  "max_rent",
+  "youth_max_rent",
+  "base_rent_single",
+  "base_rent_multi",
+  "quality_discount_limit",
+  "cap_limit_one_or_two",
+  "cap_limit_three_or_more",
+  "income_threshold_single",
+  "income_threshold_multi",
+  "reduction_rate_single",
+  "reduction_rate_multi",
+  "wealth_limit_single",
+  "wealth_limit_multi",
+  "rate_100",
+  "rate_65",
+  "rate_40",
+  "minimum_yearly_benefit",
+  "wealth_limit_medebewoner",
+  "child_income_exemption",
+] as const;
+
+/**
+ * Load the 2027 rent allowance parameters via the Rule Resolver.
+ * No fallback to 2026 parameters is applied.
+ */
+function loadRentAllowance2027(): RentAllowance2027Data | undefined {
+  const obj = resolveRule({
+    type: "allowance_threshold",
+    country: "NL",
+    locale: "nl-NL",
+    year: 2027,
+    id: "nl.allowance.rent.2027",
+  });
+
+  if (!obj?.data) return undefined;
+  const data = obj.data as RentAllowance2027Data;
+
+  for (const key of REQUIRED_RENT_2027_KEYS) {
+    if (typeof data[key] !== "number" || !Number.isFinite(data[key])) {
+      return undefined;
+    }
+  }
+
+  return data;
+}
+
+function emptyRent2027(
+  status: RentAllowance2027Result["status"],
+  error: string,
+  input: RentAllowance2027Input,
+): RentAllowance2027Result {
+  const income = Number.isFinite(input.income) ? input.income : 0;
+  return {
+    assessable: false,
+    status,
+    error,
+    year: 2027,
+    householdSize: input.householdSize,
+    totalIncome: income,
+    age: input.age,
+    wealth: Number.isFinite(input.wealth) ? input.wealth : 0,
+    rekenhuur: 0,
+    baseRent: 0,
+    qualityDiscountLimit: 0,
+    capLimit: 0,
+    maxRent: 0,
+    maxMonthlyAllowance: 0,
+    monthlyAmount: 0,
+    annualAmount: 0,
+    wealthLimit: 0,
+    childExemption: 0,
+  };
+}
+
+/**
+ * Calculate the 2027 rent allowance (huurtoeslag) using the official formula
+ * loaded from the Knowledge Layer via the Rule Resolver.
+ *
+ * Formula (Wet op de huurtoeslag, simplified since 2026):
+ *   rekenhuur = min(kale huur, maximale huurgrens)
+ *   maximale huurtoeslag =
+ *       100% x max(0, min(rekenhuur, kwaliteitskortingsgrens) - basishuur)
+ *     + 65% x max(0, min(rekenhuur, aftoppingsgrens) - kwaliteitskortingsgrens)
+ *     + 40% x max(0, rekenhuur - aftoppingsgrens)
+ *   huurtoeslag = maximale huurtoeslag
+ *     - afbouw% / 12 x max(0, toetsingsinkomen - minimum-inkomensijkpunt)
+ *
+ * The annual amount is rounded arithmetically (half-up) to whole euros and is
+ * then compared against the yearly minimum payout of € 24. The monthly amount
+ * is the rounded annual amount divided by 12 (rounded half-up).
+ *
+ * Wealth: without a toeslagpartner the limit is € 39.480; with a toeslagpartner
+ * the combined limit is € 78.960. Each additional co-resident (medebewoner) is
+ * checked individually against € 39.480.
+ *
+ * Co-resident children under 23 (or turning 23 in 2027) receive an income
+ * exemption of € 6.380 per child: only their income above that amount counts.
+ */
+export function calculateRentAllowance2027(
+  input: RentAllowance2027Input,
+): RentAllowance2027Result {
+  const params = loadRentAllowance2027();
+  if (!params) {
+    return emptyRent2027("invalid_input", "De huurtoeslagparameters voor 2027 zijn niet beschikbaar.", input);
+  }
+
+  const rent = Number.isFinite(input.rent) ? input.rent : NaN;
+  const age = Number.isFinite(input.age) ? input.age : NaN;
+  const income = Number.isFinite(input.income) ? input.income : NaN;
+  const rawPartnerIncome = input.partnerIncome ?? 0;
+  const partnerIncome = Number.isFinite(rawPartnerIncome) ? rawPartnerIncome : NaN;
+  const rawMedebewonerIncome = input.medebewonerIncome ?? 0;
+  const medebewonerIncome = Number.isFinite(rawMedebewonerIncome) ? rawMedebewonerIncome : NaN;
+  const wealth = Number.isFinite(input.wealth) ? input.wealth : NaN;
+  const rawMedebewonerMaxWealth = input.medebewonerMaxWealth ?? 0;
+  const medebewonerMaxWealth = Number.isFinite(rawMedebewonerMaxWealth) ? rawMedebewonerMaxWealth : NaN;
+  const rawChildIncomes = input.childIncomes ?? [];
+  const childIncomes = Array.isArray(rawChildIncomes) ? rawChildIncomes : [];
+  const householdSize = input.householdSize;
+
+  if (!Number.isFinite(rent) || !Number.isFinite(age) || !Number.isFinite(income) ||
+      !Number.isFinite(partnerIncome) || !Number.isFinite(medebewonerIncome) ||
+      !Number.isFinite(wealth) || !Number.isFinite(medebewonerMaxWealth)) {
+    return emptyRent2027("invalid_input", "Vul geldige getallen in voor huur, inkomen, vermogen en leeftijd.", input);
+  }
+
+  if (rent < 0 || income < 0 || partnerIncome < 0 || medebewonerIncome < 0 ||
+      wealth < 0 || medebewonerMaxWealth < 0) {
+    return emptyRent2027("invalid_input", "Huur, inkomen en vermogen mogen niet negatief zijn.", input);
+  }
+
+  for (const childIncome of childIncomes) {
+    if (!Number.isFinite(childIncome) || childIncome < 0) {
+      return emptyRent2027("invalid_input", "Het inkomen van een kind moet een geldig, positief bedrag zijn.", input);
+    }
+  }
+
+  if (age < 18) {
+    return emptyRent2027("under_18", "Huurtoeslag is voor personen van 18 jaar en ouder. Minderjarigen kunnen geen eigen huurtoeslag aanvragen.", input);
+  }
+
+  if (householdSize !== 1 && householdSize !== 2 && householdSize !== 3) {
+    return emptyRent2027("invalid_input", "Ongeldige huishoudgrootte.", input);
+  }
+
+  // Exemption for co-resident children under 23 (or turning 23 in 2027), applied per child.
+  let childExemption = 0;
+  let childrenContribution = 0;
+  for (const childIncome of childIncomes) {
+    childExemption += Math.min(childIncome, params.child_income_exemption);
+    childrenContribution += Math.max(0, childIncome - params.child_income_exemption);
+  }
+
+  const totalIncome = income + partnerIncome + medebewonerIncome + childrenContribution;
+  const isSingle = householdSize === 1;
+  const isThreeOrMore = householdSize >= 3;
+
+  // The youth rent limit applies when everyone in the household is younger than 21.
+  const everyoneUnder21 = age < 21 && input.hasOlderHouseholdMember !== true;
+  const maxRent = everyoneUnder21 ? params.youth_max_rent : params.max_rent;
+
+  const rekenhuur = Math.min(rent, maxRent);
+  const baseRent = isSingle ? params.base_rent_single : params.base_rent_multi;
+  const qualityDiscountLimit = params.quality_discount_limit;
+  const capLimit = isThreeOrMore ? params.cap_limit_three_or_more : params.cap_limit_one_or_two;
+
+  const partA = Math.max(0, Math.min(rekenhuur, qualityDiscountLimit) - baseRent) * params.rate_100;
+  const partB = Math.max(0, Math.min(rekenhuur, capLimit) - qualityDiscountLimit) * params.rate_65;
+  const partC = Math.max(0, rekenhuur - capLimit) * params.rate_40;
+  const maxMonthlyAllowance = partA + partB + partC;
+
+  const incomeThreshold = isSingle ? params.income_threshold_single : params.income_threshold_multi;
+  const reductionRate = isSingle ? params.reduction_rate_single : params.reduction_rate_multi;
+  const correction = Math.max(0, totalIncome - incomeThreshold) * reductionRate / 12;
+
+  const monthlyRaw = maxMonthlyAllowance - correction;
+  const annualRaw = monthlyRaw * 12;
+  const annualAmount = Math.round(Math.max(0, annualRaw));
+
+  const wealthLimit = input.hasToeslagpartner ? params.wealth_limit_multi : params.wealth_limit_single;
+
+  let reason: RentAllowance2027Result["reason"];
+  if (wealth > wealthLimit || (input.hasMedebewoner === true && medebewonerMaxWealth > params.wealth_limit_medebewoner)) {
+    reason = "wealth_above_limit";
+  } else if (rekenhuur <= baseRent) {
+    reason = "rent_below_base_rent";
+  } else if (monthlyRaw <= 0) {
+    reason = "income_too_high";
+  } else if (annualAmount < params.minimum_yearly_benefit) {
+    reason = "below_minimum";
+  }
+
+  const monthlyAmount = reason ? 0 : Math.round(annualAmount / 12);
+
+  return {
+    assessable: true,
+    status: "ok",
+    reason,
+    year: 2027,
+    householdSize,
+    totalIncome,
+    age,
+    wealth,
+    rekenhuur,
+    baseRent,
+    qualityDiscountLimit,
+    capLimit,
+    maxRent,
+    maxMonthlyAllowance,
+    monthlyAmount,
+    annualAmount: reason ? 0 : annualAmount,
+    wealthLimit,
+    childExemption,
+  };
+}

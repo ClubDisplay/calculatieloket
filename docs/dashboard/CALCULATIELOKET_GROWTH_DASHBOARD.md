@@ -13,14 +13,14 @@
 |---|---|---|---|
 | Productie-URL | Live | 2026-12-31 | https://calculatieloket.nl/ |
 | Productie main commit | `b45c005` | 2026-12-31 | PR #97 |
-| Actieve calculators | 14 | 2026-12-31 | Op basis van de Atlas-registry |
-| Astro-routes | 43 | 2026-12-31 | 41 sitemap-URL's plus demo en 404 |
-| Sitemap | 41 canonieke URL's | 2026-12-31 | Inclusief nieuwe /zorgtoeslag-berekenen-2027/ |
+| Actieve calculators | 15 | 2026-12-31 | Op basis van de Atlas-registry |
+| Astro-routes | 44 | 2026-12-31 | 42 sitemap-URL's plus demo en 404 |
+| Sitemap | 42 canonieke URL's | 2026-12-31 | Inclusief nieuwe /huurtoeslag-berekenen-2027/ |
 | Kennisbank | 13 artikelen plus overzicht | 2026-12-31 | Breadcrumbs en contextuele links live gevalideerd |
-| Knowledge Objects | 29 | 2026-12-31 | `docs/v2/knowledge/objects/` |
-| Laatste bekende tests | 416/416 passed | 2026-12-31 | 22 testbestanden |
-| Laatste bekende build | Groen; 43 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Lokaal | 2026-12-31 | Zorgtoeslag 2027 Atlas-native; wacht op beoordeling voor deploy |
+| Knowledge Objects | 30 | 2026-12-31 | `docs/v2/knowledge/objects/` |
+| Laatste bekende tests | 463/463 passed | 2026-12-31 | 23 testbestanden |
+| Laatste bekende build | Groen; 44 pagina's | 2026-12-31 | `npm run atlas:check` volledig groen |
+| Huidige wijziging | Lokaal | 2026-12-31 | Huurtoeslag 2027 Atlas-native; wacht op beoordeling voor deploy |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 

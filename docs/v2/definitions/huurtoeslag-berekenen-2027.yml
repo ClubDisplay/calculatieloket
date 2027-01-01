@@ -1,0 +1,321 @@
+id: huurtoeslag-2027
+slug: /huurtoeslag-berekenen-2027/
+product: calculatieloket.nl
+locale: nl-NL
+country: NL
+category: toeslagen
+subcategory: huurtoeslag
+priority: A
+title:
+  nl-NL: Huurtoeslag 2027 berekenen
+description:
+  nl-NL: Indicatie van de huurtoeslag in 2027 op basis van kale huur, huishouden, toetsingsinkomen en vermogen.
+status: live
+route:
+  path: /huurtoeslag-berekenen-2027/
+  trailing_slash: true
+  canonical: https://calculatieloket.nl/huurtoeslag-berekenen-2027/
+calculator_module: benefits
+engine_version: '0.0'
+engine_status: inline
+engine_reference: src/pages/huurtoeslag-berekenen-2027.astro
+inputs:
+  - label:
+      nl-NL: Kale maandhuur
+    type: money
+    prefix: €
+    min: 0
+    step: 1
+    default: 700
+    placeholder: Bijv. 700
+    required: true
+    group: huur
+    name: rent
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Kale huur, exclusief servicekosten
+  - label:
+      nl-NL: Leeftijd
+    type: number
+    min: 18
+    max: 120
+    step: 1
+    default: 35
+    placeholder: Bijv. 35
+    required: true
+    group: situatie
+    name: age
+    privacy_level: personal_input
+  - label:
+      nl-NL: Huishoudgrootte
+    type: radio
+    options:
+      - value: '1'
+        label:
+          nl-NL: 1 persoon
+      - value: '2'
+        label:
+          nl-NL: 2 personen
+      - value: '3'
+        label:
+          nl-NL: 3 of meer personen
+    default: '1'
+    required: true
+    group: situatie
+    name: householdSize
+    privacy_level: non_personal
+  - label:
+      nl-NL: Toeslagpartner
+    type: radio
+    options:
+      - value: 'yes'
+        label:
+          nl-NL: Ja, ik heb een toeslagpartner
+      - value: 'no'
+        label:
+          nl-NL: Nee, de ander is een medebewoner
+    default: 'no'
+    required: false
+    group: situatie
+    depends_on:
+      input: householdSize
+      value: '2'
+    name: hasToeslagpartner
+    privacy_level: non_personal
+  - label:
+      nl-NL: Is er iemand in het huishouden van 21 jaar of ouder?
+    type: radio
+    options:
+      - value: older
+        label:
+          nl-NL: Ja
+      - value: none_older
+        label:
+          nl-NL: Nee, iedereen is jonger dan 21
+    default: older
+    required: false
+    group: situatie
+    name: hasOlderHouseholdMember
+    privacy_level: non_personal
+    help_text:
+      nl-NL: Alleen van belang als je zelf jonger bent dan 21
+  - label:
+      nl-NL: Toetsingsinkomen per jaar
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 28000
+    placeholder: Bijv. 28000
+    required: true
+    group: inkomen
+    name: income
+    privacy_level: financial_input
+  - label:
+      nl-NL: Toetsingsinkomen toeslagpartner
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: false
+    group: inkomen
+    name: partnerIncome
+    privacy_level: financial_input
+  - label:
+      nl-NL: Toetsingsinkomen medebewoners
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: false
+    group: inkomen
+    name: medebewonerIncome
+    privacy_level: financial_input
+  - label:
+      nl-NL: Aantal thuiswonende kinderen met vrijstelling
+    type: number
+    min: 0
+    max: 10
+    step: 1
+    default: 0
+    placeholder: Bijv. 0
+    required: false
+    group: inkomen
+    name: childrenCount
+    privacy_level: personal_input
+    help_text:
+      nl-NL: Jonger dan 23 jaar, of wordt 23 in 2027. Per kind wordt de vrijstelling van € 6.380 individueel toegepast.
+  - label:
+      nl-NL: Vermogen op 1 januari 2027
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: true
+    group: vermogen
+    name: wealth
+    privacy_level: financial_input
+  - label:
+      nl-NL: Hoogste vermogen van een medebewoner
+    type: money
+    prefix: €
+    min: 0
+    step: 100
+    default: 0
+    placeholder: Bijv. 0
+    required: false
+    group: vermogen
+    name: medebewonerMaxWealth
+    privacy_level: financial_input
+outputs:
+  - label:
+      nl-NL: Huurtoeslag per maand
+    decimals: 0
+    group: resultaat
+    highlight: true
+    name: monthlyAmount
+    type: money
+  - label:
+      nl-NL: Huurtoeslag per jaar
+    decimals: 0
+    group: resultaat
+    name: annualAmount
+    type: money
+  - label:
+      nl-NL: Gebruikt belastingjaar
+    group: resultaat
+    static_value: 2027
+    name: taxYear
+    type: text
+  - label:
+      nl-NL: Toelichting op de uitkomst
+    group: resultaat
+    name: explanation
+    type: text
+rules:
+  - id: non_negative_rent_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: rent
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Kale huur mag niet negatief zijn.
+  - id: age_range_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: age
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Leeftijd moet tussen 18 en 120 liggen.
+    min: 18
+    max: 120
+  - id: non_negative_income_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: income
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Toetsingsinkomen mag niet negatief zijn.
+  - id: non_negative_wealth_2027
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: wealth
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Vermogen mag niet negatief zijn.
+  - id: huurtoeslag_2027_parameters
+    type: allowance_threshold
+    locale: nl-NL
+    country: NL
+    version: '2027'
+    applies_to: calculator
+    source:
+      label: Regeling huurtoeslaggrenzen 2027
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html
+      authority_level: official
+    status: active
+warnings:
+  - id: indication_only
+    message:
+      nl-NL: 'Dit is een indicatie. Je werkelijke huurtoeslag wordt door Dienst Toeslagen vastgesteld. Doe altijd de officiële proefberekening.'
+    severity: warning
+seo:
+  title:
+    nl-NL: Huurtoeslag 2027 berekenen | Calculatieloket
+  description:
+    nl-NL: Bereken een indicatie van je huurtoeslag in 2027 op basis van kale huur, huishouden, toetsingsinkomen en vermogen. Gebaseerd op de officiële formule van Dienst Toeslagen.
+  keywords:
+    nl-NL:
+      - huurtoeslag 2027
+      - huurtoeslag berekenen 2027
+      - hoeveel huurtoeslag 2027
+  schema:
+    - WebSite
+    - FAQPage
+    - HowTo
+sources:
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Hoeveel huurtoeslag krijg ik
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Dienst Toeslagen — Maximaal vermogen huurtoeslag
+  - url:
+      nl-NL: https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html
+    domain: officielebekendmakingen.nl
+    label:
+      nl-NL: Regeling huurtoeslaggrenzen 2027
+  - url:
+      nl-NL: https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters
+    domain: volkshuisvestingnederland.nl
+    label:
+      nl-NL: Volkshuisvesting Nederland — Huurtoeslagparameters
+disclaimers:
+  nl-NL: Deze berekening is een indicatie. Je werkelijke huurtoeslag kan afwijken. Doe altijd de officiële proefberekening op Toeslagen.nl. Aan deze indicatie kunnen geen rechten worden ontleend.
+privacy:
+  no_storage: true
+  client_side_only: true
+  no_tracking: true
+  no_personal_data: true
+maintenance:
+  last_review: '2026-12-31'
+  owner: Barry
+  update_frequency: yearly
+  review_on:
+    - tax_year_change
+    - legislation_change
+  source_review_required: true

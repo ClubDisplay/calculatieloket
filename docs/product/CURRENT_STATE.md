@@ -10,15 +10,15 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #99 — Zorgtoeslag 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Zorgtoeslag 2027 calculator afgerond, gemerged en gevalideerd op productie |
-| **Calculators** | 14 actief in de Atlas-registry |
+| **Huidige sprint** | Huurtoeslag 2027 calculator (Atlas-native) lokaal gebouwd; wacht op beoordeling |
+| **Calculators** | 15 actief in de Atlas-registry |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
-| **Knowledge Objects** | 29 |
-| **Astro-routes** | 43: 41 canonieke sitemap-URL's plus demo en 404 |
-| **Sitemap** | 41 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 416/416 tests geslaagd (22 testbestanden) |
-| **Atlas status** | ✅ Groen; 29 Knowledge Objects, 11 definities, 416 tests, 43 pagina's |
+| **Knowledge Objects** | 30 |
+| **Astro-routes** | 44: 42 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 42 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 463/463 tests geslaagd (23 testbestanden) |
+| **Atlas status** | ✅ Groen; 30 Knowledge Objects, 12 definities, 463 tests, 44 pagina's |
 | **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
 | **Publicatie** | PR #99 gemerged (`0e78251`); één Cloudflare-deploy geslaagd (`3c7728e2-8140-4b19-810a-0711812380f4`) |
 

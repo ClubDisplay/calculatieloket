@@ -1,0 +1,120 @@
+id: nl.allowance.rent.2027
+
+type: allowance_threshold
+
+country: NL
+
+locale: nl-NL
+
+title:
+  nl-NL: Huurtoeslag 2027 — engine parameters
+
+description:
+  nl-NL: Parameters voor de huurtoeslagberekening in 2027 zoals gebruikt door de Huurtoeslag 2027 calculator (formuleberekening).
+
+status: active
+
+effective_from: '2027-01-01'
+
+effective_until: null
+
+authority:
+  level: official
+  last_review: '2026-12-31'
+  name: Dienst Toeslagen
+
+sources:
+  - label: Regeling huurtoeslaggrenzen 2027
+    url: https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html
+    authority_level: official
+    domain: officielebekendmakingen.nl
+    last_verified: '2026-12-31'
+  - label: Volkshuisvesting Nederland — Huurtoeslagparameters 2026-2027
+    url: https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters
+    authority_level: official
+    domain: volkshuisvestingnederland.nl
+    last_verified: '2026-12-31'
+  - label: Handboek Dienst Toeslagen — Huurtoeslag
+    url: https://handboek.toeslagen.nl/htsn/20-huurtoeslag-huurtoeslag/
+    authority_level: official
+    domain: handboek.toeslagen.nl
+    last_verified: '2026-12-31'
+  - label: Dienst Toeslagen — Hoeveel huurtoeslag krijg ik
+    url: https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2026-12-31'
+  - label: Dienst Toeslagen — Maximaal vermogen huurtoeslag
+    url: https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2026-12-31'
+  - label: Staatsblad 2024, 426 — vereenvoudiging huurtoeslag
+    url: https://zoek.officielebekendmakingen.nl/stb-2024-426.html
+    authority_level: official
+    domain: officielebekendmakingen.nl
+    last_verified: '2026-12-31'
+  - label: Dienst Toeslagen — Thuiswonende kinderen met inkomen
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-inkomen-is-niet-te-hoog-voor-de-huurtoeslag/ik-heb-thuiswonende-kinderen-met-inkomen
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2026-12-31'
+
+relationships:
+  - relation: used_by
+    target: calculator.huurtoeslag-2027
+    description: Gebruikt door de Huurtoeslag 2027 calculator.
+
+used_by:
+  - calculator.huurtoeslag-2027
+
+version: '2027-01-01'
+
+tags:
+  - allowance
+  - rent
+  - huurtoeslag
+  - '2027'
+  - netherlands
+  - engine_parameters
+
+notes:
+  nl-NL: >
+    Formuleparameters voor huurtoeslag 2027 (Wet op de huurtoeslag, na de vereenvoudiging van 2026).
+    Rekenhuur = min(kale huur, maximale huurgrens). De maximale huurgrens is de jongerengrens
+    wanneer iedereen in het huishouden jonger is dan 21 jaar.
+    Basishuur = het deel van de huur dat de huurder altijd zelf betaalt (eenpersoons € 212,70,
+    meerpersoons € 210,89). Daarboven: 100% tot de kwaliteitskortingsgrens, 65% tot de
+    aftoppingsgrens en 40% tot de maximale huurgrens. De aftoppingsgrens is € 740,12 voor
+    1 of 2 personen en € 793,18 voor 3 of meer personen.
+    Inkomensafbouw: boven het minimum-inkomensijkpunt (€ 24.150 / € 32.475) wordt de toeslag
+    verlaagd met 27% (eenpersoons) of 22% (meerpersoons) van het meerdere inkomen per jaar.
+    Doelmatigheidsgrens: een jaarhuurtoeslag onder € 24 wordt niet toegekend.
+    Vermogensgrenzen: € 39.480 (zonder toeslagpartner) / € 78.960 (met toeslagpartner).
+    Overige medebewoners hebben elk een individuele vermogensgrens van € 39.480.
+    Vrijstelling thuiswonende kinderen tot 23 jaar: € 6.380 per kind per jaar (geldt nog in het
+    kalenderjaar waarin het kind 23 wordt).
+
+data:
+  allowance_type: huurtoeslag
+  currency: EUR
+  period: month
+  max_rent: 959.71
+  youth_max_rent: 517.14
+  base_rent_single: 212.70
+  base_rent_multi: 210.89
+  quality_discount_limit: 517.14
+  cap_limit_one_or_two: 740.12
+  cap_limit_three_or_more: 793.18
+  income_threshold_single: 24150
+  income_threshold_multi: 32475
+  reduction_rate_single: 0.27
+  reduction_rate_multi: 0.22
+  wealth_limit_single: 39480
+  wealth_limit_multi: 78960
+  rate_100: 1.0
+  rate_65: 0.65
+  rate_40: 0.4
+  minimum_yearly_benefit: 24
+  wealth_limit_medebewoner: 39480
+  child_income_exemption: 6380
