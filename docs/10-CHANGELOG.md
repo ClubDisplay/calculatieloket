@@ -7,6 +7,7 @@
 
 ## Inhoudsopgave
 
+1. [2027-01-02 — ZZP-uurtarief 2027 Atlas-native](#2027-01-02--zzp-uurtarief-2027-atlas-native)
 1. [2027-01-01 — Loonheffing 2027 Atlas-native](#2027-01-01--loonheffing-2027-atlas-native)
 1. [2027-01-01 — Vakantiegeld 2027 Atlas-native](#2027-01-01--vakantiegeld-2027-atlas-native)
 2. [2027-01-01 — Kindgebonden budget 2027 Atlas-native](#2027-01-01--kindgebonden-budget-2027-atlas-native)
@@ -79,6 +80,22 @@
 50. [2026-06-30](#2026-06-30)
 51. [2026-06-30](#2026-06-30)
 52. [2026-06-30](#2026-06-30)
+
+---
+
+## 2027-01-02 — ZZP-uurtarief 2027 Atlas-native
+
+- **Type:** Feature / Atlas / ZZP-uurtarief
+- **Wijziging:** Nieuwe calculator ZZP-uurtarief berekenen 2027, Atlas-native via de Rule Resolver
+- **Status:** ✅ Klaar voor review — lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR
+- **Branch:** `feature/zzp-uurtarief-2027-atlas`
+- **Wijziging:**
+  - Nieuwe Knowledge Objects: `nl.zzp.self_employed_deduction.2027` (€ 900), `nl.zzp.starter_deduction.2027` (€ 10), `nl.zzp.mkb_profit_exemption.2027` (12,7%), `nl.zzp.health_insurance_contribution.2027` (Zvw 5,02%, max € 82.543), `nl.tax.rate_adjustment.2027` (tariefsaanpassing 11,48%, drempel € 80.819).
+  - Nieuwe engine `calculateZzpUurtarief2027()` met hergebruik van Box 1/AHK/AK uit `tax.ts`.
+  - Nieuwe pagina `/zzp-uurtarief-berekenen-2027/`.
+- **Rekenmethode:** Zelfstandigenaftrek (winstbegrenzing vervalt bij startersaftrek) + startersaftrek → mkb-winstvrijstelling 12,7% (ook bij negatieve winst) → belastbare winst → inkomstenbelasting + tariefsaanpassing → arbeidskorting op winst vóór aftrek, algemene heffingskorting op belastbare winst → Zvw 5,02% over de belastbare winst (max € 82.543). Binaire zoekmethode naar uurtarief.
+- **Validatie:** `npm run build` 48 pagina's; `audit:content` ✅; 596/596 tests in 27 bestanden; `atlas:check` volledig groen (38 KO, 16 definities, 19 lookups). Echte Chrome-controle op 1440/768/390/320 px zonder overflow.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (46 totaal). Geen AdSense/CMP/privacy-wijzigingen.
 
 ---
 

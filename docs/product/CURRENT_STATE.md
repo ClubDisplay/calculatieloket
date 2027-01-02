@@ -10,16 +10,16 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #103 — Loonheffing 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Loonheffing 2027 calculator afgerond, gemerged en gevalideerd op productie |
-| **Calculators** | 18 actief in de Atlas-registry |
+| **Huidige sprint** | ZZP-uurtarief 2027 calculator (Atlas-native) klaar voor review |
+| **Calculators** | 19 actief in de Atlas-registry (ZZP-uurtarief 2027 lokaal toegevoegd) |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
-| **Knowledge Objects** | 33 |
-| **Astro-routes** | 47: 45 canonieke sitemap-URL's plus demo en 404 |
-| **Sitemap** | 45 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 566/566 tests geslaagd (26 testbestanden) |
-| **Atlas status** | ✅ Groen; 33 Knowledge Objects, 15 definities, 566 tests, 47 pagina's |
-| **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
+| **Knowledge Objects** | 38 |
+| **Astro-routes** | 48: 46 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 46 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 596/596 tests geslaagd (27 testbestanden) |
+| **Atlas status** | ✅ Groen; 38 Knowledge Objects, 16 definities, 596 tests, 48 pagina's |
+| **Huidige focus** | ZZP-uurtarief 2027 calculator lokaal gebouwd en gevalideerd; wacht op beoordeling voor publicatie |
 | **Publicatie** | PR #103 gemerged (`eca79dc`); één Cloudflare-deploy geslaagd (`81869aff-a498-49cd-be04-5e43077b9480`) |
 
 ---

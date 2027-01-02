@@ -1,0 +1,45 @@
+id: nl.zzp.health_insurance_contribution.2027
+type: health_insurance_contribution
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Inkomensafhankelijke bijdrage Zvw 2027
+description:
+  nl-NL: Inkomensafhankelijke bijdrage Zorgverzekeringswet (Zvw) voor zelfstandigen in 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Fiscale informatie 2027, inkomensafhankelijke bijdrage Zvw
+    url: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+relationships:
+  - relation: used_by
+    target: calculator.zzp-uurtarief-2027
+    description: Gebruikt door de ZZP-uurtarief 2027 calculator.
+used_by:
+  - calculator.zzp-uurtarief-2027
+version: '2027-01-01'
+tags:
+  - zzp
+  - health_insurance_contribution
+  - zvw
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: >
+    De inkomensafhankelijke bijdrage Zvw bedraagt in 2027 5,02% van het
+    bijdrage-inkomen, met een maximumbijdrage-inkomen van € 82.543. Voor de
+    ondersteunde doelgroep is het bijdrage-inkomen de belastbare winst na
+    ondernemersaftrek en mkb-winstvrijstelling, begrensd op minimaal € 0.
+data:
+  contribution_type: health_insurance
+  rate: 0.0502
+  max_income: 82543
+  currency: EUR

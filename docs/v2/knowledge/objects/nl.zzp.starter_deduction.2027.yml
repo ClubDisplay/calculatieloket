@@ -1,0 +1,43 @@
+id: nl.zzp.starter_deduction.2027
+type: entrepreneur_deduction
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Startersaftrek 2027
+description:
+  nl-NL: Startersaftrek voor beginnende ondernemers in 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek
+    url: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+relationships:
+  - relation: used_by
+    target: calculator.zzp-uurtarief-2027
+    description: Gebruikt door de ZZP-uurtarief 2027 calculator.
+used_by:
+  - calculator.zzp-uurtarief-2027
+version: '2027-01-01'
+tags:
+  - zzp
+  - entrepreneur_deduction
+  - starter
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: >
+    De startersaftrek is in 2027 sterk afgebouwd naar € 10 (€ 5 bij AOW-leeftijd)
+    en wordt opgeteld bij de zelfstandigenaftrek. De zelfstandigenaftrek en de
+    startersaftrek samen kunnen hoger zijn dan de winst; dan ontstaat een verlies.
+data:
+  deduction_type: starter
+  amount: 10
+  currency: EUR

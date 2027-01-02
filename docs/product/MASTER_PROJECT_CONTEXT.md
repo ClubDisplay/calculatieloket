@@ -10,12 +10,13 @@
 
 ## 0. Actuele baseline — 1 januari 2027
 
-- **18 actieve calculators** in de Atlas-registry.
-- **47 Astro-routes:** 45 canonieke sitemap-URL's plus de demo- en 404-pagina.
-- **45 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
+- **19 actieve calculators** in de Atlas-registry (ZZP-uurtarief 2027 lokaal toegevoegd, klaar voor review).
+- **48 Astro-routes:** 46 canonieke sitemap-URL's plus de demo- en 404-pagina.
+- **46 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
-- **33 Knowledge Objects** in `docs/v2/knowledge/objects/`.
+- **38 Knowledge Objects** in `docs/v2/knowledge/objects/`.
 - Laatste productie-PR is #103 (Loonheffing 2027 calculator, Atlas-native). Gemerged (`eca79dc`) en één keer gedeployed (`81869aff`).
+- De ZZP-uurtarief 2027 calculator (`/zzp-uurtarief-berekenen-2027/`) is lokaal gebouwd op branch `feature/zzp-uurtarief-2027-atlas` en wacht op beoordeling. Geen push, PR of deploy uitgevoerd.
 - PR #99 voegt de veertiende calculator `/zorgtoeslag-berekenen-2027/` toe via het Knowledge Object `nl.allowance.health.2027` en de Rule Resolver. Gemerged (`0e78251`) en één keer gedeployed (`3c7728e2`).
 - PR #97 bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels.
 
