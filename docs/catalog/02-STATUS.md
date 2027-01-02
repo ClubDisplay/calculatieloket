@@ -28,7 +28,7 @@
 
 ## Huidige status per calculator
 
-De Atlas-registry bevat **17 actieve calculators**.
+De Atlas-registry bevat **18 actieve calculators**.
 
 | Calculator | Status |
 |-----------|--------|

@@ -1802,6 +1802,83 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.payroll.withholding.monthly.2027",
+    "type": "payroll_withholding",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Loonheffing per maand 2027 — witte maandloontabel"
+    },
+    "description": {
+      "nl-NL": "Witte maandloontabel loonbelasting/premie volksverzekeringen 2027 (Nederland, Standaard) voor werknemers jonger dan de AOW-leeftijd."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "Belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Witte maandloontabel 2027 (pdf)",
+        "url": "https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_mnd_nl_std_20270101.pdf",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Rekenvoorschriften geautomatiseerde loonadministratie",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/rekenvoorschriften-voor-de-geautomatiseerde-loonadministratie",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      },
+      {
+        "label": "Belastingdienst — Hulpmiddel loonbelastingtabellen",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/hulpmiddel-loonbelastingtabellen",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.loonheffing-2027",
+        "description": "Gebruikt door de Loonheffing 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.loonheffing-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "payroll",
+      "withholding",
+      "loonheffing",
+      "witte_maandloontabel",
+      "2027",
+      "netherlands",
+      "engine_parameters"
+    ],
+    "notes": {
+      "nl-NL": "Witte maandloontabel 2027 (Nederland, Standaard), kolommen 'Jonger dan de AOW-leeftijd': loonheffing zonder loonheffingskorting, loonheffing met loonheffingskorting en verrekende arbeidskorting. De tabel telt 2.535 tabellonen van € 4,50 tot € 11.407,50 in stappen van € 4,50. Het fiscale maandloon wordt naar beneden afgerond op een veelvoud van € 4,50. Onder het laagste tabelloon van € 4,50 is de inhouding nihil. Boven het hoogste tabelloon van € 11.407,50 geldt het tarief van de hoogste schijf (49,50%) over het verschil, afgerond op centen in het voordeel van de werknemer. AOW-situaties en de alleenstaandeouderenkorting zijn bewust niet opgenomen. De tabel is machine-leesbaar geïmporteerd uit de officiële pdf (69 pagina's) en wordt in de testen op volledigheid gecontroleerd (2.535 rijen, eerste en laatste rij, geen gaten).\n"
+    },
+    "data": {
+      "currency": "EUR",
+      "period": "month",
+      "step_cents": 450,
+      "min_loon_cents": 450,
+      "max_loon_cents": 1140750,
+      "highest_bracket_rate": 0.495,
+      "source_sha256": "2ee136af7d649ef19f1442cc60f9eba94acdbbc8edde6f239ce4d680750e033e",
+      "table_sha256": "7706311658cde324700dfb3b46ae2501d458d0f9b86d88ab5c4c5a11bacf1d26",
+      "table_ref": "nl.payroll.withholding.monthly.2027"
+    }
+  },
+  {
     "id": "nl.tax.ahk.2026",
     "type": "tax_credit",
     "country": "NL",

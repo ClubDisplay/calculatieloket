@@ -36,6 +36,7 @@ const MULTI_YEAR_OPEN_ENDED = [
   "nl.allowance.rent.2027",
   "nl.allowance.childbudget.2027",
   "nl.payroll.special-remuneration.2027",
+  "nl.payroll.withholding.monthly.2027",
   "nl.tax.ahk.2027",
   "nl.tax.ak.2027",
   "nl.tax.box1.2027",
@@ -53,6 +54,7 @@ const RUNTIME_CALCULATOR_OBJECTS = [
   "nl.allowance.rent.2027",
   "nl.allowance.childbudget.2027",
   "nl.payroll.special-remuneration.2027",
+  "nl.payroll.withholding.monthly.2027",
   "nl.mortgage.formula.2026",
   "nl.import.costs.2026",
   "nl.zzp.mkb_profit_exemption.2026",
@@ -83,9 +85,9 @@ const DOCUMENTARY_OBJECTS = [
 const DRAFT_DOCUMENTARY_OBJECTS = ["fr.tax.income.2026", "es.tax.income.2026"] as const;
 
 describe("Knowledge Object year validity and runtime roles", () => {
-  it("contains exactly 32 objects", () => {
-    expect(knowledgeObjects).toHaveLength(32);
-    expect(new Set(ids).size).toBe(32);
+  it("contains exactly 33 objects", () => {
+    expect(knowledgeObjects).toHaveLength(33);
+    expect(new Set(ids).size).toBe(33);
   });
 
   it("closes every year-bound 2026 object after 31 December 2026", () => {
@@ -138,6 +140,14 @@ describe("Knowledge Object year validity and runtime roles", () => {
 
   it("starts the 2027 special remuneration object on 1 January 2027", () => {
     const object = knowledgeObjects.find((candidate) => candidate.id === "nl.payroll.special-remuneration.2027");
+    expect(object).toBeDefined();
+    expect(object?.effective_from).toBe("2027-01-01");
+    expect(object?.effective_until).toBeNull();
+    expect(object?.status).toBe("active");
+  });
+
+  it("starts the 2027 payroll withholding object on 1 January 2027", () => {
+    const object = knowledgeObjects.find((candidate) => candidate.id === "nl.payroll.withholding.monthly.2027");
     expect(object).toBeDefined();
     expect(object?.effective_from).toBe("2027-01-01");
     expect(object?.effective_until).toBeNull();

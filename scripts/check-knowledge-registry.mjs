@@ -8,13 +8,16 @@ import path from "node:path";
 import {
   generateRegistry,
   readKnowledgeObjects,
+  splitLargeData,
   OUTPUT_FILE,
 } from "./generate-knowledge-registry.mjs";
 
 function main() {
   console.log("Atlas v2 — Knowledge Registry Sync Check v0.1\n");
 
-  const expected = generateRegistry(readKnowledgeObjects());
+  const objects = readKnowledgeObjects();
+  splitLargeData(objects);
+  const expected = generateRegistry(objects);
   const outputPath = path.relative(process.cwd(), OUTPUT_FILE);
 
   if (!fs.existsSync(OUTPUT_FILE)) {
