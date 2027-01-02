@@ -4,8 +4,11 @@
 
 **Type:** Feature / Atlas / ZZP-uurtarief
 **Wijziging:** Nieuwe calculator ZZP-uurtarief berekenen 2027, Atlas-native via de Rule Resolver
-**Status:** ✅ Klaar voor review — lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-**Branch:** `feature/zzp-uurtarief-2027-atlas`
+**Status:** ✅ Gemerged via PR #104 en één keer gedeployed naar productie
+**PR:** https://github.com/ClubDisplay/calculatieloket/pull/104
+**Merge commit:** `70c5f996feef15914be2a45b6931f7234f93989b`
+**Deployment-ID:** `285395ab-75c5-43ff-b8c2-b33378a73fd3`
+**Branch:** `feature/zzp-uurtarief-2027-atlas` (verwijderd na merge)
 **Oorzaak:** Uitbreiding van het ondernemerscluster met een jaar-gebonden calculator die vanuit een gewenst netto inkomen het benodigde uurtarief berekent.
 **Wijziging:**
 - Nieuwe Knowledge Objects: `nl.zzp.self_employed_deduction.2027` (€ 900), `nl.zzp.starter_deduction.2027` (€ 10), `nl.zzp.mkb_profit_exemption.2027` (12,7%), `nl.zzp.health_insurance_contribution.2027` (Zvw 5,02%, max € 82.543) en `nl.tax.rate_adjustment.2027` (tariefsaanpassing 11,48%, drempel € 80.819).
@@ -15,7 +18,8 @@
 **Rekenmethode:** Winst = omzet − kosten. Zelfstandigenaftrek (max € 900, begrensd tot winst; bij startersaftrek vervalt de winstbegrenzing) + startersaftrek (€ 10), daarna mkb-winstvrijstelling 12,7% (ook bij negatieve winst, waardoor het fiscale verlies wordt verkleind). Inkomstenbelasting over de belastbare winst plus tariefsaanpassing; arbeidskorting op de winst vóór aftrek, algemene heffingskorting op de belastbare winst; Zvw 5,02% over de belastbare winst na ondernemersaftrek en mkb-winstvrijstelling (max € 82.543). Binaire zoekmethode naar het uurtarief met nacontrole na afronding.
 **Officiële bronnen:** Belastingdienst Fiscale informatie 2027 (ondernemersaftrek, Zvw), Afbouw tarief aftrekposten, Voorwaarden urencriterium.
 **Validatie:** `npm run build` 48 pagina's; `audit:content` ✅; 596/596 tests in 27 bestanden; `atlas:check` volledig groen met 38 Knowledge Objects, 16 definities en 19 lookups. Onafhankelijke fixtures (winst → netto met/zonder ondernemersaftrek, startersuitzondering, tariefsaanpassing, Zvw-grens, reserveringen) en reverse-berekeningen. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten.
-**Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (46 totaal). Geen AdSense/CMP/privacy-wijzigingen.
+**Productiecontrole:** Alle 46 live sitemap-URL's geven `200`. De nieuwe pagina `/zzp-uurtarief-berekenen-2027/` is live met correcte canonical en werkende calculator. Financiële kernscenario's op productie gevalideerd: € 3.000/mnd → € 36,66/uur; € 5.000/mnd + startersaftrek → € 74,63/uur. Alle 19 calculators bereikbaar.
+**Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (46 totaal). Geen AdSense/CMP/privacy-wijzigingen. Eén productie-deploy uitgevoerd.
 
 ---
 
