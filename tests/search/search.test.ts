@@ -34,6 +34,10 @@ describe("search aliases", () => {
     expectCalculator("vakantiegeld 2027", ["Vakantiegeld 2027 berekenen"]);
   });
 
+  it('"loonheffing 2027" toont de Loonheffing 2027 calculator', () => {
+    expectCalculator("loonheffing 2027", ["Loonheffing berekenen 2027"]);
+  });
+
   it('"huur" toont minimaal de Toeslagen calculator', () => {
     expectCalculator("huur", ["Toeslagen calculator", "Huurtoeslag berekenen"]);
   });

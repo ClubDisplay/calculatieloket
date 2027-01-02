@@ -10,16 +10,16 @@
 | | |
 |---|---|
 | **Laatste productiewijziging** | PR #102 — Vakantiegeld 2027 calculator (Atlas-native) |
-| **Huidige sprint** | Vakantiegeld 2027 calculator afgerond, gemerged en gevalideerd op productie |
-| **Calculators** | 17 actief in de Atlas-registry |
+| **Huidige sprint** | Loonheffing 2027 calculator (Atlas-native) klaar voor review |
+| **Calculators** | 18 actief in de Atlas-registry (Loonheffing 2027 lokaal toegevoegd) |
 | **Categoriepagina's** | 5 |
 | **Kennisbank** | 13 artikelen plus het overzicht |
-| **Knowledge Objects** | 32 |
-| **Astro-routes** | 46: 44 canonieke sitemap-URL's plus demo en 404 |
-| **Sitemap** | 44 URL's; demo en 404 bewust uitgesloten |
-| **Teststatus** | 532/532 tests geslaagd (25 testbestanden) |
-| **Atlas status** | ✅ Groen; 32 Knowledge Objects, 14 definities, 532 tests, 46 pagina's |
-| **Huidige focus** | Vindbaarheid van bestaande pagina's verbeteren zonder route-, calculator- of advertentiewijzigingen |
+| **Knowledge Objects** | 33 |
+| **Astro-routes** | 47: 45 canonieke sitemap-URL's plus demo en 404 |
+| **Sitemap** | 45 URL's; demo en 404 bewust uitgesloten |
+| **Teststatus** | 566/566 tests geslaagd (26 testbestanden) |
+| **Atlas status** | ✅ Groen; 33 Knowledge Objects, 15 definities, 566 tests, 47 pagina's |
+| **Huidige focus** | Loonheffing 2027 calculator lokaal gebouwd en gevalideerd; wacht op beoordeling voor publicatie |
 | **Publicatie** | PR #102 gemerged (`ee4ccedd`); één Cloudflare-deploy geslaagd (`93d0749d-f0ab-4ba2-b327-f77b1175a1de`) |
 
 ---

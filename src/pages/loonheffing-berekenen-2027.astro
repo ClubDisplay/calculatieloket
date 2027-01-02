@@ -1,0 +1,444 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import FinancialJourney from "../components/calculator/FinancialJourney.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculatePayrollWithholding2027 } from "../lib/calculators/payroll-withholding";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "Loonheffing berekenen 2027 – fiscaal maandloon | Calculatieloket";
+const description =
+  "Bereken een indicatie van de loonheffing in 2027 op basis van je fiscale maandloon. Met en zonder loonheffingskorting, gebaseerd op de officiële witte maandloontabel 2027.";
+
+const defaultFiscalMonthlyWage = 3000;
+const defaultApplyLhk = true;
+
+const initialResult = calculatePayrollWithholding2027({
+  fiscalMonthlyWage: defaultFiscalMonthlyWage,
+  applyLoonheffingskorting: defaultApplyLhk,
+});
+
+const initialRecommendations = getRecommendations({
+  calculator: "loonheffing-2027",
+  values: { fiscalMonthly: defaultFiscalMonthlyWage },
+  result: initialResult,
+});
+
+const initialNote = initialResult.belowMinTabelloon
+  ? "Je fiscale maandloon ligt onder het laagste tabelloon van € 4,50. In dat geval is de inhouding nihil, met én zonder loonheffingskorting."
+  : initialResult.aboveMaxTabelloon
+    ? "Je fiscale maandloon ligt boven het hoogste tabelloon van € 11.407,50. Over het meerdere geldt het tarief van de hoogste schijf (49,50%)."
+    : `Het verschil tussen met en zonder loonheffingskorting is ${formatEuro(initialResult.verschil, 2)}. Dit is het verschil in de voorlopige inhouding, geen automatisch definitief belastingvoordeel. Bij je aangifte inkomstenbelasting wordt het definitief verrekend en kan het eindbedrag afwijken.`;
+
+const lastUpdated = "1 januari 2027";
+
+const useCases = [
+  {
+    id: "bruto-netto-2027",
+    title: "Bruto netto 2027",
+    description: "Bereken een indicatie van je nettoloon in 2027.",
+    href: "/bruto-netto-2027/",
+    accent: "#2563eb",
+  },
+  {
+    id: "vakantiegeld-2027",
+    title: "Vakantiegeld 2027",
+    description: "Bereken bruto en netto vakantiegeld voor 2027.",
+    href: "/vakantiegeld-berekenen-2027/",
+    accent: "#f59e0b",
+  },
+  {
+    id: "salaris",
+    title: "Salaris calculator",
+    description: "Vergelijk bruto bedragen en zie het netto effect.",
+    href: "/salaris-calculator/",
+    accent: "#3b82f6",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Witte maandloontabel 2027",
+    description: "Officiële tabel voor de loonheffing per maand (Nederland, Standaard).",
+    href: "https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_mnd_nl_std_20270101.pdf",
+  },
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Hulpmiddel loonbelastingtabellen",
+    description: "Overzicht van de officiële loonbelastingtabellen.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/hulpmiddel-loonbelastingtabellen",
+  },
+  {
+    label: "Officiële bron",
+    title: "Rekenvoorschriften geautomatiseerde loonadministratie",
+    description: "Officiële rekenregels voor de loonheffing.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/rekenvoorschriften-voor-de-geautomatiseerde-loonadministratie",
+  },
+];
+
+const faq = [
+  {
+    question: "Waar vind ik het fiscale loon op mijn loonstrook?",
+    answer: "Het fiscale maandloon staat op je loonstrook als 'loon voor de loonheffing', 'fiscaal loon', 'loon LB/PH' of 'loon voor de loonbelasting/premie volksverzekeringen'. Dit is niet hetzelfde als je contractuele brutoloon: pensioenpremies en andere aftrekposten kunnen het fiscale loon verlagen. Gebruik daarom het bedrag dat je werkgever als grondslag voor de loonheffing hanteert.",
+  },
+  {
+    question: "Is het verschil met en zonder loonheffingskorting mijn belastingvoordeel?",
+    answer: "Niet automatisch. Het verschil op je loonstrook is alleen het verschil in de voorlopige inhouding. De loonheffingskorting is een korting op de loonheffing, maar bij je aangifte inkomstenbelasting wordt het geheel definitief verrekend. Je kunt er dus niet zonder meer van uitgaan dat dit bedrag je definitieve belastingbesparing is.",
+  },
+  {
+    question: "Waarom wijkt dit af van de bruto-netto calculator?",
+    answer: "De bruto-netto calculator geeft een indicatie van je nettoloon op jaarbasis. Deze calculator gebruikt de officiële witte maandloontabel die werkgevers toepassen voor de maandelijkse inhouding. Beide zijn een indicatie; de definitieve belasting volgt uit je aangifte inkomstenbelasting.",
+  },
+  {
+    question: "Geldt dit ook voor de AOW-leeftijd of een bijzondere beloning?",
+    answer: "Nee. Deze calculator gaat uit van werknemers jonger dan de AOW-leeftijd voor wie de standaard witte maandloontabel geldt. Voor AOW-gerechtigden, buitenlandse situaties, week- of vierwekenloon en bijzondere beloningen gelden andere tabellen. Voor afzonderlijk uitbetaald vakantiegeld kun je de Vakantiegeld 2027 calculator gebruiken.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Inkomen", "item": "https://calculatieloket.nl/categorie/inkomen/" },
+    { "@type": "ListItem", "position": 3, "name": "Loonheffing 2027", "item": "https://calculatieloket.nl/loonheffing-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="Loonheffing 2027 berekenen"
+    description="Stappen om een indicatie van de maandelijkse loonheffing in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Zoek je fiscale maandloon op", text: "Neem het loon voor de loonheffing van je loonstrook, niet je contractuele brutoloon." },
+      { name: "Vul het fiscale maandloon in", text: "Voer het bedrag in dat je werkgever als grondslag voor de loonheffing gebruikt." },
+      { name: "Geef de loonheffingskorting aan", text: "Kies of je werkgever de loonheffingskorting toepast." },
+      { name: "Bekijk de indicatie", text: "De calculator toont de inhouding met en zonder loonheffingskorting en het verschil." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Inkomen", href: "/categorie/inkomen/" },
+    { label: "Loonheffing 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële witte maandloontabel 2027 voor werknemers jonger dan de AOW-leeftijd in Nederland."
+    href="/loonheffing-berekenen-2026/"
+    linkLabel="Naar 2026"
+    assumptions="De loonheffing op je loonstrook is een voorlopige inhouding. Bij je aangifte inkomstenbelasting wordt het definitief verrekend."
+  />
+
+  <CalculatorShell title="Loonheffing berekenen 2027" subtitle="Bereken een indicatie van de maandelijkse loonheffing in 2027 op basis van je fiscale maandloon.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">Gebruik het <strong>fiscale maandloon</strong> (loon voor de loonheffing) van je loonstrook, niet je contractuele brutoloon. De calculator gaat uit van een werknemer jonger dan de AOW-leeftijd voor wie de standaard witte maandloontabel geldt.</p>
+
+      <div class="form-group">
+        <label for="fiscalMonthlyWage">Fiscaal maandloon <span class="hint">(loon voor de loonheffing)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="fiscalMonthlyWage" value={defaultFiscalMonthlyWage} min="0" step="50" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Loonheffingskorting toepassen</label>
+        <div class="radio-group" id="applyLoonheffingskorting" role="group" aria-label="Loonheffingskorting">
+          <button type="button" data-type="yes" class={defaultApplyLhk ? "active" : ""} aria-pressed={defaultApplyLhk ? "true" : "false"}>Ja</button>
+          <button type="button" data-type="no" class={!defaultApplyLhk ? "active" : ""} aria-pressed={!defaultApplyLhk ? "true" : "false"}>Nee</button>
+        </div>
+      </div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Vul een geldig fiscaal maandloon in (0 of hoger).</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Loonheffing indicatie"
+      heroLabel="Inhouding indicatie"
+      heroValue={initialResult.assessable ? formatEuro(initialResult.inhouding, 2) : "—"}
+      heroSubtext="Geschatte maandelijkse inhouding (2027)"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Witte maandloontabel</span>
+      </div>
+
+      <div class="result-row"><span class="label">Fiscaal maandloon</span><span class="value" id="detailWage">{formatEuro(initialResult.fiscalMonthlyWage, 2)}</span></div>
+      <div class="result-row"><span class="label">Gebruikt tabelloon</span><span class="value" id="detailTabelloon">{formatEuro(initialResult.usedTabelloon, 2)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Loonheffing zonder loonheffingskorting</span><span class="value" id="detailZonder">{formatEuro(initialResult.loonheffingZonderLhk, 2)}</span></div>
+      <div class="result-row"><span class="label">Loonheffing met loonheffingskorting</span><span class="value" id="detailMet">{formatEuro(initialResult.loonheffingMetLhk, 2)}</span></div>
+      <div class="result-row"><span class="label">Verrekende arbeidskorting</span><span class="value" id="detailAk">{formatEuro(initialResult.verrekendeArbeidskorting, 2)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row result-row-total"><span class="label">Inhouding indicatie</span><span class="value" id="detailInhouding">{formatEuro(initialResult.inhouding, 2)}</span></div>
+
+      <p class="result-note" id="detailNote">{initialNote}</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Verschil met / zonder LHK</span><span class="value" id="detailVerschil">{formatEuro(initialResult.verschil, 2)}</span></div>
+        <div class="result-row"><span class="label">Hoogste tarief (boven tabel)</span><span class="value">49,50%</span></div>
+      </div>
+
+      <FinancialJourney recommendations={initialRecommendations} />
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/categorie/inkomen/" categoryLabel="Inkomen"
+      slot="footer"
+      disclaimer="Deze berekening is een indicatie van de maandelijkse loonheffing op basis van de witte maandloontabel 2027. Je werkgever past de definitieve loonheffing toe; bij je aangifte inkomstenbelasting wordt dit verrekend. Aan deze indicatie kunnen geen rechten worden ontleend."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">Loonheffing berekenen 2027</h1>
+    <KennisbankLink href="/kennisbank/loonheffing-uitleg/" label="Loonheffing: complete uitleg" description="Lees hoe loonheffing wordt berekend en wat er op je loonstrook staat." />
+
+    <p>Bereken een indicatie van de <strong>loonheffing</strong> in 2027 op basis van je <strong>fiscale maandloon</strong>. De calculator gebruikt de officiële witte maandloontabel 2027 (Nederland, Standaard) voor werknemers jonger dan de AOW-leeftijd.</p>
+    <p>Bekijk ook je <a href="/bruto-netto-2027/">nettoloon in 2027</a> of bereken je <a href="/vakantiegeld-berekenen-2027/">vakantiegeld voor 2027</a>.</p>
+
+    <h2>Fiscaal loon versus contractueel brutoloon</h2>
+    <p>De loonheffing wordt berekend over het <strong>fiscale loon</strong> (loon voor de loonheffing), niet over je contractuele brutoloon. Pensioenpremies en andere aftrekposten verlagen het fiscale loon. Op je loonstrook staat dit bedrag als 'loon voor de loonheffing', 'fiscaal loon' of 'loon LB/PH'. Gebruik dit bedrag voor een realistische indicatie.</p>
+
+    <h2>Met of zonder loonheffingskorting</h2>
+    <p>De <strong>loonheffingskorting</strong> verlaagt de maandelijkse inhouding. Deze bestaat uit de algemene heffingskorting en de arbeidskorting. Het verschil tussen de berekening met en zonder loonheffingskorting is het verschil in de voorlopige inhouding, niet automatisch je definitieve belastingvoordeel. Bij je aangifte inkomstenbelasting wordt het geheel verrekend.</p>
+
+    <h2>Hoe kiest de tabel het juiste tabelloon?</h2>
+    <p>De witte maandloontabel gebruikt stappen van <strong>&euro; 4,50</strong>. Je fiscale maandloon wordt naar beneden afgerond op een veelvoud van &euro; 4,50 en dat bedrag is het <strong>gebruikte tabelloon</strong>. Ligt je loon boven het hoogste tabelloon (&euro; 11.407,50), dan geldt over het meerdere het tarief van de hoogste schijf (49,50%).</p>
+
+    <h2>Verschillen en uitzonderingen</h2>
+    <ul class="calc-list">
+      <li>Deze calculator geldt voor werknemers jonger dan de AOW-leeftijd in Nederland.</li>
+      <li>Voor AOW-gerechtigden, buitenlandse situaties, week- of vierwekenloon gelden andere tabellen.</li>
+      <li>Bijzondere beloningen (zoals afzonderlijk uitbetaald vakantiegeld) worden apart belast via de tabel bijzondere beloningen.</li>
+      <li>Bij meerdere werkgevers kun je de loonheffingskorting maar bij één werkgever laten toepassen.</li>
+    </ul>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je fiscale maandloon is <strong>{formatEuro(defaultFiscalMonthlyWage, 0)}</strong> en je past de loonheffingskorting toe. De calculator toont dan een inhouding van <strong>{formatEuro(initialResult.inhouding, 2)}</strong> per maand, met en zonder loonheffingskorting naast elkaar.</p>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Bereken een indicatie van je nettoloon.", accent: "#2563eb" },
+      { href: "/vakantiegeld-berekenen-2027/", title: "Vakantiegeld 2027", description: "Bereken bruto en netto vakantiegeld.", accent: "#f59e0b" },
+      { href: "/salaris-calculator/", title: "Salaris calculator", description: "Vergelijk bruto en netto.", accent: "#3b82f6" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculatePayrollWithholding2027 } from "../lib/calculators/payroll-withholding";
+  import { formatEuro } from "../lib/format/currency";
+  import { getRecommendations } from "../lib/recommendations/engine";
+  import { updateFinancialJourney } from "../lib/recommendations/client";
+
+  const wageInput = document.getElementById("fiscalMonthlyWage") as HTMLInputElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+  const financialJourney = document.querySelector(".calc-financial-journey") as HTMLElement;
+
+  const detailWage = document.getElementById("detailWage")!;
+  const detailTabelloon = document.getElementById("detailTabelloon")!;
+  const detailZonder = document.getElementById("detailZonder")!;
+  const detailMet = document.getElementById("detailMet")!;
+  const detailAk = document.getElementById("detailAk")!;
+  const detailInhouding = document.getElementById("detailInhouding")!;
+  const detailVerschil = document.getElementById("detailVerschil")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let applyLhk = true;
+
+  function calculate() {
+    const raw = wageInput.value.trim();
+    const wage = raw === "" ? Number.NaN : parseFloat(raw);
+
+    const result = calculatePayrollWithholding2027({
+      fiscalMonthlyWage: wage,
+      applyLoonheffingskorting: applyLhk,
+    });
+
+    errorBox.style.display = result.assessable ? "none" : "block";
+
+    if (!result.assessable) {
+      hero.textContent = "—";
+      detailWage.textContent = "—";
+      detailTabelloon.textContent = "—";
+      detailZonder.textContent = "—";
+      detailMet.textContent = "—";
+      detailAk.textContent = "—";
+      detailInhouding.textContent = "—";
+      detailVerschil.textContent = "—";
+      detailNote.textContent = result.error ?? "Deze situatie kan niet worden beoordeeld.";
+      return;
+    }
+
+    hero.textContent = formatEuro(result.inhouding, 2);
+    detailWage.textContent = formatEuro(result.fiscalMonthlyWage, 2);
+    detailTabelloon.textContent = formatEuro(result.usedTabelloon, 2);
+    detailZonder.textContent = formatEuro(result.loonheffingZonderLhk, 2);
+    detailMet.textContent = formatEuro(result.loonheffingMetLhk, 2);
+    detailAk.textContent = formatEuro(result.verrekendeArbeidskorting, 2);
+    detailInhouding.textContent = formatEuro(result.inhouding, 2);
+    detailVerschil.textContent = formatEuro(result.verschil, 2);
+    detailNote.textContent = result.belowMinTabelloon
+      ? "Je fiscale maandloon ligt onder het laagste tabelloon van € 4,50. In dat geval is de inhouding nihil, met én zonder loonheffingskorting."
+      : result.aboveMaxTabelloon
+        ? "Je fiscale maandloon ligt boven het hoogste tabelloon van € 11.407,50. Over het meerdere geldt het tarief van de hoogste schijf (49,50%)."
+        : `Het verschil tussen met en zonder loonheffingskorting is ${formatEuro(result.verschil, 2)}. Dit is het verschil in de voorlopige inhouding, geen automatisch definitief belastingvoordeel. Bij je aangifte inkomstenbelasting wordt het definitief verrekend en kan het eindbedrag afwijken.`;
+
+    if (financialJourney) {
+      const recs = getRecommendations({
+        calculator: "loonheffing-2027",
+        values: { fiscalMonthly: wage },
+        result,
+      });
+      updateFinancialJourney(financialJourney, recs);
+    }
+  }
+
+  function initRadios() {
+    document.getElementById("applyLoonheffingskorting")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#applyLoonheffingskorting button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      applyLhk = btn.dataset.type === "yes";
+      calculate();
+    });
+  }
+
+  calculate();
+  initRadios();
+
+  wageInput.addEventListener("input", calculate);
+  wageInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      calculate();
+      wageInput.blur();
+    }
+  });
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a { text-decoration: underline; }
+  .calc-content a:hover { text-decoration: none; }
+  .calc-content ul { margin-left: 1.25rem; margin-bottom: 1rem; }
+  .calc-content li { font-size: 1rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  .calc-error { color: #b91c1c; font-size: 0.9rem; margin-top: 0.25rem; }
+
+  .result-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .meta-badge {
+    display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted);
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 0.2rem 0.5rem;
+  }
+
+  .result-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .result-row .label { color: var(--color-text-muted); }
+  .result-row .value { font-weight: 600; color: var(--color-text); }
+  .result-row-total .label { font-weight: 700; color: var(--color-text); }
+  .result-row-total .value { font-weight: 800; color: var(--color-primary); }
+  .result-divider { height: 1px; background: var(--color-border); margin: 0.35rem 0; }
+
+  .result-note {
+    font-size: 0.82rem; color: var(--color-text-muted); background: #fff8e1;
+    border: 1px solid #f9a825; border-radius: var(--radius); padding: 0.5rem 0.75rem; margin: 0.5rem 0; line-height: 1.5;
+  }
+
+  .result-assumptions { margin-top: 0.75rem; padding: 0.75rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .result-assumptions-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  @media (max-width: 560px) {
+    .calc-content { padding: 1rem; }
+    .calc-content .page-title { font-size: 1.5rem; }
+  }
+</style>

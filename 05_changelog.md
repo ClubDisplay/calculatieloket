@@ -2,6 +2,27 @@
 
 ## 2027-01-01
 
+**Type:** Feature / Atlas / Loonheffing
+**Wijziging:** Nieuwe calculator Loonheffing berekenen 2027, Atlas-native via de Rule Resolver
+**Status:** ✅ Klaar voor review — lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
+**Branch:** `feature/loonheffing-2027-atlas`
+**Oorzaak:** Uitbreiding van het inkomencluster met een jaar-gebonden calculator die de maandelijkse loonheffing rechtstreeks uit de officiële witte maandloontabel 2027 afleest.
+**Wijziging:**
+- Nieuw Knowledge Object `nl.payroll.withholding.monthly.2027` (`docs/v2/knowledge/objects/nl.payroll.withholding.monthly.2027.yml`) met de volledige witte maandloontabel 2027 (Nederland, Standaard, jonger dan AOW): 2.535 tabellonen van € 4,50 tot € 11.407,50 in stappen van € 4,50, met loonheffing zonder/met loonheffingskorting en verrekende arbeidskorting (gehele centen).
+- Nieuwe formuleberekening `calculatePayrollWithholding2027()` in `src/lib/calculators/payroll-withholding.ts` (tabel via `resolveRule()`, geen hardcoded tabel en geen 2026-fallback).
+- Nieuwe pagina `/loonheffing-berekenen-2027/` (`src/pages/loonheffing-berekenen-2027.astro`) met invoer voor fiscaal maandloon en loonheffingskorting.
+- Calculator Registry, Recommendation Engine en Calculator Definition (`docs/v2/definitions/loonheffing-berekenen-2027.yml`) uitgebreid.
+- Reproduceerbare importmethode `scripts/import-withholding-table-2027.py` (PyMuPDF, 69 pagina's) en permanente volledigheidscontrole in de tests (2.535 rijen, eerste/laatste rij, stapgrootte, geen gaten/dubbelen).
+- De grote tabel wordt via de generator (`generate-large-data.ts`) apart gegenereerd en alleen in de engine gebundeld, zodat deze niet naar andere calculatorpagina's of de homepage wordt meegestuurd.
+**Rekenmethode:** Het fiscale maandloon wordt naar beneden afgerond op een veelvoud van € 4,50 (officiële selectieregel). Onder het laagste tabelloon (€ 4,50) is de inhouding nihil. Boven het hoogste tabelloon (€ 11.407,50) geldt 49,50% over het meerdere, afgerond op centen in het voordeel van de werknemer.
+**Officiële bronnen:** Witte maandloontabel 2027 (pdf, SHA-256 `2ee136af…`), Belastingdienst Hulpmiddel loonbelastingtabellen, Rekenvoorschriften geautomatiseerde loonadministratie.
+**Validatie:** `npm run build` geslaagd met 47 pagina's; `npm run audit:content` geslaagd; `npm run test` geslaagd met 566/566 tests in 26 bestanden; `npm run atlas:check` volledig geslaagd met 33 Knowledge Objects, 15 definities en 18 Rule Resolver-lookups. Onafhankelijke tabelfixtures (officiële waarde € 3.001,50 → € 1.075,67 / € 374,58 / € 464,33; eerste tabelrijen € 4,50 → € 1,58 en € 9,00 → € 3,17; nul- en lage inkomens; lege invoer versus expliciete nul; tussenliggende bedragen; tabelgrenzen; hoogste tabelloon; bedragen boven de tabel; LHK aan/uit). Echte Chrome-controle op 1440/768/390/320 px zonder horizontale overflow en zonder JavaScript-fouten.
+**Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (45 totaal); demo en 404 blijven uitgesloten. Geen AdSense/CMP/privacy-wijzigingen.
+
+---
+
+## 2027-01-01
+
 **Type:** Feature / Atlas / Vakantiegeld
 **Wijziging:** Nieuwe calculator Vakantiegeld 2027 berekenen, Atlas-native via de Rule Resolver
 **Status:** ✅ Gemerged via PR #102 en één keer gedeployed naar productie

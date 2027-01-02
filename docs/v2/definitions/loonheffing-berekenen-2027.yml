@@ -1,0 +1,158 @@
+id: loonheffing-2027
+slug: /loonheffing-berekenen-2027/
+product: calculatieloket.nl
+locale: nl-NL
+country: NL
+category: salaris
+subcategory: loonheffing
+priority: A
+title:
+  nl-NL: Loonheffing berekenen 2027
+description:
+  nl-NL: Indicatie van de maandelijkse loonheffing in 2027 op basis van het fiscale maandloon en de officiële witte maandloontabel.
+status: live
+route:
+  path: /loonheffing-berekenen-2027/
+  trailing_slash: true
+  canonical: https://calculatieloket.nl/loonheffing-berekenen-2027/
+calculator_module: benefits
+engine_version: '0.0'
+engine_status: inline
+engine_reference: src/pages/loonheffing-berekenen-2027.astro
+inputs:
+  - label:
+      nl-NL: Fiscaal maandloon
+    type: money
+    prefix: €
+    min: 0
+    step: 50
+    default: 3000
+    placeholder: Bijv. 3000
+    required: true
+    group: salaris
+    name: fiscalMonthlyWage
+    privacy_level: financial_input
+    help_text:
+      nl-NL: Loon voor de loonheffing van de loonstrook
+  - label:
+      nl-NL: Loonheffingskorting toepassen
+    type: checkbox
+    default: true
+    required: false
+    group: salaris
+    name: applyLoonheffingskorting
+    privacy_level: non_personal
+outputs:
+  - label:
+      nl-NL: Inhouding indicatie
+    decimals: 2
+    group: resultaat
+    highlight: true
+    name: inhouding
+    type: money
+  - label:
+      nl-NL: Loonheffing zonder loonheffingskorting
+    decimals: 2
+    group: resultaat
+    name: loonheffingZonderLhk
+    type: money
+  - label:
+      nl-NL: Loonheffing met loonheffingskorting
+    decimals: 2
+    group: resultaat
+    name: loonheffingMetLhk
+    type: money
+  - label:
+      nl-NL: Verrekende arbeidskorting
+    decimals: 2
+    group: resultaat
+    name: verrekendeArbeidskorting
+    type: money
+  - label:
+      nl-NL: Gebruikt tabelloon
+    decimals: 2
+    group: resultaat
+    name: usedTabelloon
+    type: money
+  - label:
+      nl-NL: Gebruikt belastingjaar
+    group: resultaat
+    static_value: 2027
+    name: taxYear
+    type: text
+rules:
+  - id: valid_fiscal_monthly_wage
+    type: manual_input
+    locale: nl-NL
+    country: NL
+    version: '1.0'
+    applies_to: fiscalMonthlyWage
+    source:
+      label: Calculatieloket.nl — interne validatie
+      url: https://calculatieloket.nl/
+      authority_level: internal
+    status: active
+    message:
+      nl-NL: Vul een geldig fiscaal maandloon in (0 of hoger).
+  - id: payroll_withholding_2027
+    type: informational
+    locale: nl-NL
+    country: NL
+    version: '2027'
+    applies_to: calculator
+    source:
+      label: Witte maandloontabel 2027
+      url: https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_mnd_nl_std_20270101.pdf
+      authority_level: official
+    status: active
+warnings:
+  - id: indication_only
+    message:
+      nl-NL: 'Dit is een indicatie van de loonheffing. Je werkgever past de definitieve loonheffing toe; bij je aangifte wordt dit verrekend. Het verschil met en zonder loonheffingskorting is geen automatisch definitief belastingvoordeel.'
+    severity: warning
+seo:
+  title:
+    nl-NL: Loonheffing berekenen 2027 – fiscaal maandloon | Calculatieloket
+  description:
+    nl-NL: Bereken een indicatie van de loonheffing in 2027 op basis van je fiscale maandloon. Met en zonder loonheffingskorting, gebaseerd op de officiële witte maandloontabel 2027.
+  keywords:
+    nl-NL:
+      - loonheffing 2027
+      - loonheffing berekenen 2027
+      - loonbelasting 2027
+      - fiscaal maandloon
+  schema:
+    - WebSite
+    - FAQPage
+    - HowTo
+sources:
+  - url:
+      nl-NL: https://download.belastingdienst.nl/belastingdienst/dl/rekenhulpen/loonheffing/2027/v01/pdf/wit_mnd_nl_std_20270101.pdf
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Witte maandloontabel 2027
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/hulpmiddel-loonbelastingtabellen
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Belastingdienst — Hulpmiddel loonbelastingtabellen
+  - url:
+      nl-NL: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/rekenvoorschriften-voor-de-geautomatiseerde-loonadministratie
+    domain: belastingdienst.nl
+    label:
+      nl-NL: Rekenvoorschriften geautomatiseerde loonadministratie
+disclaimers:
+  nl-NL: Deze berekening is een indicatie van de maandelijkse loonheffing. Aan deze indicatie kunnen geen rechten worden ontleend.
+privacy:
+  no_storage: true
+  client_side_only: true
+  no_tracking: true
+  no_personal_data: true
+maintenance:
+  last_review: '2027-01-01'
+  owner: Barry
+  update_frequency: yearly
+  review_on:
+    - tax_year_change
+    - legislation_change
+  source_review_required: true
