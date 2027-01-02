@@ -2333,6 +2333,63 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.tax.rate_adjustment.2027",
+    "type": "rate_adjustment",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Tariefsaanpassing aftrekposten 2027"
+    },
+    "description": {
+      "nl-NL": "Afbouw tarief aftrekposten bij een hoog inkomen (tariefsaanpassing) in 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Afbouw tarief aftrekposten bij een hoog inkomen",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zzp-uurtarief-2027",
+        "description": "Gebruikt door de ZZP-uurtarief 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zzp-uurtarief-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "tax",
+      "rate_adjustment",
+      "tariefsaanpassing",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "Bij een inkomen uit werk en woning (zonder aftrekposten) boven € 80.819 geldt in 2027 een tariefsaanpassing van 11,48%. Daardoor leveren de ondernemersaftrek en de mkb-winstvrijstelling in de hoogste belastingschijf maximaal 38,02% belastingvoordeel op in plaats van 49,50%.\n"
+    },
+    "data": {
+      "adjustment_type": "high_income_deduction_cap",
+      "percentage": 0.1148,
+      "threshold": 80819,
+      "capped_rate": 0.3802,
+      "currency": "EUR"
+    }
+  },
+  {
     "id": "nl.vat.standard",
     "type": "vat_rate",
     "country": "NL",
@@ -2415,6 +2472,62 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.zzp.health_insurance_contribution.2027",
+    "type": "health_insurance_contribution",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Inkomensafhankelijke bijdrage Zvw 2027"
+    },
+    "description": {
+      "nl-NL": "Inkomensafhankelijke bijdrage Zorgverzekeringswet (Zvw) voor zelfstandigen in 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Fiscale informatie 2027, inkomensafhankelijke bijdrage Zvw",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zzp-uurtarief-2027",
+        "description": "Gebruikt door de ZZP-uurtarief 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zzp-uurtarief-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "zzp",
+      "health_insurance_contribution",
+      "zvw",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De inkomensafhankelijke bijdrage Zvw bedraagt in 2027 5,02% van het bijdrage-inkomen, met een maximumbijdrage-inkomen van € 82.543. Voor de ondersteunde doelgroep is het bijdrage-inkomen de belastbare winst na ondernemersaftrek en mkb-winstvrijstelling, begrensd op minimaal € 0.\n"
+    },
+    "data": {
+      "contribution_type": "health_insurance",
+      "rate": 0.0502,
+      "max_income": 82543,
+      "currency": "EUR"
+    }
+  },
+  {
     "id": "nl.zzp.mkb_profit_exemption.2026",
     "type": "profit_exemption",
     "country": "NL",
@@ -2462,6 +2575,61 @@ export const generatedKnowledgeObjects = [
     ],
     "notes": {
       "nl-NL": "De MKB-winstvrijstelling bedraagt in 2026 12,70% van de winst na ondernemersaftrek."
+    },
+    "data": {
+      "exemption_type": "mkb",
+      "rate": 0.127,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "nl.zzp.mkb_profit_exemption.2027",
+    "type": "profit_exemption",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "MKB-winstvrijstelling 2027"
+    },
+    "description": {
+      "nl-NL": "MKB-winstvrijstelling voor ondernemers in 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zzp-uurtarief-2027",
+        "description": "Gebruikt door de ZZP-uurtarief 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zzp-uurtarief-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "zzp",
+      "profit_exemption",
+      "mkb",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De MKB-winstvrijstelling bedraagt in 2027 12,70% van de winst na aftrek van de ondernemersaftrek. De vrijstelling wordt berekend na de ondernemersaftrek.\n"
     },
     "data": {
       "exemption_type": "mkb",
@@ -2525,6 +2693,61 @@ export const generatedKnowledgeObjects = [
     }
   },
   {
+    "id": "nl.zzp.self_employed_deduction.2027",
+    "type": "entrepreneur_deduction",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Zelfstandigenaftrek 2027"
+    },
+    "description": {
+      "nl-NL": "Zelfstandigenaftrek voor ondernemers in 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zzp-uurtarief-2027",
+        "description": "Gebruikt door de ZZP-uurtarief 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zzp-uurtarief-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "zzp",
+      "entrepreneur_deduction",
+      "self_employed",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De zelfstandigenaftrek bedraagt in 2027 € 900 (€ 450 bij AOW-leeftijd). De aftrek kan niet hoger zijn dan de winst vóór ondernemersaftrek, tenzij de startersaftrek wordt toegepast: dan vervalt de winstbegrenzing en geldt de volledige zelfstandigenaftrek. Het niet-gerealiseerde deel kan als niet-gerealiseerde zelfstandigenaftrek worden doorgeschoven. Voorwaarde is onder meer het urencriterium van 1.225 uur per kalenderjaar en ondernemer zijn voor de inkomstenbelasting.\n"
+    },
+    "data": {
+      "deduction_type": "self_employed",
+      "amount": 900,
+      "currency": "EUR"
+    }
+  },
+  {
     "id": "nl.zzp.starter_deduction.2026",
     "type": "entrepreneur_deduction",
     "country": "NL",
@@ -2576,6 +2799,61 @@ export const generatedKnowledgeObjects = [
     "data": {
       "deduction_type": "starter",
       "amount": 2123,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "nl.zzp.starter_deduction.2027",
+    "type": "entrepreneur_deduction",
+    "country": "NL",
+    "locale": "nl-NL",
+    "title": {
+      "nl-NL": "Startersaftrek 2027"
+    },
+    "description": {
+      "nl-NL": "Startersaftrek voor beginnende ondernemers in 2027."
+    },
+    "status": "active",
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "authority": {
+      "level": "official",
+      "last_review": "2027-01-01",
+      "name": "belastingdienst"
+    },
+    "sources": [
+      {
+        "label": "Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek",
+        "authority_level": "official",
+        "domain": "belastingdienst.nl",
+        "last_verified": "2027-01-01"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "used_by",
+        "target": "calculator.zzp-uurtarief-2027",
+        "description": "Gebruikt door de ZZP-uurtarief 2027 calculator."
+      }
+    ],
+    "used_by": [
+      "calculator.zzp-uurtarief-2027"
+    ],
+    "version": "2027-01-01",
+    "tags": [
+      "zzp",
+      "entrepreneur_deduction",
+      "starter",
+      "2027",
+      "netherlands"
+    ],
+    "notes": {
+      "nl-NL": "De startersaftrek is in 2027 sterk afgebouwd naar € 10 (€ 5 bij AOW-leeftijd) en wordt opgeteld bij de zelfstandigenaftrek. De zelfstandigenaftrek en de startersaftrek samen kunnen hoger zijn dan de winst; dan ontstaat een verlies.\n"
+    },
+    "data": {
+      "deduction_type": "starter",
+      "amount": 10,
       "currency": "EUR"
     }
   }

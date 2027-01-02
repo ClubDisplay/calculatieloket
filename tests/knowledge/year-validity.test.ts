@@ -40,6 +40,11 @@ const MULTI_YEAR_OPEN_ENDED = [
   "nl.tax.ahk.2027",
   "nl.tax.ak.2027",
   "nl.tax.box1.2027",
+  "nl.tax.rate_adjustment.2027",
+  "nl.zzp.health_insurance_contribution.2027",
+  "nl.zzp.mkb_profit_exemption.2027",
+  "nl.zzp.self_employed_deduction.2027",
+  "nl.zzp.starter_deduction.2027",
 ] as const;
 
 const RUNTIME_CALCULATOR_OBJECTS = [
@@ -55,6 +60,11 @@ const RUNTIME_CALCULATOR_OBJECTS = [
   "nl.allowance.childbudget.2027",
   "nl.payroll.special-remuneration.2027",
   "nl.payroll.withholding.monthly.2027",
+  "nl.tax.rate_adjustment.2027",
+  "nl.zzp.health_insurance_contribution.2027",
+  "nl.zzp.mkb_profit_exemption.2027",
+  "nl.zzp.self_employed_deduction.2027",
+  "nl.zzp.starter_deduction.2027",
   "nl.mortgage.formula.2026",
   "nl.import.costs.2026",
   "nl.zzp.mkb_profit_exemption.2026",
@@ -85,9 +95,9 @@ const DOCUMENTARY_OBJECTS = [
 const DRAFT_DOCUMENTARY_OBJECTS = ["fr.tax.income.2026", "es.tax.income.2026"] as const;
 
 describe("Knowledge Object year validity and runtime roles", () => {
-  it("contains exactly 33 objects", () => {
-    expect(knowledgeObjects).toHaveLength(33);
-    expect(new Set(ids).size).toBe(33);
+  it("contains exactly 38 objects", () => {
+    expect(knowledgeObjects).toHaveLength(38);
+    expect(new Set(ids).size).toBe(38);
   });
 
   it("closes every year-bound 2026 object after 31 December 2026", () => {

@@ -9,6 +9,7 @@ import { huurtoeslag2027Rules } from "./rules/huurtoeslag-2027";
 import { kindgebondenBudget2027Rules } from "./rules/kindgebonden-budget-2027";
 import { vakantiegeld2027Rules } from "./rules/vakantiegeld-2027";
 import { loonheffing2027Rules } from "./rules/loonheffing-2027";
+import { zzpUurtarief2027Rules } from "./rules/zzp-uurtarief-2027";
 import { importCostsRules } from "./rules/import-costs";
 import { vacationPayRules } from "./rules/vacation-pay";
 
@@ -26,6 +27,7 @@ export const recommendationRegistry: Record<string, RecommendationRule> = {
   "kindgebonden-budget-2027": kindgebondenBudget2027Rules,
   "vakantiegeld-2027": vakantiegeld2027Rules,
   "loonheffing-2027": loonheffing2027Rules,
+  "zzp-uurtarief-2027": zzpUurtarief2027Rules,
   "auto-importkosten": importCostsRules,
   vakantiegeld: vacationPayRules,
 };

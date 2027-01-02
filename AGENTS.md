@@ -228,8 +228,8 @@ PUBLIC_ADS_ENABLED=true
 - **Auto ads laden pas na marketingtoestemming**: BaseLayout laadt de uitgeverscode via Cookiebot; er zijn geen handmatige advertentieblokken of voorbeeld-ID's.
 - **Calculator logic is client-side vanilla JS**. Scripts voor calculators staan inline in de pagina's of componenten.
 - **Audit faalt bij hard claims**: vermijd "recht op", "exact", "garantie" in nieuwe content.
-- **Route- en sitemapcount**: de build bevat 47 Astro-routes: 45 canonieke sitemap-URL's plus de demo- en 404-pagina. De sitemap bevat 45 URL's; demo en 404 zijn bewust uitgesloten.
-- **Contentcount**: de Atlas-registry bevat 18 actieve calculators. De kennisbank heeft 13 artikelen plus het overzicht; er zijn 5 categoriepagina's en 33 Knowledge Objects.
+- **Route- en sitemapcount**: de build bevat 48 Astro-routes: 46 canonieke sitemap-URL's plus de demo- en 404-pagina. De sitemap bevat 46 URL's; demo en 404 zijn bewust uitgesloten.
+- **Contentcount**: de Atlas-registry bevat 19 actieve calculators. De kennisbank heeft 13 artikelen plus het overzicht; er zijn 5 categoriepagina's en 38 Knowledge Objects.
 - **Google Search Console cache**: na deploy kan het 24–72 uur duren voordat Search Console de nieuwe sitemap verwerkt. Laatste read date in GSC is de beste indicator.
 
 ## Dutch-specific details

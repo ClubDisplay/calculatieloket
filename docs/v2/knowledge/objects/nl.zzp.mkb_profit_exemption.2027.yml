@@ -1,0 +1,42 @@
+id: nl.zzp.mkb_profit_exemption.2027
+type: profit_exemption
+country: NL
+locale: nl-NL
+title:
+  nl-NL: MKB-winstvrijstelling 2027
+description:
+  nl-NL: MKB-winstvrijstelling voor ondernemers in 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek
+    url: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+relationships:
+  - relation: used_by
+    target: calculator.zzp-uurtarief-2027
+    description: Gebruikt door de ZZP-uurtarief 2027 calculator.
+used_by:
+  - calculator.zzp-uurtarief-2027
+version: '2027-01-01'
+tags:
+  - zzp
+  - profit_exemption
+  - mkb
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: >
+    De MKB-winstvrijstelling bedraagt in 2027 12,70% van de winst na aftrek van
+    de ondernemersaftrek. De vrijstelling wordt berekend na de ondernemersaftrek.
+data:
+  exemption_type: mkb
+  rate: 0.127
+  currency: EUR

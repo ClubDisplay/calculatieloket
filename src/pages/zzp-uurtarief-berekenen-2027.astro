@@ -1,0 +1,556 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CrossSellCards from "../components/CrossSellCards.astro";
+import CalculatorShell from "../components/calculator/CalculatorShell.astro";
+import InputPanel from "../components/calculator/InputPanel.astro";
+import ResultPanel from "../components/calculator/ResultPanel.astro";
+import UseCasesPanel from "../components/calculator/UseCasesPanel.astro";
+import FaqAccordion from "../components/calculator/FaqAccordion.astro";
+import ToolFooter from "../components/calculator/ToolFooter.astro";
+import SourceCards from "../components/SourceCards.astro";
+import TrustPanel from "../components/calculator/TrustPanel.astro";
+import TaxYearNotice from "../components/calculator/TaxYearNotice.astro";
+import HowToSchema from "../components/calculator/HowToSchema.astro";
+import InlineSources from "../components/calculator/InlineSources.astro";
+import KennisbankLink from "../components/KennisbankLink.astro";
+import { calculateZzpUurtarief2027 } from "../lib/calculators/zzp-uurtarief-2027";
+import { getRecommendations } from "../lib/recommendations/engine";
+import { formatEuro } from "../lib/format/currency";
+
+const title = "ZZP-uurtarief berekenen 2027 – tarief voor je netto inkomen | Calculatieloket";
+const description =
+  "Bereken welk uurtarief je als zzp'er in 2027 nodig hebt voor je gewenste netto inkomen. Rekening houdend met zelfstandigenaftrek, mkb-winstvrijstelling en Zvw.";
+
+const defaultInput = {
+  desiredNetMonthly: 3000,
+  workWeeksPerYear: 46,
+  hoursPerWeek: 40,
+  billableMode: "percentage" as const,
+  billablePercentage: 70,
+  yearlyBusinessCosts: 5000,
+  pensionReservationMonthly: 0,
+  aovReservationMonthly: 0,
+  applySelfEmployedDeduction: true,
+  applyStarterDeduction: false,
+};
+
+const initialResult = calculateZzpUurtarief2027(defaultInput);
+
+const lastUpdated = "1 januari 2027";
+
+const useCases = [
+  {
+    id: "zzp-calculator",
+    title: "ZZP calculator",
+    description: "Bekijk je nettowinst en belastingdruk als zzp'er.",
+    href: "/zzp-calculator/",
+    accent: "#7c3aed",
+  },
+  {
+    id: "bruto-netto-2027",
+    title: "Bruto netto 2027",
+    description: "Bereken een indicatie van je nettoloon in loondienst.",
+    href: "/bruto-netto-2027/",
+    accent: "#2563eb",
+  },
+  {
+    id: "btw",
+    title: "BTW calculator",
+    description: "Reken bedragen exclusief en inclusief btw om.",
+    href: "/btw-calculator/",
+    accent: "#f59e0b",
+  },
+];
+
+const sources = [
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Ondernemersaftrek en investeringsaftrek 2027",
+    description: "Zelfstandigenaftrek, startersaftrek en mkb-winstvrijstelling 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek",
+  },
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Inkomensafhankelijke bijdrage Zvw 2027",
+    description: "Percentage en maximumbijdrage-inkomen Zvw 2027.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet",
+  },
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Afbouw tarief aftrekposten",
+    description: "Tariefsaanpassing aftrekposten bij een hoog inkomen.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen",
+  },
+  {
+    label: "Officiële bron",
+    title: "Belastingdienst — Voorwaarden urencriterium",
+    description: "Het urencriterium van 1.225 uur en de voorwaarden.",
+    href: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium",
+  },
+];
+
+const faq = [
+  {
+    question: "Is het benodigde uurtarief inclusief of exclusief btw?",
+    answer: "Exclusief btw. De berekening gaat uit van omzet exclusief btw, omdat btw voor jou als ondernemer geen netto-inkomen is. De btw die je in rekening brengt, draag je af aan de Belastingdienst.",
+  },
+  {
+    question: "Waarom moet ik onderscheid maken tussen declarabele uren en het urencriterium?",
+    answer: "Declarabele uren zijn de uren die je daadwerkelijk aan klanten factureert. Het urencriterium (1.225 uur per jaar) gaat over álle uren die je aan je onderneming besteedt, dus ook acquisitie, administratie en reistijd. Declarabele uren en uren voor het urencriterium zijn dus niet hetzelfde.",
+  },
+  {
+    question: "Krijg ik automatisch zelfstandigenaftrek als zzp'er?",
+    answer: "Nee. Je krijgt alleen zelfstandigenaftrek als je ondernemer bent voor de inkomstenbelasting én voldoet aan het urencriterium van 1.225 uur per jaar (en de andere voorwaarden). Alleen de beroepsnaam 'zzp'er' is niet genoeg.",
+  },
+  {
+    question: "Zijn pensioen- en AOV-reserveringen aftrekbaar?",
+    answer: "Uitsluitend reserveringen zijn in deze calculator niet automatisch fiscaal aftrekbaar; ze worden behandeld als bedragen die je na belasting opzijzet. Werkelijk betaalde kwalificerende premies (zoals een AOV die aan de voorwaarden voldoet) kunnen onder voorwaarden wél aftrekbaar zijn, maar dat fiscale voordeel wordt in deze calculator niet meegenomen.",
+  },
+  {
+    question: "Geldt dit ook voor de AOW-leeftijd of ander inkomen?",
+    answer: "Nee. De calculator gaat uit van een zelfstandige jonger dan de AOW-leeftijd, zonder ander inkomen en zonder bijzondere fiscale omstandigheden. Bij ander inkomen of een AOW-situatie wijken de tarieven en kortingen af.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calculatieloket.nl/" },
+    { "@type": "ListItem", "position": 2, "name": "Ondernemen", "item": "https://calculatieloket.nl/categorie/ondernemen/" },
+    { "@type": "ListItem", "position": 3, "name": "ZZP-uurtarief 2027", "item": "https://calculatieloket.nl/zzp-uurtarief-berekenen-2027/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} containerClass="container-wide">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <HowToSchema
+    slot="head"
+    name="ZZP-uurtarief 2027 berekenen"
+    description="Stappen om het benodigde uurtarief voor je gewenste netto inkomen als zzp'er in 2027 te berekenen."
+    totalTime="PT1M"
+    steps={[
+      { name: "Vul je gewenste netto inkomen in", text: "Geef aan welk netto privé-inkomen je per maand wilt." },
+      { name: "Geef je uren en declarabel percentage aan", text: "Vul werkweken, werkuren en het declarabel percentage in." },
+      { name: "Vul je zakelijke kosten in", text: "Geef de jaarlijkse zakelijke kosten exclusief verrekenbare btw op." },
+      { name: "Geef de ondernemersregelingen aan", text: "Kies of je aan de voorwaarden voor zelfstandigenaftrek en startersaftrek voldoet." },
+      { name: "Bekijk het benodigde uurtarief", text: "De calculator toont het benodigde uurtarief en de opbouw van de berekening." },
+    ]}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Home", href: "/" },
+    { label: "Ondernemen", href: "/categorie/ondernemen/" },
+    { label: "ZZP-uurtarief 2027", current: true },
+  ]} />
+
+  <TaxYearNotice
+    year={2027}
+    description="Deze indicatie gebruikt de officiële 2027-parameters voor zelfstandigen jonger dan de AOW-leeftijd, zonder ander inkomen."
+    href="/zzp-calculator/"
+    linkLabel="Naar ZZP calculator"
+    assumptions="Het benodigde uurtarief is een indicatie. De definitieve belasting volgt uit je aangifte inkomstenbelasting en kan afwijken."
+  />
+
+  <CalculatorShell title="ZZP-uurtarief berekenen 2027" subtitle="Bereken welk uurtarief exclusief btw je nodig hebt voor je gewenste netto inkomen.">
+    <InputPanel title="Jouw situatie" slot="input">
+      <p class="input-note">De calculator gaat uit van een zelfstandige jonger dan de AOW-leeftijd, ondernemer voor de inkomstenbelasting, zonder ander inkomen. Declarabele uren en uren voor het urencriterium zijn niet hetzelfde.</p>
+
+      <div class="form-group">
+        <label for="desiredNetMonthly">Gewenst netto privé-inkomen per maand</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="desiredNetMonthly" value={defaultInput.desiredNetMonthly} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="workWeeksPerYear">Werkweken per jaar</label>
+        <input type="number" id="workWeeksPerYear" value={defaultInput.workWeeksPerYear} min="1" max="53" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="hoursPerWeek">Werkuren per week</label>
+        <input type="number" id="hoursPerWeek" value={defaultInput.hoursPerWeek} min="1" max="168" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Declarabele uren opgeven als</label>
+        <div class="radio-group" id="billableMode" role="group" aria-label="Declarabele uren">
+          <button type="button" data-type="percentage" class="active" aria-pressed="true">Percentage</button>
+          <button type="button" data-type="hours" aria-pressed="false">Aantal uren</button>
+        </div>
+      </div>
+
+      <div id="percentageFields" class="form-group">
+        <label for="billablePercentage">Declarabel percentage</label>
+        <div class="input-suffix">
+          <input type="number" id="billablePercentage" value={defaultInput.billablePercentage} min="0" max="100" step="1" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div id="hoursFields" class="form-group" style="display:none;">
+        <label for="billableHours">Declarabele uren per jaar</label>
+        <input type="number" id="billableHours" value="" min="0" step="1" placeholder="Bijv. 1300" />
+      </div>
+
+      <div class="form-group">
+        <label for="yearlyBusinessCosts">Jaarlijkse zakelijke kosten <span class="hint">(exclusief verrekenbare btw)</span></label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="yearlyBusinessCosts" value={defaultInput.yearlyBusinessCosts} min="0" step="100" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="pensionReservationMonthly">Gewenste pensioenreservering per maand</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="pensionReservationMonthly" value={defaultInput.pensionReservationMonthly} min="0" step="50" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="aovReservationMonthly">Gewenste AOV-reservering per maand</label>
+        <div class="input-prefix">
+          <span class="prefix">&euro;</span>
+          <input type="number" id="aovReservationMonthly" value={defaultInput.aovReservationMonthly} min="0" step="50" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Voldoet aan voorwaarden zelfstandigenaftrek</label>
+        <div class="radio-group" id="applySelfEmployedDeduction" role="group" aria-label="Zelfstandigenaftrek">
+          <button type="button" data-type="yes" class="active" aria-pressed="true">Ja</button>
+          <button type="button" data-type="no" aria-pressed="false">Nee</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Voldoet aan voorwaarden startersaftrek</label>
+        <div class="radio-group" id="applyStarterDeduction" role="group" aria-label="Startersaftrek">
+          <button type="button" data-type="yes" aria-pressed="false">Ja</button>
+          <button type="button" data-type="no" class="active" aria-pressed="true">Nee</button>
+        </div>
+      </div>
+
+      <p class="calc-live-status" aria-live="polite">Resultaat wordt automatisch bijgewerkt.</p>
+      <p class="calc-error" id="calcError" style="display:none;">Controleer de invoer: het declarabel percentage moet tussen 0 en 100 liggen en de declarabele uren kunnen niet hoger zijn dan de werkuren.</p>
+    </InputPanel>
+
+    <ResultPanel
+      slot="result"
+      title="Benodigd uurtarief"
+      heroLabel="Uurtarief exclusief btw"
+      heroValue={initialResult.valid ? formatEuro(initialResult.requiredHourlyRate, 2) : "—"}
+      heroSubtext="Benodigd uurtarief voor je netto inkomen (2027)"
+      badge="Indicatie"
+    >
+      <div class="result-meta">
+        <span class="meta-badge">Belastingjaar: 2027</span>
+        <span class="meta-badge">Ondernemer inkomstenbelasting</span>
+      </div>
+
+      <div class="result-row"><span class="label">Declarabele uren per jaar</span><span class="value" id="detailBillableHours">{formatEuro(initialResult.totalBillableHours, 0)}</span></div>
+      <div class="result-row"><span class="label">Benodigde jaaromzet (excl. btw)</span><span class="value" id="detailRevenue">{formatEuro(initialResult.requiredYearlyRevenue, 0)}</span></div>
+      <div class="result-row"><span class="label">Zakelijke kosten</span><span class="value" id="detailCosts">{formatEuro(initialResult.yearlyCosts, 0)}</span></div>
+      <div class="result-row"><span class="label">Winst vóór belasting</span><span class="value" id="detailProfit">{formatEuro(initialResult.profit, 0)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row"><span class="label">Ondernemersaftrek</span><span class="value" id="detailDeductions">{formatEuro(initialResult.totalEntrepreneurDeductions, 0)}</span></div>
+      <div class="result-row"><span class="label">Mkb-winstvrijstelling</span><span class="value" id="detailMkb">{formatEuro(initialResult.mkbExemptionAmount, 0)}</span></div>
+      <div class="result-row"><span class="label">Inkomstenbelasting</span><span class="value" id="detailTax">{formatEuro(initialResult.totalTaxDue, 0)}</span></div>
+      <div class="result-row"><span class="label">Bijdrage Zvw</span><span class="value" id="detailZvw">{formatEuro(initialResult.zvwContribution, 0)}</span></div>
+      <div class="result-row"><span class="label">Reserveringen (pensioen + AOV)</span><span class="value" id="detailReservations">{formatEuro(initialResult.yearlyPension + initialResult.yearlyAov, 0)}</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row result-row-total"><span class="label">Netto beschikbaar inkomen per maand</span><span class="value" id="detailNetMonthly">{formatEuro(initialResult.netMonthly, 0)}</span></div>
+
+      <p class="result-note" id="detailNote">Het benodigde uurtarief is een indicatie op basis van de officiële 2027-parameters. De definitieve belasting en Zvw-bijdrage volgen uit je aangifte en kunnen afwijken. Pensioen- en AOV-reserveringen zijn hier als privéreserveringen na belasting behandeld; werkelijk betaalde kwalificerende premies kunnen onder voorwaarden aftrekbaar zijn, maar dat voordeel wordt niet meegenomen.</p>
+
+      <div class="result-assumptions">
+        <div class="result-assumptions-title">Gebruikte uitgangspunten 2027</div>
+        <div class="result-row"><span class="label">Zelfstandigenaftrek</span><span class="value" id="detailSelf">{formatEuro(initialResult.selfEmployedDeduction, 0)}</span></div>
+        <div class="result-row"><span class="label">Startersaftrek</span><span class="value" id="detailStarter">{formatEuro(initialResult.starterDeduction, 0)}</span></div>
+        <div class="result-row"><span class="label">Tariefsaanpassing</span><span class="value" id="detailRateAdj">{formatEuro(initialResult.rateAdjustment, 0)}</span></div>
+      </div>
+
+      <InlineSources title="Gebruikte bronnen" items={sources} />
+    </ResultPanel>
+
+    <TrustPanel slot="result" lastUpdated={lastUpdated} sourcesId="calculator-sources" />
+
+    <UseCasesPanel title="Wat kun je hiermee?" items={useCases} slot="useCases" />
+
+    <SourceCards id="calculator-sources" title="Bronnen" items={sources} slot="sources" />
+
+    <FaqAccordion title="Veelgestelde vragen" items={faq} slot="faq" />
+
+    <ToolFooter categoryLink="/categorie/ondernemen/" categoryLabel="Ondernemen"
+      slot="footer"
+      disclaimer="Deze berekening is een indicatie van het benodigde uurtarief op basis van de officiële 2027-parameters. Aan deze indicatie kunnen geen rechten worden ontleend. Raadpleeg voor je specifieke situatie een boekhouder of belastingadviseur."
+      lastUpdated={lastUpdated}
+    />
+  </CalculatorShell>
+
+  <div class="calculator-card calc-content" id="calculator-content">
+    <h1 class="page-title">ZZP-uurtarief berekenen 2027</h1>
+    <KennisbankLink href="/kennisbank/zzp-uurtarief-uitleg/" label="ZZP-uurtarief: complete uitleg" description="Lees hoe je een uurtarief berekent en welke kosten je meeneemt." />
+
+    <p>Bereken welk <strong>uurtarief exclusief btw</strong> je in 2027 nodig hebt om je gewenste netto inkomen te behalen. De calculator houdt rekening met de zelfstandigenaftrek, startersaftrek, mkb-winstvrijstelling, inkomstenbelasting en de bijdrage Zvw.</p>
+    <p>Bekijk ook de <a href="/zzp-calculator/">ZZP calculator</a> of vergelijk met <a href="/bruto-netto-2027/">loondienst in 2027</a>.</p>
+
+    <h2>Declarabele uren versus urencriterium</h2>
+    <p>Je <strong>declarabele uren</strong> zijn de uren die je aan klanten factureert. Het <strong>urencriterium</strong> (1.225 uur per jaar) telt álle uren die je aan je onderneming besteedt, dus ook administratie, acquisitie en reistijd. Die twee zijn niet hetzelfde.</p>
+
+    <h2>Ondernemersaftrek en mkb-winstvrijstelling</h2>
+    <p>Voldoe je aan het urencriterium en ben je ondernemer voor de inkomstenbelasting, dan kun je de <strong>zelfstandigenaftrek</strong> van € 900 (2027) toepassen. De <strong>startersaftrek</strong> is in 2027 afgebouwd naar € 10. Daarna geldt de <strong>mkb-winstvrijstelling</strong> van 12,7% over de winst na ondernemersaftrek.</p>
+
+    <h2>Fiscale wijzigingen 2027</h2>
+    <ul class="calc-list">
+      <li>Zelfstandigenaftrek verlaagd naar € 900.</li>
+      <li>Startersaftrek sterk afgebouwd naar € 10.</li>
+      <li>Mkb-winstvrijstelling blijft 12,7%.</li>
+      <li>Bij een hoog inkomen geldt een tariefsaanpassing: aftrekposten in de hoogste schijf leveren maximaal 38,02% voordeel op.</li>
+      <li>Bijdrage Zvw: 5,02% tot een maximumbijdrage-inkomen van € 82.543.</li>
+    </ul>
+
+    <h2>Praktijkvoorbeeld</h2>
+    <p>Stel je wilt {formatEuro(defaultInput.desiredNetMonthly, 0)} netto per maand, werkt {defaultInput.workWeeksPerYear} weken van {defaultInput.hoursPerWeek} uur, en {defaultInput.billablePercentage}% van je uren is declarabel. Bij {formatEuro(defaultInput.yearlyBusinessCosts, 0)} zakelijke kosten heb je een uurtarief van <strong>{formatEuro(initialResult.requiredHourlyRate, 2)}</strong> nodig.</p>
+  </div>
+
+  <CrossSellCards
+    title="Ook handig om te berekenen"
+    items={[
+      { href: "/zzp-calculator/", title: "ZZP calculator", description: "Bekijk je nettowinst en belastingdruk.", accent: "#7c3aed" },
+      { href: "/bruto-netto-2027/", title: "Bruto netto 2027", description: "Vergelijk met loondienst.", accent: "#2563eb" },
+      { href: "/btw-calculator/", title: "BTW calculator", description: "Reken btw om.", accent: "#f59e0b" },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  import { calculateZzpUurtarief2027 } from "../lib/calculators/zzp-uurtarief-2027";
+  import { formatEuro } from "../lib/format/currency";
+
+  const desiredInput = document.getElementById("desiredNetMonthly") as HTMLInputElement;
+  const weeksInput = document.getElementById("workWeeksPerYear") as HTMLInputElement;
+  const hoursInput = document.getElementById("hoursPerWeek") as HTMLInputElement;
+  const percentageInput = document.getElementById("billablePercentage") as HTMLInputElement;
+  const billableHoursInput = document.getElementById("billableHours") as HTMLInputElement;
+  const percentageFields = document.getElementById("percentageFields") as HTMLDivElement;
+  const hoursFields = document.getElementById("hoursFields") as HTMLDivElement;
+  const costsInput = document.getElementById("yearlyBusinessCosts") as HTMLInputElement;
+  const pensionInput = document.getElementById("pensionReservationMonthly") as HTMLInputElement;
+  const aovInput = document.getElementById("aovReservationMonthly") as HTMLInputElement;
+  const hero = document.querySelector(".calc-result-panel-hero") as HTMLElement;
+  const errorBox = document.getElementById("calcError") as HTMLElement;
+
+  const detailBillableHours = document.getElementById("detailBillableHours")!;
+  const detailRevenue = document.getElementById("detailRevenue")!;
+  const detailCosts = document.getElementById("detailCosts")!;
+  const detailProfit = document.getElementById("detailProfit")!;
+  const detailDeductions = document.getElementById("detailDeductions")!;
+  const detailMkb = document.getElementById("detailMkb")!;
+  const detailTax = document.getElementById("detailTax")!;
+  const detailZvw = document.getElementById("detailZvw")!;
+  const detailReservations = document.getElementById("detailReservations")!;
+  const detailNetMonthly = document.getElementById("detailNetMonthly")!;
+  const detailSelf = document.getElementById("detailSelf")!;
+  const detailStarter = document.getElementById("detailStarter")!;
+  const detailRateAdj = document.getElementById("detailRateAdj")!;
+  const detailNote = document.getElementById("detailNote")!;
+
+  let billableMode: "percentage" | "hours" = "percentage";
+  let applySelf = true;
+  let applyStarter = false;
+
+  const euro = (n: number) => formatEuro(n, 0);
+
+  function calculate() {
+    const result = calculateZzpUurtarief2027({
+      desiredNetMonthly: parseFloat(desiredInput.value),
+      workWeeksPerYear: parseFloat(weeksInput.value),
+      hoursPerWeek: parseFloat(hoursInput.value),
+      billableMode,
+      billablePercentage: billableMode === "percentage" ? parseFloat(percentageInput.value) : undefined,
+      billableHours: billableMode === "hours" ? parseFloat(billableHoursInput.value) : undefined,
+      yearlyBusinessCosts: parseFloat(costsInput.value),
+      pensionReservationMonthly: parseFloat(pensionInput.value),
+      aovReservationMonthly: parseFloat(aovInput.value),
+      applySelfEmployedDeduction: applySelf,
+      applyStarterDeduction: applyStarter,
+    });
+
+    errorBox.style.display = result.valid ? "none" : "block";
+
+    if (!result.valid) {
+      hero.textContent = "—";
+      detailBillableHours.textContent = "—";
+      detailRevenue.textContent = "—";
+      detailCosts.textContent = "—";
+      detailProfit.textContent = "—";
+      detailDeductions.textContent = "—";
+      detailMkb.textContent = "—";
+      detailTax.textContent = "—";
+      detailZvw.textContent = "—";
+      detailReservations.textContent = "—";
+      detailNetMonthly.textContent = "—";
+      detailSelf.textContent = "—";
+      detailStarter.textContent = "—";
+      detailRateAdj.textContent = "—";
+      detailNote.textContent = result.error ?? "Deze situatie kan niet worden beoordeeld.";
+      return;
+    }
+
+    hero.textContent = formatEuro(result.requiredHourlyRate, 2);
+    detailBillableHours.textContent = formatEuro(result.totalBillableHours, 0);
+    detailRevenue.textContent = euro(result.requiredYearlyRevenue);
+    detailCosts.textContent = euro(result.yearlyCosts);
+    detailProfit.textContent = euro(result.profit);
+    detailDeductions.textContent = euro(result.totalEntrepreneurDeductions);
+    detailMkb.textContent = euro(result.mkbExemptionAmount);
+    detailTax.textContent = euro(result.totalTaxDue);
+    detailZvw.textContent = euro(result.zvwContribution);
+    detailReservations.textContent = euro(result.yearlyPension + result.yearlyAov);
+    detailNetMonthly.textContent = euro(result.netMonthly);
+    detailSelf.textContent = euro(result.selfEmployedDeduction);
+    detailStarter.textContent = euro(result.starterDeduction);
+    detailRateAdj.textContent = euro(result.rateAdjustment);
+    detailNote.textContent = "Het benodigde uurtarief is een indicatie op basis van de officiële 2027-parameters. De definitieve belasting en Zvw-bijdrage volgen uit je aangifte en kunnen afwijken. Pensioen- en AOV-reserveringen zijn hier als privéreserveringen na belasting behandeld; werkelijk betaalde kwalificerende premies kunnen onder voorwaarden aftrekbaar zijn, maar dat voordeel wordt niet meegenomen.";
+  }
+
+  function initRadios() {
+    document.getElementById("billableMode")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#billableMode button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      billableMode = btn.dataset.type as "percentage" | "hours";
+      percentageFields.style.display = billableMode === "percentage" ? "block" : "none";
+      hoursFields.style.display = billableMode === "hours" ? "block" : "none";
+      calculate();
+    });
+
+    document.getElementById("applySelfEmployedDeduction")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#applySelfEmployedDeduction button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      applySelf = btn.dataset.type === "yes";
+      calculate();
+    });
+
+    document.getElementById("applyStarterDeduction")!.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+      if (!btn) return;
+      document.querySelectorAll("#applyStarterDeduction button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      applyStarter = btn.dataset.type === "yes";
+      calculate();
+    });
+  }
+
+  calculate();
+  initRadios();
+
+  const inputs = [desiredInput, weeksInput, hoursInput, percentageInput, billableHoursInput, costsInput, pensionInput, aovInput];
+  inputs.forEach((el) => el.addEventListener("input", calculate));
+</script>
+
+<style>
+  .input-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background: #fff8e1;
+    border: 1px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .calc-content {
+    padding: 1.5rem;
+  }
+
+  .calc-content h1,
+  .calc-content h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .calc-content .page-title {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .calc-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-content a { text-decoration: underline; }
+  .calc-content a:hover { text-decoration: none; }
+  .calc-content ul { margin-left: 1.25rem; margin-bottom: 1rem; }
+  .calc-content li { font-size: 1rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  .calc-error { color: #b91c1c; font-size: 0.9rem; margin-top: 0.25rem; }
+
+  .result-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .meta-badge {
+    display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted);
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 0.2rem 0.5rem;
+  }
+
+  .result-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .result-row .label { color: var(--color-text-muted); }
+  .result-row .value { font-weight: 600; color: var(--color-text); }
+  .result-row-total .label { font-weight: 700; color: var(--color-text); }
+  .result-row-total .value { font-weight: 800; color: var(--color-primary); }
+  .result-divider { height: 1px; background: var(--color-border); margin: 0.35rem 0; }
+
+  .result-note {
+    font-size: 0.82rem; color: var(--color-text-muted); background: #fff8e1;
+    border: 1px solid #f9a825; border-radius: var(--radius); padding: 0.5rem 0.75rem; margin: 0.5rem 0; line-height: 1.5;
+  }
+
+  .result-assumptions { margin-top: 0.75rem; padding: 0.75rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .result-assumptions-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+
+  @media (max-width: 560px) {
+    .calc-content { padding: 1rem; }
+    .calc-content .page-title { font-size: 1.5rem; }
+  }
+</style>

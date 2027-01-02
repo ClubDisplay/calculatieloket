@@ -38,6 +38,10 @@ describe("search aliases", () => {
     expectCalculator("loonheffing 2027", ["Loonheffing berekenen 2027"]);
   });
 
+  it('"zzp uurtarief 2027" toont de ZZP-uurtarief 2027 calculator', () => {
+    expectCalculator("zzp uurtarief 2027", ["ZZP-uurtarief berekenen 2027"]);
+  });
+
   it('"huur" toont minimaal de Toeslagen calculator', () => {
     expectCalculator("huur", ["Toeslagen calculator", "Huurtoeslag berekenen"]);
   });

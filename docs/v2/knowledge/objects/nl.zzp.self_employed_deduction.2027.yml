@@ -1,0 +1,47 @@
+id: nl.zzp.self_employed_deduction.2027
+type: entrepreneur_deduction
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Zelfstandigenaftrek 2027
+description:
+  nl-NL: Zelfstandigenaftrek voor ondernemers in 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Fiscale informatie 2027, ondernemersaftrek en investeringsaftrek
+    url: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+relationships:
+  - relation: used_by
+    target: calculator.zzp-uurtarief-2027
+    description: Gebruikt door de ZZP-uurtarief 2027 calculator.
+used_by:
+  - calculator.zzp-uurtarief-2027
+version: '2027-01-01'
+tags:
+  - zzp
+  - entrepreneur_deduction
+  - self_employed
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: >
+    De zelfstandigenaftrek bedraagt in 2027 € 900 (€ 450 bij AOW-leeftijd). De
+    aftrek kan niet hoger zijn dan de winst vóór ondernemersaftrek, tenzij de
+    startersaftrek wordt toegepast: dan vervalt de winstbegrenzing en geldt de
+    volledige zelfstandigenaftrek. Het niet-gerealiseerde deel kan als
+    niet-gerealiseerde zelfstandigenaftrek worden doorgeschoven. Voorwaarde is
+    onder meer het urencriterium van 1.225 uur per kalenderjaar en ondernemer
+    zijn voor de inkomstenbelasting.
+data:
+  deduction_type: self_employed
+  amount: 900
+  currency: EUR

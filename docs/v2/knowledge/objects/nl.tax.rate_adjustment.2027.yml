@@ -1,0 +1,46 @@
+id: nl.tax.rate_adjustment.2027
+type: rate_adjustment
+country: NL
+locale: nl-NL
+title:
+  nl-NL: Tariefsaanpassing aftrekposten 2027
+description:
+  nl-NL: Afbouw tarief aftrekposten bij een hoog inkomen (tariefsaanpassing) in 2027.
+status: active
+effective_from: '2027-01-01'
+effective_until: null
+authority:
+  level: official
+  last_review: '2027-01-01'
+  name: belastingdienst
+sources:
+  - label: Belastingdienst — Afbouw tarief aftrekposten bij een hoog inkomen
+    url: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+    authority_level: official
+    domain: belastingdienst.nl
+    last_verified: '2027-01-01'
+relationships:
+  - relation: used_by
+    target: calculator.zzp-uurtarief-2027
+    description: Gebruikt door de ZZP-uurtarief 2027 calculator.
+used_by:
+  - calculator.zzp-uurtarief-2027
+version: '2027-01-01'
+tags:
+  - tax
+  - rate_adjustment
+  - tariefsaanpassing
+  - '2027'
+  - netherlands
+notes:
+  nl-NL: >
+    Bij een inkomen uit werk en woning (zonder aftrekposten) boven € 80.819
+    geldt in 2027 een tariefsaanpassing van 11,48%. Daardoor leveren de
+    ondernemersaftrek en de mkb-winstvrijstelling in de hoogste belastingschijf
+    maximaal 38,02% belastingvoordeel op in plaats van 49,50%.
+data:
+  adjustment_type: high_income_deduction_cap
+  percentage: 0.1148
+  threshold: 80819
+  capped_rate: 0.3802
+  currency: EUR
