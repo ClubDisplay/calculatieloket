@@ -20,7 +20,7 @@
 | Knowledge Objects | 33 | 2027-01-01 | `docs/v2/knowledge/objects/` |
 | Laatste bekende tests | 566/566 passed | 2027-01-01 | 26 testbestanden |
 | Laatste bekende build | Groen; 47 pagina's | 2027-01-01 | `npm run atlas:check` volledig groen |
-| Huidige wijziging | Klaar voor review | 2027-01-01 | Loonheffing 2027 Atlas-native; wacht op beoordeling |
+| Huidige wijziging | Live | 2027-01-01 | PR #103; Loonheffing 2027 Atlas-native gedeployed (`81869aff`) |
 | Laatste deploy | Geslaagd; één deployment | 2026-12-31 | https://2e787a39.calculatieloket.pages.dev |
 | AdSense/CMP | Ongewijzigd in deze sprint | 2026-12-31 | Geen code- of configuratiewijziging |
 

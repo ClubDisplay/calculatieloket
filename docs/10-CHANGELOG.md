@@ -86,8 +86,11 @@
 
 - **Type:** Feature / Atlas / Loonheffing
 - **Wijziging:** Nieuwe calculator Loonheffing berekenen 2027, Atlas-native via de Rule Resolver
-- **Status:** ✅ Klaar voor review — lokaal gebouwd en gevalideerd; niet gedeployed, geen push of PR (wacht op beoordeling)
-- **Branch:** `feature/loonheffing-2027-atlas`
+- **Status:** ✅ Gemerged via PR #103 en één keer gedeployed naar productie
+- **PR:** https://github.com/ClubDisplay/calculatieloket/pull/103
+- **Merge commit:** `eca79dc5a527fb73e8df8856b657f961f9f55c52`
+- **Deployment-ID:** `81869aff-a498-49cd-be04-5e43077b9480`
+- **Branch:** `feature/loonheffing-2027-atlas` (verwijderd na merge)
 - **Wijziging:**
   - Nieuw Knowledge Object `nl.payroll.withholding.monthly.2027` met de volledige witte maandloontabel 2027 (Nederland, Standaard, jonger dan AOW): 2.535 tabellonen van € 4,50 tot € 11.407,50 in stappen van € 4,50, met loonheffing zonder/met loonheffingskorting en verrekende arbeidskorting (gehele centen).
   - Nieuwe formuleberekening `calculatePayrollWithholding2027()` in `src/lib/calculators/payroll-withholding.ts` (tabel via `resolveRule()`, geen hardcoded tabel en geen 2026-fallback).
@@ -96,7 +99,8 @@
 - **Rekenmethode:** Fiscaal maandloon naar beneden afgerond op een veelvoud van € 4,50. Onder € 4,50 nihil; boven € 11.407,50 geldt 49,50% over het meerdere, afgerond op centen in het voordeel van de werknemer.
 - **Officiële bronnen:** Witte maandloontabel 2027 (pdf, SHA-256 `2ee136af…`), Belastingdienst Hulpmiddel loonbelastingtabellen, Rekenvoorschriften geautomatiseerde loonadministratie.
 - **Validatie:** `npm run build` 47 pagina's; `audit:content` ✅; 566/566 tests in 26 bestanden; `atlas:check` volledig groen met 33 Knowledge Objects, 15 definities en 18 Rule Resolver-lookups. Echte Chrome-controle op 1440/768/390/320 px zonder overflow en zonder JavaScript-fouten. Reproduceerbare import via `scripts/import-withholding-table-2027.py` plus permanente volledigheidscontrole in de tests.
-- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (45 totaal). Geen AdSense/CMP/privacy-wijzigingen.
+- **Productiecontrole:** Alle 45 live sitemap-URL's geven `200`. De nieuwe pagina is live; financiële kernscenario's op productie gevalideerd (€ 4,50 → € 1,58 / € 0,00; € 3.001,50 → € 1.075,67 / € 374,58; € 12.000 → € 5.095,28). Alle 18 calculators bereikbaar.
+- **Scope:** Geen wijzigingen aan bestaande uitkomsten. Eén nieuwe canonieke sitemap-URL (45 totaal). Geen AdSense/CMP/privacy-wijzigingen. Eén productie-deploy uitgevoerd.
 
 ---
 

@@ -10,13 +10,12 @@
 
 ## 0. Actuele baseline — 1 januari 2027
 
-- **18 actieve calculators** in de Atlas-registry (Loonheffing 2027 lokaal toegevoegd, klaar voor review).
+- **18 actieve calculators** in de Atlas-registry.
 - **47 Astro-routes:** 45 canonieke sitemap-URL's plus de demo- en 404-pagina.
 - **45 sitemap-URL's**; demo en 404 zijn bewust uitgesloten.
 - **13 kennisbankartikelen** plus het kennisbankoverzicht en **5 categoriepagina's**.
 - **33 Knowledge Objects** in `docs/v2/knowledge/objects/`.
-- Laatste productie-PR is #102 (Vakantiegeld 2027 calculator, Atlas-native). Gemerged (`ee4ccedd`) en één keer gedeployed (`93d0749d`).
-- De Loonheffing 2027 calculator (`/loonheffing-berekenen-2027/`) is lokaal gebouwd op branch `feature/loonheffing-2027-atlas` en wacht op beoordeling. Geen push, PR of deploy uitgevoerd.
+- Laatste productie-PR is #103 (Loonheffing 2027 calculator, Atlas-native). Gemerged (`eca79dc`) en één keer gedeployed (`81869aff`).
 - PR #99 voegt de veertiende calculator `/zorgtoeslag-berekenen-2027/` toe via het Knowledge Object `nl.allowance.health.2027` en de Rule Resolver. Gemerged (`0e78251`) en één keer gedeployed (`3c7728e2`).
 - PR #97 bevat Year Validity & Country Integrity: jaar gebonden ID's, inclusieve geldigheidsdatums, land isolatie en expliciete `undefined` bij ontbrekende regels.
 
